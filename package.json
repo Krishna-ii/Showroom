@@ -1,0 +1,12 @@
+{
+  "name": "showroom-api",
+  "version": "3.1.0",
+  "description": "Showroom, Inventory & Dispatch backend (zero dependencies, Node 24)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js",
+    "test:multi": "node cloud/multi-user.mjs",
+    "backup": "node backup.js"
+  }
+}

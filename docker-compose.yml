@@ -1,0 +1,16 @@
+# Usage: set DOMAIN and ADMIN_PW in a .env file, then: docker compose up -d
+services:
+  app:
+    build: .
+    restart: always
+    environment:
+      ADMIN_PW: ${ADMIN_PW:?set ADMIN_PW in .env}
+    volumes: [appdata:/data]
+  caddy:
+    image: caddy:2
+    restart: always
+    ports: ["80:80","443:443"]
+    command: caddy reverse-proxy --from ${DOMAIN:?set DOMAIN in .env} --to app:3000
+    volumes: [caddydata:/data]
+    depends_on: [app]
+volumes: {appdata: {}, caddydata: {}}
