@@ -2608,6 +2608,16 @@ async function downloadCopy(){
   } catch(e){toast(e.message)}
 }
 
+const reviewLavish = A(async () => {
+  const preview = await api('GET','/operations/lavish-preview')
+  const {matched,count} = preview
+  if (!count) return 'No unused Lavish imports without a size to hide.'
+  if (count>315) throw Error('Unexpected number of matches. Ask admin to review.')
+  OK('Hide '+count+' of '+matched+' active Lavish imports without a size? Only zero-stock designs without history qualify. '+(matched-count)+' protected. You can reactivate hidden designs later.')
+  const result = await api('POST','/operations/lavish-hide',preview)
+  return result.hidden+' unused Lavish designs hidden'
+})
+
 async function checks() {
   const d = await api('GET', '/operations')
   const issues = [...d.bills.map(x => 'Invoice #' + x.id + ' · check payment total'), ...d.slips.map(x => 'Line #' + x.id + ' · check reserved and dispatched quantities'), ...d.stockIssues.map(x => 'Design ' + tileLabel(x.no) + ' · check stock count')]
@@ -2624,6 +2634,7 @@ async function checks() {
   })[d.backup.copy] || 'Automatic second copy is off.'}</p>
  <button class="a" onclick="backupNow()">Back up now</button><p class="mut">Copy the latest file from the backups folder to a separate, protected device.</p></div>`
   return `${backupPanel}
+ <div class="card"><h2>Lavish catalogue</h2><p>Review unused imports with no size. Designs with stock or history stay active.</p><button class="a s" onclick="reviewLavish()">Review unused designs</button></div>
  <div class="card"><h2>Stock, dispatch and payment checks</h2>${issues.length ? issues.map(s => `<p class="pill bad">${esc(s)}</p>`).join('') : 'No mismatches found in these checks.'}</div>
  <a class="action" href="#daybook">Review daily receipts</a>`
 }

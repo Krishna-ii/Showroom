@@ -68,8 +68,26 @@ function stockView(key, load) {
   return stockViews.get(key)
 }
 
-function notifyStock() {
-  stockViews.clear()
+// Classify matched route templates, never customer-supplied IDs. Unknown writes
+// conservatively invalidate every view. All writes still signal other tabs.
+const nonStockPosts = new Set([
+  '/customers', '/customers/:id/details', '/customers/:id/cart/add', '/cart/autosave',
+  '/inquiries', '/invoices', '/invoices/:id/pay', '/invoices/:id/void',
+  '/customers/:id/settle', '/receipts/:id/reverse', '/dispatches/:id/pay'
+])
+const inventoryRoutes = new Set([
+  '/purchases', '/adjustments', '/stock/move', '/returns', '/customers/:id/checkout',
+  '/orders/:id', '/orders/:id/cart', '/orders/:id/cancel', '/items/:id', '/items/:id/edit',
+  '/dispatches', '/dispatches/:id', '/dispatches/:id/confirm', '/dispatches/:id/complete',
+  '/dispatches/:id/abandon', '/dispatches/:id/loading', '/dispatches/:id/release'
+])
+function notifyStock(route) {
+  if (inventoryRoutes.has(route.path)) {
+    stockViews.delete('designs')
+    stockViews.delete('issues')
+  } else if (route.m !== 'POST' || !nonStockPosts.has(route.path)) {
+    stockViews.clear()
+  }
   dashboardRevision = crypto.randomUUID()
   for (const end of [...watchers]) end()
 }
@@ -219,7 +237,7 @@ function linkFreight(rows, invoice, uid) {
 const dcust = did => one('SELECT o.cid FROM dlines l JOIN items i ON i.id=l.item JOIN orders o ON o.id=i.oid WHERE l.did=? LIMIT 1', did).cid;
 
 const R = [];
-const add = (m, p, roles, h) => R.push({m, re: new RegExp('^' + p.replace(/:\w+/g, '([^/]+)') + '$'), roles, h});
+const add = (m, p, roles, h) => R.push({m, path: p, re: new RegExp('^' + p.replace(/:\w+/g, '([^/]+)') + '$'), roles, h});
 const A = 'admin', S = 'sales', G = 'godown', AC = 'accounts', RC = 'reception', ALL = [A, S, G, AC], STAFF = [...ALL, RC];
 // New payment information is additive. Original receipts are immutable.
 tx(() => {
@@ -1467,6 +1485,43 @@ add('POST', '/customers/:id/active', [A], (b, p, u) => {
   return {ok: true}
 });
 
+// Admin-only, reversible maintenance. The request dispatcher encloses the check,
+// audit and update in a single synchronous transaction.
+function lavishPreview() {
+  const matching = all(`SELECT no,name,surface,sale,dmg,qua FROM designs
+    WHERE active=1 AND brand='Lavish' COLLATE BINARY
+    AND trim(coalesce(size,''),char(9,10,13,32))=''
+    AND length(no)=37 AND substr(no,1,5)='tile_'
+    AND substr(no,6) NOT GLOB '*[^0-9a-f]*' ORDER BY no`)
+  const used = new Set(all(`SELECT no FROM items UNION SELECT no FROM ledger
+    UNION SELECT no FROM rates UNION SELECT no FROM inquiries UNION SELECT no FROM returns
+    UNION SELECT no FROM receipts UNION SELECT ref FROM audit
+    UNION SELECT t.atom FROM inquiry_details d,json_tree(d.lines) t WHERE t.type='text'
+    UNION SELECT t.atom FROM invoices v,json_tree(v.lines) t WHERE t.type='text'`).map(r=>r.no))
+  for (const row of all(`SELECT detail FROM audit WHERE instr(detail,'tile_')>0
+      UNION ALL SELECT note AS detail FROM inquiry_visits WHERE instr(note,'tile_')>0`)) {
+    for (const no of row.detail.match(/tile_[0-9a-f]{32}/g)||[]) used.add(no)
+  }
+  const eligible = matching.filter(r=>r.sale===0 && r.dmg===0 && r.qua===0 && !used.has(r.no))
+  const revision = crypto.createHash('sha256').update(JSON.stringify(eligible)).digest('hex')
+  return {matched:matching.length,count:eligible.length,revision,ids:eligible.map(r=>r.no)}
+}
+add('GET', '/operations/lavish-preview', [A], () => {
+  const {matched,count,revision}=lavishPreview()
+  return {matched,count,revision}
+})
+add('POST', '/operations/lavish-hide', [A], (b,p,u) => {
+  const {ids,revision,count}=lavishPreview()
+  if (!count || b.count!==count || b.revision!==revision || count>315)
+    bad('Catalogue changed or unexpected count. Review again before hiding.',409)
+  const list=JSON.stringify(ids)
+  run(`UPDATE designs SET active=0 WHERE active=1 AND no IN (SELECT value FROM json_each(?))`,list)
+  if(one('SELECT changes() AS n').n!==count) bad('Catalogue changed. Nothing hidden.',409)
+  run(`INSERT INTO audit(ts,uid,action,ref,detail)
+    SELECT ?,?,'Design active=false',value,'Unused Lavish import without size' FROM json_each(?)`,now(),u.id,list)
+  return {hidden:count}
+})
+
 add('GET', '/designs/inactive', [A], () => all('SELECT no FROM designs WHERE active=0').map(d => stock(d.no)));
 
 add('POST', '/designs/:no/active', [A], (b, p, u) => {
@@ -1686,7 +1741,7 @@ const server = http.createServer((req, res) => {
           return x
         }
       }), user))));
-      if (req.method !== 'GET' && !['/login', '/logout', '/customers/search'].includes(path)) notifyStock()
+      if (req.method !== 'GET' && !['/login', '/logout', '/customers/search'].includes(path)) notifyStock(r)
     } catch (e) {
       send(Number.isInteger(e.code) ? e.code : (String(e.message).includes('UNIQUE') ? 409 : 500), {error: e.message})
     }
