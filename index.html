@@ -259,7 +259,16 @@ kbd{padding:2px 9px;border:1px solid var(--bd);border-radius:6px;background:var(
 .payPanel .row{align-items:end;flex-wrap:wrap}
 .payPanel output{align-self:center;font-weight:600}
 @media(max-width:600px){.balanceRow{grid-template-columns:1fr}.payPanel .field,.payPanel input,.payPanel select{width:100%;min-width:0}}
-#who{text-transform:none;overflow-wrap:anywhere}</style><style>
+#who{text-transform:none;overflow-wrap:anywhere}
+.customerReceiptBalance{background:var(--ac2);padding:12px;border-radius:10px;margin:12px 0}
+.customerReceiptForm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:12px;max-width:580px}
+.customerReceiptForm .field{min-width:0}
+.customerReceiptForm .field input,.customerReceiptForm .field select{width:100%;box-sizing:border-box}
+.customerReceiptForm output,.customerReceiptForm button:last-child{grid-column:1/-1}
+.customerReceiptForm output{padding:8px 0;overflow-wrap:anywhere}
+.customerReceiptForm button:last-child{min-height:48px}
+@media(max-width:380px){.customerReceiptForm{grid-template-columns:minmax(0,1fr)}}
+</style><style>
 .billNav{display:grid;grid-template-columns:repeat(3,1fr);background:#e4eee9;border-radius:14px;padding:5px;margin:12px 0 20px}
 .billNav a{text-align:center;padding:14px 2px;border-radius:10px;text-decoration:none;font-weight:700;color:#245748;font-size:clamp(13px,3vw,16px)}
 .billNav a[aria-current],.billNav a:hover{background:#294fc5;color:white}
@@ -2646,7 +2655,8 @@ function filterBalances(input) {
 }
 
 function previewPayment(form) {
-  const f = form.elements, amount = Number(f.amount.value), due = Number(f.amount.max)
+  const f = form.elements, amount = Number(f.amount.value), advance = form.dataset?.allowAdvance === '1'
+  const due = advance ? Number(form.dataset.due) : Number(f.amount.max)
   const cashMode = f.mode.value === 'Cash'
   f.reference.closest('label').hidden = cashMode
   f.reference.disabled = cashMode
@@ -2663,7 +2673,10 @@ function previewPayment(form) {
       return
     }
   }
-  form.querySelector('output').textContent = amount > due ? 'Above invoice balance' : amount > 0 && f.amount.validity.valid ? 'Remaining invoice due ' + cash(due - amount) : 'Enter amount received'
+  form.querySelector('output').textContent = amount > 0 && f.amount.validity.valid
+    ? amount > due ? (advance ? 'Invoice due ₹0 · Advance credit ' + cash(-difference) : 'Above invoice balance')
+      : 'Remaining invoice due ' + cash(difference)
+    : amount > due && !advance ? 'Above invoice balance' : 'Enter amount received'
 }
 
 function collectButton(x) {
@@ -2672,22 +2685,31 @@ function collectButton(x) {
   return '<details class="payPanel" ontoggle="if(this.open){const a=this.getElementsByTagName(&quot;input&quot;)[0];a.focus();a.select()}"><summary class="action">Collect payment</summary><form class="row" oninput="previewPayment(this)" onsubmit="event.preventDefault();collectCustomer(this,' + x.cid + ',' + due + ')">' + paymentFields(due) + '</form></details>'
 }
 
-function paymentFields(due) {
-  return '<label class="field">Amount received (₹)<input name="amount" type="number" inputmode="decimal" required min="0.01" step="0.01" max="' + due + '" placeholder="0.00"></label><button type="button" class="a s" onclick="this.form.elements.amount.value=this.form.elements.amount.max;previewPayment(this.form)">Full balance</button><label class="field">Method<select name="mode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></label><label class="field" hidden>Reference<input name="reference" disabled maxlength="80"></label><label class="field" hidden>Remaining balance<select name="settlement"><option value="pending">Keep balance pending</option><option value="discount">Settle with discount</option></select></label><output aria-live="polite">Enter amount received</output><button class="a">Save payment</button>'
+function paymentFields(due, simple = false) {
+  return '<label class="field">Amount received (₹)<input name="amount" type="number" inputmode="decimal" required min="0.01" step="0.01" ' + (simple ? 'max="10000000000"' : 'max="' + due + '"') + ' placeholder="0.00"></label>' +
+    (due > 0 ? '<button type="button" class="a s" onclick="this.form.elements.amount.value=this.form.dataset.due || this.form.elements.amount.max;previewPayment(this.form)">Full balance</button>' : '') +
+    '<label class="field">Method<select name="mode"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></label><label class="field" hidden>Reference<input name="reference" disabled maxlength="80"></label>' +
+    (simple ? '' : '<label class="field" hidden>Remaining balance<select name="settlement"><option value="pending">Keep balance pending</option><option value="discount">Settle with discount</option></select></label>') +
+    '<output aria-live="polite">Enter amount received</output><button class="a">Save payment</button>'
 }
 
-function receivePayment(inv, expand = false) {
+function receivePayment(inv, expand = false, customers = []) {
   const dues = new Map()
+  for (const c of customers) {
+    if (c.active === 0) continue
+    dues.set(c.id, {label: [c.name, c.mobile, '#' + c.id].filter(Boolean).join(' / '), cents: 0, count: 0})
+  }
   for (const v of inv) {
     if (v.void || v.total <= v.paid) continue
-    const entry = dues.get(v.cid) || {label: [v.customer, v.mobile, '#' + v.cid].filter(Boolean).join(' / '), cents: 0}
+    const entry = dues.get(v.cid) || {label: [v.customer, v.mobile, '#' + v.cid].filter(Boolean).join(' / '), cents: 0, count: 0}
     entry.cents += Math.round((v.total - v.paid) * 100)
+    entry.count++
     dues.set(v.cid, entry)
   }
   const options = [...dues].sort((a,b) => a[1].label.localeCompare(b[1].label))
-    .map(([id, x]) => '<option value="' + esc(x.label) + '" data-id="' + id + '" data-due="' + x.cents / 100 + '">' + cash(x.cents / 100) + '</option>').join('')
+    .map(([id, x]) => '<option value="' + esc(x.label) + '" data-id="' + id + '" data-due="' + x.cents / 100 + '" data-count="' + x.count + '">' + cash(x.cents / 100) + '</option>').join('')
   return '<details ' + (expand ? 'open ' : '') + 'class="card" ontoggle="if(this.open)this.querySelector(&quot;input&quot;)?.focus()"><summary class="action">Receive payment</summary>' +
-    (options ? '<label class="field">Customer with unpaid invoices<input type="search" autocomplete="off" list="receiptCustomers" placeholder="Search name or mobile" oninput="choosePayer(this)"></label><datalist id="receiptCustomers">' + options + '</datalist><div class="payerFields"></div>' : '<p>No unpaid invoices.</p>') + '</details>'
+    (options ? '<label class="field">Customer name or mobile<input type="search" autocomplete="off" list="receiptCustomers" placeholder="Type and select customer" oninput="choosePayer(this)"></label><datalist id="receiptCustomers">' + options + '</datalist><p class="mut">One receipt for the customer. Oldest unpaid invoices are paid first.</p><div class="payerFields"></div>' : '<p>No unpaid invoices. Open Payments to record customer advances.</p>') + '</details>'
 }
 
 function choosePayer(input) {
@@ -2695,8 +2717,8 @@ function choosePayer(input) {
   const selected = Array.from(input.list.options).find(o => o.value === input.value)
   target.replaceChildren()
   if (!selected) return
-  const {id, due} = selected.dataset
-  target.innerHTML = '<p>Invoice balance <b>' + cash(+due) + '</b></p><form class="row" oninput="previewPayment(this)" onsubmit="event.preventDefault();collectCustomer(this,' + id + ',' + due + ')">' + paymentFields(+due) + '</form>'
+  const {id, due, count} = selected.dataset
+  target.innerHTML = '<p class="customerReceiptBalance">Total unpaid invoice balance <b>' + cash(+due) + '</b> · ' + (+count || 0) + ' unpaid invoice' + (+count === 1 ? '' : 's') + '</p><form class="customerReceiptForm" data-allow-advance="1" data-due="' + due + '" oninput="previewPayment(this)" onsubmit="event.preventDefault();collectCustomer(this,' + id + ',' + due + ')">' + paymentFields(+due, true) + '</form>'
   target.querySelector('form').dataset.payer = selected.value
   target.querySelector('input').focus()
 }
@@ -2705,11 +2727,14 @@ const collectCustomer = A(async(form, cid, expectedDue) => {
   const {mode, reference = '', amount} = Object.fromEntries(new FormData(form))
   if (mode !== 'Cash' && !reference.trim()) throw Error('Enter the transaction reference or cheque number')
   const name = form.dataset.payer || form.closest('.balanceRow').querySelector('a').textContent
-  const discount = form.elements.settlement.value === 'discount' ? Math.round((expectedDue - amount)*100) / 100 : 0
-  OK('Record ' + cash(amount) + ' by ' + mode + ' for ' + name + '? ' + (discount ? 'Waive ' + cash(discount) + ' as a discount and settle all open invoices?' : 'Remaining invoice due ' + cash(expectedDue - amount)))
-  const result = await api('POST', '/customers/' + cid + '/settle', {mode, reference, amount: +amount, expectedDue, discount})
+  const advance = form.dataset.allowAdvance === '1'
+  const discount = form.elements.settlement?.value === 'discount' ? Math.round((expectedDue - amount)*100) / 100 : 0
+  const excess = Math.max(0, Math.round((amount - expectedDue)*100) / 100)
+  const remainder = Math.max(0, Math.round((expectedDue - amount)*100) / 100)
+  OK('Record ' + cash(amount) + ' by ' + mode + ' for ' + name + '? ' + (discount ? 'Waive ' + cash(discount) + ' as a discount and settle all open invoices?' : excess && advance ? 'Apply to oldest unpaid invoices and keep ' + cash(excess) + ' as customer advance credit?' : 'Remaining invoice due ' + cash(remainder)))
+  const result = await api('POST', '/customers/' + cid + '/settle', {mode, reference, amount: +amount, expectedDue, discount, allowAdvance: advance})
   lastReceipt = result.receiptId
-  return 'Receipt #' + lastReceipt + ' saved · Invoice due ' + cash(result.outstanding)
+  return 'Receipt #' + lastReceipt + ' saved · Invoice due ' + cash(result.outstanding) + (result.credit > 0 ? ' · Advance credit ' + cash(result.credit) : '')
 })
 
 function unsettled(inv, daily, customers) {
@@ -3341,7 +3366,7 @@ ${adm ? ledger(ds, inv, payments) : ""}${rateSummary(rt)}${activityHistory([], p
       [['invoices','Invoices',''],['payments','Payments','?view=due'],['freight','Freight','?view=freight']]
         .map(([id,label,path]) => `<a href="#billing${path}" ${section === id ? 'aria-current="page"' : ''}>${icon({invoices:"orders",payments:"wallet",freight:"godown"}[id])}${label}</a>`).join('') + '</div>'
     if (section !== 'freight') {
-      h += receivePayment(inv, new URLSearchParams(lastQuery).get('receive') === '1')
+      h += receivePayment(inv, new URLSearchParams(lastQuery).get('receive') === '1', section === 'payments' ? c : [])
       if (lastReceipt) h += `<div class="card spread">Last saved receipt #${lastReceipt}<button class="a" onclick="receiptPrint(${lastReceipt})">Print receipt</button></div>`
     }
     if (section === 'payments') {

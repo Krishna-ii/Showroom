@@ -1557,6 +1557,51 @@ return [before,updated,leaf,back,pane.innerHTML.includes('Choose a size') && cle
     await post(ad, '/receipts/' + payment.receiptId + '/reverse', {reason: 'Correction'})
     assert.deepEqual(await paid(), [100, 0])
     assert.deepEqual((await call(ad, 'GET', '/operations')).b.bills, [])
+    // The simple customer receipt is explicit about excess becoming credit.
+    assert.equal((await call(ac, 'POST', base + '/settle', {amount: 125, expectedDue: 100})).s, 400)
+    assert.equal((await call(sa, 'POST', base + '/settle', {amount: 125, expectedDue: 100, allowAdvance: true})).s, 403)
+    assert.equal((await call(ac, 'POST', base + '/settle', {amount: 125, expectedDue: 200, allowAdvance: true})).s, 409)
+    assert.equal((await call(ac, 'POST', base + '/settle', {amount: 125, expectedDue: 100, allowAdvance: true, discount: 1})).s, 409)
+    const extra = await post(ac, base + '/settle', {amount: 125, expectedDue: 100, allowAdvance: true})
+    assert.equal(extra.outstanding, 0)
+    assert.equal(extra.credit, 25)
+    const extraReceipt = (await call(ac, 'GET', '/receipts/' + extra.receiptId)).b
+    assert.equal(extraReceipt.credit, 25)
+    assert.deepEqual(extraReceipt.allocations.map(a => [a.invoice, a.amount]), [[second.id, 100]])
+    const third = await bill()
+    assert.deepEqual(await paid(), [100, 100, 25])
+    assert.equal((await call(ac, 'GET', '/receipts/' + extra.receiptId)).b.credit, 0)
+    await post(ad, '/receipts/' + extra.receiptId + '/reverse', {reason: 'Correction'})
+    assert.deepEqual(await paid(), [100, 0, 0])
+    assert.deepEqual((await call(ad, 'GET', '/operations')).b.bills, [])
+  })
+  await T('Simple customer receipt groups invoices and permits explicitly labelled advance credit', async() => {
+    const {id} = await post(sa, '/customers', {name: 'Advance receipt test', mobile: '9300014123'})
+    const base = '/customers/' + id
+    assert.equal((await call(ac, 'POST', base + '/settle', {amount: 25, expectedDue: 0})).s, 400)
+    const result = await post(ac, base + '/settle', {amount: 25, expectedDue: 0, allowAdvance: true})
+    assert.equal(result.outstanding, 0)
+    assert.equal(result.credit, 25)
+    assert.equal((await dayData()).credits.find(c => c.cid === id).amount, 25)
+    const output = await client('accounts', ac, `const label={},out={},reference={closest:()=>label},mode={value:'Cash'},amount={max:'10000000000',value:'125',validity:{valid:true}}
+ const form={dataset:{allowAdvance:'1',due:'100'},elements:{reference,mode,amount},querySelector:()=>out}
+ previewPayment(form);const preview=out.textContent;
+ const chosen={value:'Example buyer / 111 / #7',dataset:{id:'7',due:'130',count:'2'}};
+ const formNode={dataset:{}},fieldNode={focus(){this.focused=true}};
+ const target={replaceChildren(){this.innerHTML=''},querySelector:q=>q==='form'?formNode:fieldNode};
+ const input={value:chosen.value,list:{options:[chosen]},closest:()=>({querySelector:()=>target})};
+ choosePayer(input)
+ return [preview, receivePayment([{cid:7,customer:'Example buyer',mobile:'111',total:100,paid:10},{cid:7,customer:'Example buyer',mobile:'111',total:40,paid:0}],true,[{id:8,name:'No invoice buyer',mobile:'222',active:1}]),paymentFields(100,true),target.innerHTML,formNode.dataset.payer,fieldNode.focused]`)
+    assert.equal(output[0], 'Invoice due ₹0 · Advance credit ₹25')
+    assert.equal((output[1].match(/data-id="7"/g)||[]).length, 1)
+    assert(output[1].includes('data-id="7" data-due="130" data-count="2"'))
+    assert(output[1].includes('data-id="8" data-due="0" data-count="0"'))
+    assert(!output[2].includes('name="settlement"'))
+    assert(output[3].includes('₹130') && output[3].includes('2 unpaid invoices') && output[3].includes('data-allow-advance="1"'))
+    assert.equal(output[4], 'Example buyer / 111 / #7')
+    assert.equal(output[5], true)
+    await post(ad, '/receipts/' + result.receiptId + '/reverse', {reason: 'Synthetic test cleanup'})
+    assert(!(await dayData()).credits.some(c=>c.cid===id))
   })
   await T('Payment preview calculates balance and only requires a reference for non-cash', async() => {
     const values = await client('accounts', ac, `const label={},out={},reference={closest:()=>label},mode={value:'Cash'},amount={max:'100',value:'25',validity:{valid:true}}

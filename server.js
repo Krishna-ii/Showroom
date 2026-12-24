@@ -1075,10 +1075,14 @@ add('POST', '/invoices/:id/pay', [A, AC], (b, p, u) => {
 });
 
 add('POST', '/customers/:id/settle', [A, AC], (b, [cid], u) => {
+  if (!one('SELECT id FROM customers WHERE id=?', cid)) bad('Customer not found', 404)
   const due = one('SELECT ROUND(COALESCE(SUM(total-paid),0),2) amount FROM invoices WHERE cid=? AND void=0', cid).amount
   if (due !== b.expectedDue) bad('Customer balance changed. Refresh billing first.', 409)
-  const amount = money(b.amount)
-  if (!amount || amount > due) bad('Enter a payment within the invoice balance')
+  const amount = money(b.amount), discount = money(b.discount)
+  // Only the explicit customer-receipt flow permits advance credit. Invoice
+  // settlement keeps its existing within-balance limit and discount rules.
+  if (!amount || (amount > due && b.allowAdvance !== true)) bad('Enter a payment within the invoice balance')
+  if (discount && (amount >= due || discount !== r2(due - amount))) bad('Discount must match the remaining invoice balance', 409)
   const mode = b.mode || 'Cash', reference = typeof b.reference === 'string' ? b.reference.trim() : ''
   if (!['Cash', 'Bank Transfer', 'UPI', 'Cheque'].includes(mode) || reference.length > 80) bad('Check the payment method and reference')
   if (mode !== 'Cash' && !reference) bad('Enter the transaction reference or cheque number')
@@ -1086,9 +1090,7 @@ add('POST', '/customers/:id/settle', [A, AC], (b, [cid], u) => {
 
   const receiptId = run('INSERT INTO payments(customerId,amount,mode,ts,operator,reference) VALUES(?,?,?,?,?,?)', cid, amount, mode, now(), u.id, reference)
   settleCustomer(cid)
-  const discount = money(b.discount)
   if (discount) {
-    if (discount !== r2(due - amount)) bad('Discount must match the remaining invoice balance', 409)
     const open = all('SELECT id,ROUND(total-paid,2) balance FROM invoices WHERE cid=? AND void=0 AND total>paid', cid)
     if (r2(open.reduce((n, v) => n + v.balance, 0)) !== discount) bad('Refresh the outstanding balance', 409)
     for (const v of open) {
@@ -1099,7 +1101,10 @@ add('POST', '/customers/:id/settle', [A, AC], (b, [cid], u) => {
     aud(u.id, 'Settlement discount', receiptId, discount)
   }
   aud(u.id, 'Payment', cid, amount)
-  return {receiptId, discount, outstanding: r2(due - amount - discount)}
+  return {receiptId, discount,
+    outstanding: one('SELECT ROUND(COALESCE(SUM(total-paid),0),2) amount FROM invoices WHERE cid=? AND void=0', cid).amount,
+    credit: receipt(receiptId).credit
+  }
 })
 
 add('GET', '/returnable', [A, S], () => all(`

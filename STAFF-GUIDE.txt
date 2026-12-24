@@ -64,7 +64,7 @@ If the slip is missing, cancelled, already used or different from the load, stop
 ACCOUNTS
 Billing shows deliveries waiting for an invoice. Check customer, mobile, tiles and value before creating it.
 Unpaid freight is billed automatically. If all deliveries are already billed, the system issues a separate freight invoice. Paying a driver and collecting a customer payment are separate actions.
-Search by name or mobile in Billing and choose Collect payment. Enter the amount received or tap Full balance. Cash is selected initially. Check the remaining amount and save. Enter the transaction reference for UPI or bank transfers and the cheque number for cheques. Print the receipt.
+Open Billing > Payments > Receive payment. Search by name or mobile, select the matching customer, and enter the actual amount received. Cash is selected initially. One receipt pays their oldest unpaid invoices first. Any excess stays as advance credit; review the amount before saving. Enter the transaction reference for UPI or bank transfers and the cheque number for cheques. Print the receipt.
 To reprint, open Day book or the customer profile. Do not record the payment again.
 For an incorrect entry, ask the admin to reverse the receipt with a reason. A reversal does not transfer money.
 
@@ -80,12 +80,12 @@ Do not start a second entry. When reconnected, check the saved record, invoice, 
 CUSTOMER STATEMENT
 Search for a customer in Billing and open their statement.
 Debits increase the balance. Credits reduce it. Select a dispatch to expand details.
-The balance includes unbilled tiles. Invoice goods before recording payment.
+The balance includes unbilled tiles. Receive payment records money already received; any amount not yet invoiced stays as customer advance credit.
 Reversals appear separately. Returns do not generate a financial credit.
 
 ADVANCES AND UNSETTLED CUSTOMERS
 Enter advance received in View cart before confirming, with method and reference. Only record money already received. The receipt appears in Day book. Advances and customer payments settle the oldest unpaid invoices first across all orders for that customer. Excess advance carries forward as credit.
-In Billing use Print for one unbilled customer or Print all. This summary does not create invoices. Unsettled customers shows invoice dues plus unbilled deliveries less customer credit. Choose Collect payment to pay multiple invoices with one receipt. Credit means the customer has paid ahead.
+In Billing use Print for one unbilled customer or Print all. This summary does not create invoices. Unsettled customers shows invoice dues plus unbilled deliveries less customer credit. Choose Receive payment to pay multiple invoices with one customer receipt. Choose Collect payment on a balance row if you need the existing settlement-discount option. Credit means the customer has paid ahead.
 
 PARTIAL PAYMENTS
 Keep balance pending leaves the unpaid amount due. Choose Settle with discount only to waive the entire remaining invoiced balance for that customer. Verify the discount before saving. Day book shows discounts separately. Reversing the receipt also reverses its discount.
