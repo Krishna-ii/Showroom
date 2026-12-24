@@ -1493,11 +1493,16 @@ function lavishPreview() {
     AND trim(coalesce(size,''),char(9,10,13,32))=''
     AND length(no)=37 AND substr(no,1,5)='tile_'
     AND substr(no,6) NOT GLOB '*[^0-9a-f]*' ORDER BY no`)
-  const used = new Set(all(`SELECT no FROM items UNION SELECT no FROM ledger
-    UNION SELECT no FROM rates UNION SELECT no FROM inquiries UNION SELECT no FROM returns
-    UNION SELECT no FROM receipts UNION SELECT ref FROM audit
-    UNION SELECT t.atom FROM inquiry_details d,json_tree(d.lines) t WHERE t.type='text'
-    UNION SELECT t.atom FROM invoices v,json_tree(v.lines) t WHERE t.type='text'`).map(r=>r.no))
+  // Durable Object SQLite limits compound SELECT terms. Keep all history checks
+  // in the same transaction and deduplicate across the smaller queries here.
+  const used = new Set()
+  for (const query of [
+    `SELECT no FROM items UNION SELECT no FROM ledger UNION SELECT no FROM rates`,
+    `SELECT no FROM inquiries UNION SELECT no FROM returns UNION SELECT no FROM receipts`,
+    `SELECT ref AS no FROM audit
+      UNION SELECT t.atom FROM inquiry_details d,json_tree(d.lines) t WHERE t.type='text'
+      UNION SELECT t.atom FROM invoices v,json_tree(v.lines) t WHERE t.type='text'`
+  ]) for (const row of all(query)) used.add(row.no)
   for (const row of all(`SELECT detail FROM audit WHERE instr(detail,'tile_')>0
       UNION ALL SELECT note AS detail FROM inquiry_visits WHERE instr(note,'tile_')>0`)) {
     for (const no of row.detail.match(/tile_[0-9a-f]{32}/g)||[]) used.add(no)
