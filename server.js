@@ -2,6 +2,7 @@ const http = require('http'), crypto = require('crypto'), {DatabaseSync} = requi
 if (!require('node:fs').existsSync(process.env.DB || 'data.db') && !validNewPassword(process.env.ADMIN_PW))
   throw Error('Set ADMIN_PW to at least 6 characters for first start');
 const sourceFile = process.env.DB || 'data.db'
+const localSnapshots = true
 if (require.main === module && sourceFile !== ':memory:' && require('node:fs').existsSync(sourceFile) && require('node:fs').statSync(sourceFile).size) {
   const probe = new DatabaseSync(sourceFile, {readOnly: true})
   const upgrade = !probe.prepare('PRAGMA table_info(payments)').all().some(c => c.name === 'discount') || !probe.prepare('PRAGMA table_info(designs)').all().some(c => c.name === 'maxPrice')
@@ -60,8 +61,15 @@ const allocated = id => one("SELECT COALESCE(SUM(qty),0) n FROM dlines JOIN disp
 const watchers = new Set();
 // A new process gets a new revision, so open dashboards also refresh after restarts.
 let dashboardRevision = crypto.randomUUID()
+// Shared staff views only. Booking and dispatch always validate against SQLite.
+const stockViews = new Map()
+function stockView(key, load) {
+  if (!stockViews.has(key)) stockViews.set(key, load())
+  return stockViews.get(key)
+}
 
 function notifyStock() {
+  stockViews.clear()
   dashboardRevision = crypto.randomUUID()
   for (const end of [...watchers]) end()
 }
@@ -404,19 +412,19 @@ add('POST', '/operations/backup', [A], () => {
 })
 
 add('GET', '/operations', [A], () => {
-  const stockIssues = all(`SELECT d.no FROM designs d LEFT JOIN (
+  const stockIssues = stockView('issues', () => all(`SELECT d.no FROM designs d LEFT JOIN (
  SELECT no,SUM(qty-disp-can-bo) held FROM items JOIN orders ON oid=orders.id WHERE status='Confirmed' GROUP BY no
- ) v ON v.no=d.no WHERE d.sale<COALESCE(v.held,0) OR d.sale<>CAST(d.sale AS INTEGER)`)
+ ) v ON v.no=d.no WHERE d.sale<COALESCE(v.held,0) OR d.sale<>CAST(d.sale AS INTEGER)`))
   const slips = all(`SELECT i.id FROM items i LEFT JOIN (
  SELECT item,SUM(qty) held FROM dlines JOIN dispatches ON did=dispatches.id WHERE status IN ('Draft','Loading') GROUP BY item
  ) v ON v.item=i.id WHERE i.qty-i.disp-i.can-i.bo<COALESCE(v.held,0) OR i.billed>i.disp OR i.bo<0`)
   const bills = all(`SELECT v.id FROM invoices v LEFT JOIN payments p ON v.id=p.inv AND p.reversed IS NULL
  GROUP BY v.id HAVING ROUND(v.paid,2)<>ROUND(${invoiceDiscount}+COALESCE(SUM(p.amount),0)+COALESCE((SELECT SUM(a.amount) FROM advance_use a JOIN payments z ON z.id=a.payment WHERE a.invoice=v.id AND z.reversed IS NULL),0),2) OR v.paid>v.total OR v.paid<0`)
   return {
-    backup: {
+    backup: localSnapshots ? {
       ...backupState,
       stale: !backupState.time || Date.now() - Date.parse(backupState.time) > 25 * 3600000
-    },
+    } : {local: false, stale: false, failed: false},
     stockIssues,
     slips,
     bills
@@ -458,6 +466,20 @@ add('POST', '/users', [A], (b, p, u) => {
   aud(u.id, 'User created', id, b.role);
   return {id}
 });
+
+add('POST', '/users/:id/role', [A], (b, p, u) => {
+  const id = pos(p[0], 'Team member')
+  if (id === u.id) bad('Ask another admin to change your role.')
+  if (!STAFF.includes(b.role)) bad('Choose a valid role.')
+  const member = one('SELECT name,role FROM users WHERE id=?', id)
+  if (!member) bad('Team member not found.', 404)
+  if (member.role !== b.previousRole) bad('This role changed. Refresh the team list and try again.', 409)
+  if (member.role === b.role) return {role: member.role}
+  run('UPDATE users SET role=? WHERE id=?', b.role, id)
+  run('DELETE FROM sessions WHERE uid=?', id)
+  aud(u.id, 'Role changed', id, member.name + ' (' + member.role + ' to ' + b.role + ')')
+  return {role: b.role}
+})
 
 add('POST', '/users/:id/active', [A], (b, p, u) => {
   if (!b.active && +p[0] === u.id) bad('You cannot deactivate your own account');
@@ -509,7 +531,8 @@ add('POST', '/designs/specifications', [A], (b, p, u) => {
   return stock(old.no)
 })
 
-add('GET', '/tile-labels', STAFF, () => all('SELECT no,name,colour,surface,endless,brand,size,tileType FROM designs'))
+const tileOrder = `(d.size='' OR d.size IS NULL),CAST(d.size AS INTEGER),CAST(substr(d.size,instr(lower(d.size),'x')+1) AS INTEGER),d.name COLLATE NOCASE,d.colour,d.surface,d.endless,d.brand,d.no`
+add('GET', '/tile-labels', STAFF, () => stockView('labels', () => all(`SELECT size,name,colour,surface,endless,brand,tileType,no FROM designs d ORDER BY ${tileOrder}`)))
 
 add('POST', '/designs', [A], (b, p, u) => {
   if (!b.no) {
@@ -526,15 +549,15 @@ add('POST', '/designs', [A], (b, p, u) => {
   return stock(b.no)
 });
 
-add('GET', '/designs', STAFF, () => all(`
+add('GET', '/designs', STAFF, () => stockView('designs', () => all(`
  WITH demand AS (
   SELECT i.no, ${demandTotals} GROUP BY i.no
  )
- SELECT d.no,d.name,d.brand,d.size,d.surface,d.colour,d.tileType,d.endless,d.maxPrice,
+ SELECT d.size,d.name,d.no,d.brand,d.surface,d.colour,d.tileType,d.endless,d.maxPrice,
  d.sale+d.dmg+d.qua physical,d.sale saleable,d.dmg damaged,d.qua quarantined,
  COALESCE(booked,0) booked,COALESCE(backordered,0) backordered,COALESCE(held,0) reserved,
  d.sale-COALESCE(held,0) available
- FROM designs d LEFT JOIN demand q ON q.no=d.no WHERE d.active=1 ORDER BY d.name COLLATE NOCASE,d.colour,d.surface,d.endless,d.brand,d.no`))
+ FROM designs d LEFT JOIN demand q ON q.no=d.no WHERE d.active=1 ORDER BY ${tileOrder}`)))
 
 add('GET', '/customers/:id/orders', [RC, A, S, AC], (b, [id]) => all(
 'SELECT id FROM orders WHERE cid=? AND mergedInto IS NULL ORDER BY id DESC', id).map(r => orderView(r.id)))
@@ -646,6 +669,22 @@ add('POST', '/customers', [RC, A, S], (b, p, u) => {
   return {id}
 });
 
+add('POST', '/customers/:id/details', [A], (b, [id], u) => {
+  const c = one('SELECT * FROM customers WHERE id=?', id) || bad('Customer not found', 404)
+  if (c.name !== b.oldName || c.mobile !== b.oldMobile) bad('Customer details changed. Refresh and try again.', 409)
+  const name = typeof b.name === 'string' && b.name.trim()
+  const mobile = typeof b.mobile === 'string' && b.mobile.trim()
+  if (!name || !mobile) bad('Name and mobile required')
+  if (mobile !== c.mobile) {
+    mob(mobile)
+    const match = customerByPhone(mobile)
+    if (match && match.id !== c.id) bad('Mobile already registered to another customer.', 409)
+  }
+  run('UPDATE customers SET name=?, mobile=? WHERE id=?', name, mobile, c.id)
+  aud(u.id, 'Customer details updated', c.id, name)
+  return {id: c.id}
+})
+
 add('GET', '/customers/by-mobile/:m', [A, S, AC], (b, p) => customerByPhone(p[0]) || bad('Not found', 404));
 // Keep the original first-line columns for old records. New quotes snapshot every design.
 db.exec(`CREATE TABLE IF NOT EXISTS inquiry_details(
@@ -700,7 +739,6 @@ add('POST', '/inquiries', desks, saveInquiry)
 add('POST', '/cart/autosave', desks, (b, p, u) => saveInquiry(b, p, u, true))
 
 function saveInquiry(b, p, u, autosave = false) {
-  const owner = ownerId(b.owner ?? u.id)
   if (!b.mobile) bad('Enter a mobile number')
   const input = b.lines === undefined ? [b] : b.lines
   if (!Array.isArray(input) || !input.length) bad('Add at least one design')
@@ -725,6 +763,8 @@ function saveInquiry(b, p, u, autosave = false) {
   }
   const prior = b.replaces ? openInquiry(b.replaces, b, u) : null
   if (prior && (prior.cid !== c.id || prior.status === 'Closed' || b.revision !== prior.revision)) bad('Refresh the original quotation before revising it.', 409)
+  // Existing carts keep their owner when that person moves to a different desk.
+  const owner = prior && b.owner === prior.owner ? prior.owner : ownerId(b.owner ?? u.id)
   const first = lines[0]
   if (autosave) {
     if (!prior || prior.owner !== owner) bad('Reopen the current cart before saving.', 409)
@@ -1337,6 +1377,15 @@ add('POST', '/customers/:id/checkout', desks, (b, [cid], u) => {
 add('GET', '/inquiries', desks, (b, p, u) => inquiryRows("q.status IN ('Pending','Follow-Up') ORDER BY q.followup='',q.followup,q.id DESC", u))
 
 add('GET', '/customers/:id/inquiries', desks, (b, p, u) => inquiryRows('q.cid=? ORDER BY q.id DESC', u, p[0]))
+
+add('DELETE', '/customers/:id/rates/:rateId', [A], (b, [cid, id], u) => {
+  const quote = one("SELECT * FROM rates WHERE cid=? AND id=? AND type='Quoted'", cid, id)
+  if (!quote) bad('Quote not found', 404)
+  if (quote.ts !== b.ts) bad('Quote changed. Refresh and try again.', 409)
+  run("DELETE FROM rates WHERE id=? AND type='Quoted'", quote.id)
+  aud(u.id, 'Quoted rate deleted', quote.cid, quote.no + ' at ' + quote.rate + ' (#' + quote.id + ', ' + quote.ref + ')')
+  return {ok: true}
+})
 
 add('GET', '/customers/:id/rates', [RC, A, S, AC], (b, p, u) => all("SELECT * FROM rates WHERE cid=? AND (? <> 'reception' OR type='Quoted') ORDER BY id DESC", p[0], u.role));
 

@@ -2,7 +2,7 @@
 process.env.ADMIN_PW = 'test-only-password';
 process.env.DB = ':memory:';
 const assert = require('assert'), server = require('./server');
-let base, pass = 0;
+let base, pass = 0, failed = 0;
 const call = async(tok, m, p, b) => {
   const r = await fetch(base + p, {
     method: m,
@@ -17,6 +17,7 @@ const T = async(n, f) => {
     pass++;
     console.log('PASS', n)
   } catch (e) {
+    failed++;
     console.log('FAIL', n, '-', e.message);
     process.exitCode = 1
   }
@@ -132,6 +133,19 @@ server.listen(0, async() => {
     const r = (await call(sa, 'GET', `/rates/${cid}/A`)).b;
     assert.deepEqual(r, {quoted: 12, agreed: 10, billed: 10})
   });
+  await T('Only admins can delete a single quoted rate', async() => {
+    const path = '/customers/' + cid + '/rates'
+    const records = (await call(ad, 'GET', path)).b
+    const q = records.find(x => x.type === 'Quoted' && x.rate === 12)
+    const url = path + '/' + q.id
+    assert.equal((await call(sa, 'DELETE', url, q)).s, 403)
+    for (const r of records.filter(x => x.type !== 'Quoted'))
+      assert.equal((await call(ad, 'DELETE', path + '/' + r.id, r)).s, 404)
+    assert.equal((await call(ad, 'DELETE', url, {ts:'old'})).s, 409)
+    assert.equal((await call(ad, 'DELETE', url, {ts:q.ts})).s, 200)
+    assert.deepEqual((await call(ad, 'GET', path)).b, records.filter(x => x.id !== q.id))
+    assert.deepEqual((await call(ad, 'GET', '/rates/' + cid + '/A')).b, {quoted:11, agreed:10, billed:10})
+  })
   await T('7.8 Reconciliation adjustment needs reason', async() => {
     assert.equal((await call(ad, 'POST', '/adjustments', {no: 'A', diff: -7})).s, 400);
     const r = await call(ad, 'POST', '/adjustments', {no: 'A', diff: -7, reason: 'Count'});
@@ -609,6 +623,18 @@ server.listen(0, async() => {
     assert.equal(updated.available, old.available);
     assert.equal(updated.reserved, old.reserved)
   })
+  await T('Stock tools require a design selection and keep removal separate', async() => {
+    const page = await client('admin', ad, 'return views.stock()')
+    for (const id of ['an','mn','xn']) {
+      assert(page.includes('<select id="' + id + '"><option value="" disabled selected>Choose a design</option>'))
+    }
+    assert(page.includes('value="quarantined">Set aside'))
+    assert(page.includes('</section>\n <details class="card designAccess">'))
+    assert(!page.slice(0, page.indexOf('designAccess')).includes('onclick="delDes()"'))
+    assert(!(await client('sales', sa, 'return views.stock()')).includes('designAccess'))
+    const receipt = await client('admin', ad, "return purchaseLog([{ts:Date.now(),no:'T1',received:3,damaged:1}])")
+    assert(receipt.includes('1 receipt</small>'))
+  })
   await T('Tile stock filters and designer dropdown render for staff', async() => {
     const html = await client('sales', sa, "return views.stock()")
     assert(html.includes('by-brand') && html.includes('by-surface') && html.includes('Glossy') && !html.includes('id="tileEditor"'))
@@ -887,6 +913,21 @@ server.listen(0, async() => {
     const ops = (await call(ad, 'GET', '/operations')).b
     assert.deepEqual([ops.bills, ops.stockIssues, ops.slips], [[], [], []])
   })
+  await T('Daily checks distinguish local snapshots and disconnected Drive', async() => {
+    const ops = (await call(ad, 'GET', '/operations')).b
+    const local = typeof server.on === 'function'
+    const [page, warning] = await client('admin', ad, 'return [await checks(),backupWarning((await api("GET","/operations")).backup)]')
+    assert.equal(page.includes('Back up now'), local)
+    assert.equal(page.includes('Google Drive is not connected'), !local)
+    assert.equal(!!ops.backup.stale, local)
+    assert.equal(warning, true)
+    if (!local) {
+      assert.equal((await call(sa,'POST','/operations/download',{})).s,403)
+      assert.equal((await call(sa,'POST','/operations/drive',{})).s,403)
+      assert.equal((await call(ad,'POST','/operations/drive',{})).s,409)
+    }
+    assert(page.includes('Stock, dispatch and payment checks'))
+  })
   await T('Editing a stale order cannot overwrite a later change', async() => {
     const previous = {qty: itm.qty, rate: itm.rate, sent: 0, cancelled: 0}
     assert.equal((await call(sa, 'POST', '/items/' + itm.id + '/edit', {qty: 30, previous})).s, 409)
@@ -952,15 +993,15 @@ server.listen(0, async() => {
     assert(surfaces.includes('Glossy') && surfaces.includes('17 available') && surfaces.includes('Matt') && surfaces.includes('0 available'))
     const designs = await browseTest(finish)
     assert(designs.includes('Pearl') && designs.includes('Stone') && !designs.includes('Choose a brand'))
-    assert(designs.includes('<b>Ivory1</b>') && designs.includes('<b>Ivory2</b>') && !/White|Sand/.test(designs))
+    assert(designs.includes('<b>600 X 600 mm \u00b7 Ivory1</b>') && designs.includes('<b>600 X 600 mm \u00b7 Ivory2</b>') && !/White|Sand/.test(designs))
     assert((await browseTest(['', ''])).includes('<b>Legacy</b>'))
   })
   await T('Direct search, view designs and availability filters respect selection', async() => {
-    assert((await browseTest([], 'IVORY2')).includes('<b>Ivory2</b>'))
+    assert((await browseTest([], 'IVORY2')).includes('<b>600 X 600 mm \u00b7 Ivory2</b>'))
     assert((await browseTest(['600x600'], 'White')).includes('No matching designs'))
     assert(!(await browseTest(['600x600'], '', 'yes')).includes('Matt'))
     assert((await browseTest(['600x600'], '', 'no')).includes('Matt'))
-    assert((await browseTest([], '', 'all', true)).includes('<b>Sand</b>'))
+    assert((await browseTest([], '', 'all', true)).includes('<b>600 X 600 mm \u00b7 Sand</b>'))
   })
   await T('Navigation and live refresh preserve the selection and update counts', async() => {
     const checks = await client('sales', sa, `
@@ -977,11 +1018,12 @@ server.listen(0, async() => {
  stockData[0].available=9
  drawStock()
  const updated=pane.innerHTML.includes('<b>9</b>')&&pane.innerHTML.includes('Tile designs')
- const leaf=pane.innerHTML.includes('<b>Ivory1</b>')
+ const leaf=pane.innerHTML.includes('<b>600 X 600 mm \u00b7 Ivory1</b>')
  upStock(1)
  const back=pane.innerHTML.includes('Choose a surface finish')
- resetStock()
- return [before,updated,leaf,back,pane.innerHTML.includes('Choose a size')]
+resetStock()
+ const cleared=controls['#ds'].value===''
+return [before,updated,leaf,back,pane.innerHTML.includes('Choose a size') && cleared]
  }finally{delete globalThis.document}`)
     assert.deepEqual(checks, [true, true, true, true, true])
   })
@@ -1021,6 +1063,27 @@ server.listen(0, async() => {
  slipTotal(control)
  return [before,output.textContent]`)
     assert.deepStrictEqual(values, ['6 tiles selected', 'Check quantities'])
+  })
+  await T('Home shortcuts open the right tasks for each role', async() => {
+    for (const [r, token, first, count] of [
+      ['admin', ad, 'cart', 6], ['sales', sa, 'cart', 6], ['reception', desk, 'slips', 5],
+      ['accounts', ac, 'billing?view=due&receive=1', 4], ['godown', go, 'godown', 2]
+    ]) {
+      const html = await client(r, token, 'return deskHeader()')
+      const routes = [...html.matchAll(/class="deskTask" href="#([^"]+)"/g)].map(m => m[1])
+      assert.equal(routes[0], first, r)
+      assert.equal(new Set(routes).size, count, r)
+      assert.equal(routes.includes('cart?view=open'), ['sales','admin','reception'].includes(r))
+      assert.equal(routes.includes('billing?view=due&receive=1'), ['admin','accounts'].includes(r))
+    }
+  })
+  await T('Sale steps allow review only after a cart exists', async() => {
+    const [start, tiles, saved, review] = await client('sales', sa,
+      'return [await inquiryDesk(), saleProgress(1,7), saleProgress(1,7,9,2), saleProgress(2,7,9,2)]')
+    assert(start.includes('aria-current="step"><b>1</b>Customer') && start.includes('newBuyer'))
+    assert(tiles.includes('href="#cart"') && !tiles.includes('review=1'))
+    assert(saved.includes('href="#cart/7?cart=9&review=1"'))
+    assert(review.includes('aria-current="step"><b>3</b>Review (2)') && review.includes('href="#cart/7?cart=9"'))
   })
   await T('Home screens and search stay inside each staff role', async() => {
     for (const [r, t, title] of [['admin', ad, 'Showroom overview'], ['sales', sa, 'Sales desk'], ['godown', go, 'Dispatch queue'], ['accounts', ac, 'Accounts desk']]) {
@@ -1545,12 +1608,109 @@ server.listen(0, async() => {
     const carts = (await call(sa, 'GET', '/customers/' + id + '/inquiries')).b
     assert.deepEqual(carts.map(c => [c.id, c.lines[0].rate, c.lines[0].qty]), [[q.id, 95, 7]])
   })
+  await T('Tile editor supports batch entry, escaped suggestions and required pattern', async() => {
+    const html = await client('admin', ad, `return tileEditor([{no:'test',brand:'A & B',name:'<sample>'}])`)
+    assert(html.includes('id="anotherTile"') && html.includes('id="tile-endless" required'))
+    assert(html.includes('A &amp; B') && !html.includes('<sample>'))
+    assert(html.includes('data-field="colour"') && html.includes('data-field="size"'))
+  })
+  await T('Tile preview converts mm to square feet, rejects zero sizes and clears stale rates', async() => {
+    const preview = await client('admin', ad, `
+      const fields = {}
+      globalThis.document = {querySelector: k => fields[k] ||= {value:'', style:{}, setCustomValidity(m){this.error=m}}, querySelectorAll:()=>[]}
+      try {
+        $('#tile-maxPrice').value='150'
+        $('#tile-colour').value='Ivory'
+        pickSpec({dataset:{field:'size'},value:'600 × 1200'})
+        const result = [$('#sampleRate').textContent,$('#sizeSample').style.width,$('#tile-size').error]
+        $('#tile-size').value='0 x 300'
+        previewSpec()
+        return [...result,$('#sampleRate').hidden,!!$('#tile-size').error]
+      } finally {delete globalThis.document}
+    `)
+    assert.deepEqual(preview, ['≈ ₹19.35 per sq ft','52px','',true,true])
+  })
+  await T('Tile form saves an addition and edits the same catalogue entry', async() => {
+    const result = await client('admin', ad, `
+      const fields = {}
+      globalThis.document = {querySelector:k=>fields[k] ||= {value:'',style:{},isConnected:true,setCustomValidity(){}},querySelectorAll:()=>[]}
+      globalThis.location = {hash:'#stock'}
+      try {
+        show = async()=>{}
+        toast = (msg,ok)=>{if(!ok)throw Error(msg)}
+        $('#dm').value='Preview test'
+        for(const [key,value] of Object.entries({size:'600 × 1200',surface:'Matt',colour:'Grey',brand:'Example',endless:'yes',maxPrice:'190'})) $('#tile-'+key).value=value
+        await newD()
+        const added = (await api('GET','/designs')).find(x=>x.name==='Preview test')
+        $('#tileChoose').value = added.no
+        await fillTile(added.no)
+        $('#tile-colour').value='Ivory'
+        await newD()
+        const edited = await api('GET','/stock/'+added.no)
+        await api('DELETE','/designs/'+added.no)
+        return [added.size,edited.colour,$('#saveTile').textContent]
+      } finally {delete globalThis.document;delete globalThis.location}
+    `)
+    assert.deepEqual(result,['600 × 1200','Ivory','Save changes'])
+  })
+
+  await T('Only admins can change other roles, invalidating sessions and logging the change', async() => {
+    const name = 'role-test', password = 'staff-test-231'
+    const {id} = await post(ad, '/users', {name, password, role:'sales'})
+    const path = '/users/' + id + '/role'
+    const first = await login(name,password), second = await login(name,password)
+    const change = {role:'admin', previousRole:'sales'}
+    const self = (await call(ad,'GET','/users')).b.find(x => x.name === 'admin')
+    assert.equal((await call(first,'POST',path,change)).s,403)
+    assert.equal((await call(ad,'POST','/users/'+self.id+'/role',{role:'sales',previousRole:'admin'})).s,400)
+    assert.equal((await call(ad,'POST',path,{...change,role:'owner'})).s,400)
+    assert.equal((await call(ad,'POST','/users/99999999/role',change)).s,404)
+    const page = await client('admin',ad,'return views.users()')
+    assert(page.includes('editRole(this,'+id+')') && !page.includes('editRole(this,'+self.id+')'))
+    assert.equal((await call(ad,'POST',path,change)).s,200)
+    for (const token of [first,second]) assert.equal((await call(token,'GET','/users')).s,401)
+    const elevated = await login(name,password)
+    assert.equal((await call(elevated,'GET','/users')).s,200)
+    assert.equal((await call(ad,'POST',path,{...change,role:'accounts'})).s,409)
+    await post(ad,path,{previousRole:'admin',role:'godown'})
+    assert.equal((await call(elevated,'GET','/users')).s,401)
+    assert.equal((await call(await login(name,password),'GET','/users')).s,403)
+    const logs = (await call(ad,'GET','/audit')).b.filter(x => x.action === 'Role changed' && x.ref === String(id))
+    assert.equal(logs.length,2)
+    assert(logs[0].detail.includes('admin to godown') && logs[0].uid === self.id)
+  })
+  await T('Transferring staff keeps existing carts editable without allowing new assignments', async() => {
+    const name = 'transfer-test', password = 'staff-test-432'
+    const {id} = await post(ad,'/users',{name,password,role:'sales'})
+    const mobile = '9876543217'
+    const {id: cid} = await post(sa,'/customers',{name:'Transfer test',mobile})
+    const q = await post(await login(name,password),'/customers/'+cid+'/cart/add',{line:{no:'CT1',rate:100}})
+    await post(ad,'/users/'+id+'/role',{previousRole:'sales',role:'accounts'})
+    const body = {cid,mobile,owner:id,lines:[{no:'CT1',qty:2,rate:100}]}
+    const saved = await post(ad,'/cart/autosave',{...body,replaces:q.id,revision:q.revision})
+    assert.equal(saved.id,q.id)
+    assert.equal((await call(ad,'POST','/inquiries',body)).s,400)
+  })
+  await T('Admin edits customer details without duplicates or stale overwrites', async () => {
+    const {id} = await post(ad, '/customers', {name:'Before',mobile:'9123456798'})
+    const url = '/customers/' + id
+    const change = (token, mobile) => call(token,'POST',url+'/details',{oldName:'Before',oldMobile:'9123456798',name:'After',mobile})
+    const html = await client('admin', ad, "ARG='"+id+"';return views.customers()")
+    assert(html.includes('Edit customer details') && html.includes('id="customerEdit"') && !/Change customer|Deactivate/.test(html))
+    assert.equal((await change(sa,'9123456799')).s,403)
+    assert.equal((await change(ad,'9000000000')).s,409)
+    assert.equal((await change(ad,'9123456799')).s,200)
+    assert.equal((await change(ad,'9123456798')).s,409)
+    const saved = (await call(ad,'GET',url)).b
+    assert.equal(saved.name,'After')
+    assert.equal(saved.mobile,'9123456799')
+  })
   await T('User list admin-only; deactivation kills access', async() => {
     assert.equal((await call(sa, 'GET', '/users')).s, 403);
     const u = (await call(ad, 'GET', '/users')).b.find(x => x.name === 'sales');
     await call(ad, 'POST', `/users/${u.id}/active`, {active: false});
     assert.equal((await call(sa, 'GET', '/designs')).s, 401)
   });
-  console.log(`\n${pass} passed`);
+  console.log(`\n${pass} passed, ${failed} failed`);
   server.close();
 });

@@ -1,0 +1,94 @@
+SHOWROOM 3.1 | KEEP THIS PAGE AT THE COUNTER
+
+CUSTOMER CART
+1. Choose Start sale. Search by name or phone, or register a new customer.
+   A returning customer opens their latest open cart. Use Other carts / new cart
+   to choose a different project or start a separate one.
+2. The design maximum is the starting price. Adjust it to the quoted amount.
+   Choose Add tiles. Search a design, enter the quoted rate and press Add to cart.
+   Use Quote only to save a rate in customer history without adding a tile to the cart.
+3. Open View cart to edit quantities and prices. Quantities, rates and referrals save automatically after you pause. Check for Cart saved before closing the browser. Save now saves immediately.
+   Confirm order also saves the changes. All quantities are required at confirmation.
+4. Open Print / WhatsApp. Verify the customer and country code before sending.
+5. Close cart ends a sale without ordering. Saved rates stay in customer history.
+6. Reception, sales or admin can convert every line together. Review the shortage prompt carefully.
+   Stock is reserved only at order confirmation.
+
+SHORTCUTS
+Tap Find or press / outside an input. Search by name, mobile, design or # followed by a record number.
+Use Search list beside long dropdowns. Tap a match to select it.
+Home shows your team's work. Tap Refresh to check for new entries.
+Reception can open a customer waiting for a slip. Godown can open a slip directly from the queue.
+Always match the slip to the paper before release. Low stock means 0 to 10 available tiles.
+
+SALES
+Open Stock. Tap a size, then finish to see all brands together. Filter by brand if needed. Tap View designs to skip ahead.
+Available tiles are free to sell. Use All sizes to return or Reset to clear all filters.
+Find a customer by mobile. Check the name and number. Check Stock for the design name, colour, finish, pattern, brand and size. Choose Endless if the pattern continues across adjacent tiles. Verify older tiles marked Pattern not specified.
+Enter each quantity and unit rate. Add the design. Review the total. Confirm to reserve.
+Use backorder only if the customer agrees to wait for the shortage.
+An unfinished order keeps the same number. A draft does not reserve stock.
+
+RECEIVING STOCK
+Under Stock, choose Receive stock. Search by name, colour, size, brand, finish or pattern.
+If several designs match, tap the correct one or use arrow keys and Enter.
+Include damaged tiles in the received total. Check the saleable quantity before saving.
+
+RETURNS
+Choose a customer, then a delivered design. Verify the remaining quantity.
+Split the return between saleable, damaged and quarantined tiles and enter a reason.
+A stock return does not change the customer's balance or record a refund.
+
+RECEPTION
+Open Customers and search by name or mobile. Check reserved and backordered tiles.
+Customer order lists show only orders waiting for dispatch. Use Orders > Completed for history or Orders > Draft for drafts.
+Choose View / edit orders to change quantities or rates, cancel remaining tiles or open the cart to add designs.
+Use Start sale for new orders. For older drafts choose Move to cart, then review and confirm. Verify the customer before saving.
+Only accept a backorder if the customer agrees to wait. Open slips hold reserved tiles.
+
+1. Open Print slips and search by mobile number.
+2. Check the customer. Enter the tiles to send. Leave other lines blank.
+3. Save & print slip. Give the paper to Godown.
+Printer failed? Choose Print again on the existing slip.
+Wrong quantity? Collect the paper and cancel the slip before replacing it.
+
+GODOWN
+1. Enter the paper slip number and press Open slip.
+2. Match the customer, tile details and quantities. Load exactly what is listed.
+3. Enter vehicle number, and driver name. Enter the phone if known.
+4. The customer is expected to pay freight directly.
+5. Press Release goods once and confirm. Mark the paper SENT.
+6. If the customer did not pay, open Send tiles > Dispatch history. Find the slip, choose Not paid by customer and save the freight amount for Accounts.
+If the slip is missing, cancelled, already used or different from the load, stop and contact Reception.
+
+ACCOUNTS
+Billing shows deliveries waiting for an invoice. Check customer, mobile, tiles and value before creating it.
+Unpaid freight is billed automatically. If all deliveries are already billed, the system issues a separate freight invoice. Paying a driver and collecting a customer payment are separate actions.
+Search by name or mobile in Billing and choose Collect payment. Enter the amount received or tap Full balance. Cash is selected initially. Check the remaining amount and save. Enter the transaction reference for UPI or bank transfers and the cheque number for cheques. Print the receipt.
+To reprint, open Day book or the customer profile. Do not record the payment again.
+For an incorrect entry, ask the admin to reverse the receipt with a reason. A reversal does not transfer money.
+
+OWNER
+Review the oldest unpaid invoices on Overview. Age counts days since issue, regardless of payment terms.
+Review Day book by date. Match cash and bank records separately, then verify driver payments.
+Check unbilled deliveries in Billing and open slips in Print slips. Review Daily checks and back up.
+Staff report shows recorded actions. Use Day book for net receipts after corrections.
+
+IF THE CONNECTION DROPS
+Do not start a second entry. When reconnected, check the saved record, invoice, receipt or slip first.
+
+CUSTOMER STATEMENT
+Search for a customer in Billing and open their statement.
+Debits increase the balance. Credits reduce it. Select a dispatch to expand details.
+The balance includes unbilled tiles. Invoice goods before recording payment.
+Reversals appear separately. Returns do not generate a financial credit.
+
+ADVANCES AND UNSETTLED CUSTOMERS
+Enter advance received in View cart before confirming, with method and reference. Only record money already received. The receipt appears in Day book. Advances and customer payments settle the oldest unpaid invoices first across all orders for that customer. Excess advance carries forward as credit.
+In Billing use Print for one unbilled customer or Print all. This summary does not create invoices. Unsettled customers shows invoice dues plus unbilled deliveries less customer credit. Choose Collect payment to pay multiple invoices with one receipt. Credit means the customer has paid ahead.
+
+PARTIAL PAYMENTS
+Keep balance pending leaves the unpaid amount due. Choose Settle with discount only to waive the entire remaining invoiced balance for that customer. Verify the discount before saving. Day book shows discounts separately. Reversing the receipt also reverses its discount.
+
+Printed receipts show the current amount applied to each invoice, discounts and any remaining credit from that payment. Reprints reflect later allocations.
+After cancelling an unpaid freight-only invoice, find the charge under Dispatched but not billed and choose Create invoice to reissue it.

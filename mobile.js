@@ -15,8 +15,8 @@ function tileIcon(size) {
       const u = (x + y + 1 - size) / size
       const v = (y - x) / size
       const inside = [u, v].every(n => Math.abs(n) > .024 && Math.abs(n) < .34)
-      const color = !inside ? 0x3044aa : v < 0 && u < 0 ? 0xff9963 :
-        u > 0 && v > 0 ? 0x91a4ff : 0xfff9ed
+      const color = !inside ? 0x132343 : v < 0 && u < 0 ? 0xffb370 :
+        u > 0 && v > 0 ? 0x82acff : 0xfff9ed
       pixels.writeUIntBE(color, y * stride + 1 + 3 * x, 3)
     }
   }
@@ -27,7 +27,7 @@ function tileIcon(size) {
 
 const manifest = {
   id: '/', name: 'Showroom ERP', short_name: 'Showroom', start_url: '/', scope: '/',
-  display: 'standalone', background_color: '#f5f6fb', theme_color: '#3044aa',
+  display: 'standalone', background_color: '#f4f6fb', theme_color: '#132343',
   icons: [192, 512].map(n => ({
     src: '/tile-' + n + '.png', sizes: n + 'x' + n, type: 'image/png', purpose: 'any maskable'
   }))
@@ -39,7 +39,7 @@ self.addEventListener('fetch', event => {
   if (event.request.mode !== 'navigate' || event.request.method !== 'GET') return
   event.respondWith(fetch(event.request).catch(() => new Response(
     '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Showroom offline</title>' +
-    '<main style="font:18px system-ui;color:#3044aa;padding:10vw"><h1>Showroom ERP</h1>' +
+    '<main style="font:18px system-ui;color:#132343;padding:10vw"><h1>Showroom ERP</h1>' +
     '<p>Cannot reach the showroom. Reconnect to check current stock and recent transactions.</p>' +
     '<a href="/" style="color:inherit">Try again</a></main>',
     {status: 503, headers: {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}

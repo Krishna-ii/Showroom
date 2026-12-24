@@ -22,7 +22,7 @@ const desktop=fs.readFileSync('server.js','utf8')
 const fixture=desktop.slice(desktop.indexOf('server.installOrderFixtures ='))
 const source=fs.readFileSync('cloud/worker.mjs','utf8').replace('  return (req,body)=>',fixture+'\n  return (req,body)=>')
 const server={listen(_,fn){fn()},address(){return {port:1234}},close(){}}
-const Shop=new Function('crypto','server',source.slice(source.indexOf('export class Shop')).replace('export class','class')+';return Shop')(crypto,server)
+const Shop=new Function('crypto','server','DurableObject',source.slice(source.indexOf('export class Shop')).replace('export class','class')+';return Shop')(crypto,server,class {constructor(ctx,env){this.ctx=ctx;this.env=env}})
 const shop=new Shop({storage},{ADMIN_PW:'test-only-password',PEPPER:'x'.repeat(48)})
 const fetch=(url,options)=>shop.fetch(new Request(url,options))
 new Function('require','fetch','server',fs.readFileSync('test.js','utf8').replace(", server = require('./server')",''))(createRequire(new URL('../test.js',import.meta.url)),fetch,server)

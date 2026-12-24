@@ -1,15 +1,22 @@
+let stockScans = 0
 // Run with npm run test:multi. No HTTP listener, live credentials or persistent database.
 import assert from 'node:assert/strict'
 import { DatabaseSync } from 'node:sqlite'
 import { randomUUID } from 'node:crypto'
 import './build.mjs'
 
+import {registerHooks} from 'node:module'
+registerHooks({resolve(specifier,context,next){
+  if(specifier==='cloudflare:workers') return {shortCircuit:true,url:'data:text/javascript,export class DurableObject {constructor(ctx,env){this.ctx=ctx;this.env=env}}'}
+  return next(specifier,context)
+}})
 // Import after the build, so this exercises the current application without legacy fixture routes.
 const { default: worker, Shop } = await import('./worker.mjs')
 const db = new DatabaseSync(':memory:')
 const storage = {
   sql: {
     exec(query, ...args) {
+      if (query.includes('FROM designs d LEFT JOIN demand')) stockScans++
       if (/^CREATE|^ALTER/i.test(query.trim())) return db.exec(query)
       const rows = db.prepare(query).all(...args)
       return { toArray: () => rows, one: () => rows[0] }
@@ -171,7 +178,9 @@ const after = await ok(reception[0], '/dashboard-version')
 assert.notEqual(after.revision, before.revision)
 assert.ok(performance.now() - started < 10000, 'Stock watches timed out')
 assert.ok(events.every(event => event.refresh))
+stockScans = 0
 const lists = await Promise.all(viewers.map(token => ok(token, '/designs')))
+assert.equal(stockScans, 1, 'All staff should share one stock scan')
 for (const list of lists) assert.equal(list.find(d => d.no === 'TILE-1').available, 7)
 console.log('PASS 8 staff sessions received refresh signals and read the updated stock')
 await ok(sales[0], '/logout', {})

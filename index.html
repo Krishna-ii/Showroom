@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Showroom, Inventory &amp; Dispatch</title>
 <link rel="manifest" href="/app.webmanifest">
 <link rel="apple-touch-icon" href="/tile-180.png">
-<meta name="theme-color" content="#3044aa">
+<meta name="theme-color" content="#132343">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Showroom">
 <style>
@@ -10,7 +10,7 @@
   body nav#nav {padding-bottom:env(safe-area-inset-bottom,0px)}
   body button.a {min-height:44px}
 }
-:root{--bg:#f4f3ef;--card:#fff;--tx:#1b1f1d;--mut:#6a6f6b;--ac:#3044aa;--ac2:#eaf3ef;--bd:#e3e1da;--bad:#b3261e;--ok:#1a7a3f;--warn:#9a6700;--info:#245a9e;--on:#fff;--sh:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04)}
+:root{--bg:#f4f3ef;--card:#fff;--tx:#1b1f1d;--mut:#6a6f6b;--ac:#294fc5;--ac2:#eaf3ef;--bd:#e3e1da;--bad:#b3261e;--ok:#1a7a3f;--warn:#9a6700;--info:#245a9e;--on:#fff;--sh:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.04)}
 @media(prefers-color-scheme:dark){:root{--bg:#121413;--card:#1c1f1e;--tx:#ecebe6;--mut:#9a9d98;--ac:#5fc0a3;--ac2:#22302b;--bd:#2f3331;--bad:#f2867f;--ok:#6fd08c;--warn:#e3b64f;--info:#7db4f0;--on:#0f1a16;--sh:none;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--bd)}
@@ -36,7 +36,7 @@ a{color:var(--ac)}td,th{font-variant-numeric:tabular-nums}
 #stk td:nth-child(2){background:var(--ac2);color:var(--ac)}
 @media(max-width:600px){#stk td,#stk th{padding:9px 6px;font-size:12px}.tw td:first-child,.tw th:first-child{position:sticky;left:0;background:var(--card)}input,select{font-size:16px}}
 @media screen {
-:root {color-scheme:light;--bg:#f3f6f9;--card:white;--tx:#162d40;--mut:#53677a;--ac:#3044aa;--ac2:#def5ed;--on:white;--bd:#dce4ea;--sh:0 2px 5px #17324906;--bad:#b62c3e;--warn:#904400;--ok:#3044aa;--info:#245484}
+:root {color-scheme:light;--bg:#f3f6f9;--card:white;--tx:#162d40;--mut:#53677a;--ac:#294fc5;--ac2:#def5ed;--on:white;--bd:#dce4ea;--sh:0 2px 5px #17324906;--bad:#b62c3e;--warn:#904400;--ok:#294fc5;--info:#245484}
 body {font:15px/1.5 "Segoe UI",system-ui,sans-serif}
 header{height:68px;padding:0 4%;background:white}
 .logo{background:#096e62;border-radius:10px}
@@ -102,7 +102,8 @@ label.field input,label.field select{font-size:16px;color:var(--tx)}
 .subtabs button[aria-pressed=true]{background:var(--ac);color:white}
 @media(max-width:960px){
  body.signed{padding:0}
- nav{top:auto;right:0;bottom:0;width:100%;flex-direction:row;padding:5px 4px calc(5px + env(safe-area-inset-bottom));gap:1px}
+ nav{top:auto;right:0;bottom:0;width:100%;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:clamp(6px,2vw,10px)}
+ #nav:not(.expanded) button.saleShortcut{flex-grow:1.25}
  nav button{flex:1;flex-direction:column;justify-content:center;gap:4px;padding:6px 2px;font-size:11px;min-height:52px}
  nav .title,nav button.extra{display:none}
  nav .more{display:flex}
@@ -226,14 +227,12 @@ kbd{padding:2px 9px;border:1px solid var(--bd);border-radius:6px;background:var(
 }
 @media print{#pr .tw{overflow:visible}#pr table{display:table;min-width:0}#pr tr{break-inside:avoid}}
 .ratesOnly .quoteNumbers{grid-template-columns:1fr}.ratesOnly .quoteNumbers label:first-child,.ratesOnly .quoteNumbers b{display:none}
-.saleSteps{margin:18px 0;gap:12px}
 .cartShop .find{width:100%}
 .shopResult{width:100%;border:0;border-top:1px solid var(--bd);font:inherit;color:var(--tx);background:transparent;text-align:left;cursor:pointer;padding:14px 8px}
 .shopResult strong{color:var(--ac)}
 #cartEntry,#cartFeedback:not(:empty){padding:16px;margin:12px 0;background:var(--ac2);border-radius:12px}
 #cartEntry input{min-height:46px;font-size:18px}
 #cartEntry .row{align-items:end}
-.saleSteps summary{cursor:pointer}
 #cartStatus{margin-top:12px}
 #cartConfirm{margin-left:auto}
 .quoteSheet small{display:block;text-transform:none}
@@ -263,11 +262,11 @@ kbd{padding:2px 9px;border:1px solid var(--bd);border-radius:6px;background:var(
 #who{text-transform:none;overflow-wrap:anywhere}</style><style>
 .billNav{display:grid;grid-template-columns:repeat(3,1fr);background:#e4eee9;border-radius:14px;padding:5px;margin:12px 0 20px}
 .billNav a{text-align:center;padding:14px 2px;border-radius:10px;text-decoration:none;font-weight:700;color:#245748;font-size:clamp(13px,3vw,16px)}
-.billNav a[aria-current],.billNav a:hover{background:#3044aa;color:white}
+.billNav a[aria-current],.billNav a:hover{background:#294fc5;color:white}
 .bookPanel{background:white;border:1px solid #d6e4de;border-radius:12px;margin:8px 0;overflow:hidden}
 .bookPanel>summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:15px;color:#183f36;font-weight:600;list-style:none}
 .bookPanel>summary::-webkit-details-marker{display:none}
-.bookPanel>summary strong{margin-left:auto;color:#3044aa;font-size:clamp(16px,4vw,21px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bookPanel>summary strong{margin-left:auto;color:#294fc5;font-size:clamp(16px,4vw,21px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .bookPanel small{display:block;color:#566d67;font-weight:400;margin-top:4px}
 .bookPanel>summary:after{content:'+';font-size:20px}
 .bookPanel[open]>summary:after{content:'−'}
@@ -277,7 +276,7 @@ kbd{padding:2px 9px;border:1px solid var(--bd);border-radius:6px;background:var(
 </style><style>@media screen{
 .pageTools,.taskLinks,.listSearch{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 .pageTools button,.pageTools a,.taskLinks a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 13px;border:1px solid #cfdfda;background:white;color:#225746;border-radius:10px;text-decoration:none;font:600 14px/1.3 system-ui;cursor:pointer}
-.pageTools .taskButton,.pageTools button:hover,.pageTools a:hover,.taskLinks a:hover{background:#3044aa;color:white;border-color:#3044aa}
+.pageTools .taskButton,.pageTools button:hover,.pageTools a:hover,.taskLinks a:hover{background:#294fc5;color:white;border-color:#294fc5}
 .taskLinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .taskLinks a{justify-content:flex-start;min-height:46px}
 .listSearch input{flex:1;min-width:120px;max-width:380px}
@@ -286,7 +285,7 @@ kbd{padding:2px 9px;border:1px solid var(--bd);border-radius:6px;background:var(
 #m .customerDirectory a[hidden],#m tr[hidden],#m details[hidden]{display:none!important}
 #m summary{cursor:pointer;padding-block:9px}
 #m :focus-visible,#findDialog :focus-visible,#nav :focus-visible{outline:3px solid #25987c;outline-offset:3px}
-#jumpTop{position:fixed;bottom:24px;right:20px;z-index:5;border:0;border-radius:50%;height:46px;width:46px;background:#3044aa;color:white;font-size:23px;cursor:pointer;box-shadow:0 4px 16px #102e4030}
+#jumpTop{position:fixed;bottom:24px;right:20px;z-index:5;border:0;border-radius:50%;height:46px;width:46px;background:#294fc5;color:white;font-size:23px;cursor:pointer;box-shadow:0 4px 16px #102e4030}
 #jumpTop[hidden],body:not(.signed) #jumpTop{display:none}
 #homeSync{display:block;margin-bottom:10px}
 @media(max-width:960px){#jumpTop{bottom:calc(83px + env(safe-area-inset-bottom));right:12px}}
@@ -308,7 +307,7 @@ body:not(.signed){background:radial-gradient(ellipse at top left,#c9eee2,transpa
 #nav button:hover{background:#214743}
 #nav button.on{background:#b7efd8;color:#113b35;font-weight:700}
 #nav .title{gap:16px;letter-spacing:-.6px}
-header .logo{background:#3044aa}
+header .logo{background:#294fc5}
 header .mark{width:17px;height:17px}
 button.a,.action,input,select,textarea{border-radius:10px}
 input:not([type=checkbox],[type=radio]),select,textarea{border-color:#b9cdc6}
@@ -596,11 +595,11 @@ main[data-view=customers],main[data-view=inquiries],main[data-view=returns],main
 @media(max-width:740px){.bookGroup:nth-child(2) summary{min-height:76px}}
 
 
-.sectionJump{display:none}
+
 .listSearch small{text-transform:none}
 @media(max-width:760px){
- .pageTools:has(.sectionJump) button{display:none}
- .pageTools .sectionJump{display:block;min-height:44px;flex:1;min-width:0;background-color:white;color:var(--ac)}
+
+
  #m[data-view=users] .recordTable td:first-child{grid-column:auto}
 }
 /* Shared section markers, linked records and numeric summaries */
@@ -728,10 +727,6 @@ main[data-view=customers],main[data-view=inquiries],main[data-view=returns],main
 .profileFigures dd{font-size:17px}
 .profileFigures .figures div:last-child{background:#edf1ff;color:#253993}
 .profileFigures .figures div:first-child{color:#057453}
-.saleSteps{display:grid;grid-template-columns:1fr 1fr;padding:5px;border-radius:14px;background:#e5eaf7;gap:5px}
-.saleSteps>a.light{background:transparent;border:0}
-.saleSteps>span{text-align:center}
-.saleSteps details{grid-column:1/-1;padding:9px 12px}
 .shopResult strong{padding:7px 11px;border-radius:9px;background:var(--ac2);font-size:14px}
 .shopResult small{text-transform:none}
 .shopResult:hover{background:#f6f8ff}
@@ -754,7 +749,6 @@ main[data-view=customers],main[data-view=inquiries],main[data-view=returns],main
  .queueGroup .result{display:grid;grid-template-columns:1fr auto;gap:10px}
  .queueGroup .result strong{max-width:102px;text-align:right}
  .work .slipRecord .result>div{flex-basis:50%}
- .saleSteps .action{padding:9px 6px}
  .shortageDetail .recordHead{display:grid;grid-template-columns:1fr}
  .shortageDetail .recordHead .cue{display:none}
  .shortageDetail .recordHead strong{text-align:left;max-width:none}
@@ -787,8 +781,484 @@ main[data-view=customers],main[data-view=inquiries],main[data-view=returns],main
 .cartDesigns{margin:10px 0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cartEntry strong{color:var(--ac)}
 @media(max-width:600px){.cartEntry{font-size:14px}.cartQueue>.spread .find{flex-basis:100%}}
+/* Shared controls and catalogue workspace */
+:root{--bg:#f5f7fb;--tx:#17233e;--mut:#53617c;--ac:#324ec3;--ac2:#edf2ff;--bd:#dde4f0;--sh:0 2px 4px #172c5605,0 6px 18px #172c5605}
+#nav .title{letter-spacing:-.8px}
+#nav button.on{box-shadow:inset 3px 0 var(--ac);background:#edf2ff}
+header{box-shadow:0 2px 12px #152e5c04}
+header h1{letter-spacing:-.45px}
+#quickFind:before{display:none}
+#quickFind svg{margin-right:9px}
+#quickFind kbd{float:right;border:1px solid #d5ddeb;padding:0 7px;border-radius:5px;font-size:14px;line-height:20px;background:white}
+#quickFind kbd{font-family:inherit}
+#homeSync,#sync{font-variant-numeric:tabular-nums;text-transform:none}
+#m label.field,dialog label.field{color:#394968;font-weight:600;gap:6px}
+#m :is(input,select,textarea):not([type=checkbox],[type=radio]),dialog :is(input,select,textarea){font-weight:400;color:var(--tx);border-color:#c9d3e4}
+input::placeholder,textarea::placeholder{color:#6b778d;opacity:1}
+#m :is(input,select,textarea):focus,dialog :is(input,select,textarea):focus{border-color:#4565d7;outline:3px solid #4164e523;outline-offset:0}
+#m :is(input,select,textarea):user-invalid{border-color:var(--bad)}
+#m :is(input,select,textarea,button,summary),#m :is(h2,h3){scroll-margin-block:90px 105px}
+#m :is(button,a,summary):focus-visible,#nav button:focus-visible,header button:focus-visible{outline:3px solid #5477e6;outline-offset:2px}
+#m button.a.s,dialog button.a.s{border-color:#ccd6ec;color:#3048ab;background:#fff}
+#m button.a.s:hover,dialog button.a.s:hover{background:var(--ac2)}
+#m .card,dialog{box-shadow:var(--sh)}
+dialog[open]{box-shadow:0 22px 80px #0a1c4940}
+dialog::backdrop{background:#0e1b3b64;backdrop-filter:blur(3px)}
+#m .recordHead strong,#m .tile b,#m .bookPanel strong,#m .stockTotal b{font-variant-numeric:tabular-nums}
+#m .figures div{background:#f6f8fc}
+#m .invoiceRecord .figures div:last-child{background:#edf2ff}
+#m .billNav{padding:5px;border-radius:14px;background:#e7edf8}
+#m .billNav a[aria-current]{box-shadow:0 1px 5px #122a5e18;border-radius:10px}
+#m .stockTotal,.welcome,.loginArt{background:linear-gradient(112deg,#20367f,#3453c2 75%,#4667d2)}
+.stockTotal>div+div{border-left:1px solid #ffffff42;padding-left:4%}
+.stockTrail[hidden],#tileEditor [hidden]{display:none!important}
+.groupStock .shape{background:#eff3ff;color:var(--ac);border-radius:11px}
+.groupStock .sampleTile{border:1px solid #5871cb;background:linear-gradient(130deg,#fff,#ccd9ff);box-shadow:2px 2px #9baeea}
+.groupStock .inStock{color:#087051;font-weight:600}
+.groupStock .noStock{color:#ac3c32}
+#m .groupStock strong{letter-spacing:-.4px}
+#tileEditor{container-type:inline-size;scroll-margin-top:84px}
+.designModes,.designActions,.tilePicks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.designModes{width:fit-content;max-width:100%;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:12px;background:#edf1fa;gap:4px;margin-bottom:18px}
+.designModes button,.tilePicks button{cursor:pointer;border:1px solid transparent;border-radius:9px;color:#475573;background:none;font:600 14px/1.25 "Segoe UI",system-ui;padding:9px 15px;min-height:40px}
+.designModes svg{width:17px;height:17px;margin-right:4px}
+.designModes button[aria-pressed=true]{color:var(--ac);background:white;box-shadow:0 2px 5px #2037741a}
+.designModes button:disabled{opacity:.5;cursor:default}
+.designLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,24%);gap:26px;align-items:start}
+.designFields,#designLookup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.designFields>*,#designLookup>*{min-width:0}
+#designLookup{margin-bottom:20px;padding:16px;background:#f5f8ff;border-radius:12px}
+#tileEditor :is(input,select){width:100%;min-width:0;min-height:44px;font-size:15px}
+.designGroup{grid-column:1/-1;font-weight:650;font-size:16px;display:flex;align-items:center;gap:12px;letter-spacing:-.25px}
+.designGroup:after{content:'';height:1px;flex:1;background:var(--bd)}
+.tilePicks{margin-top:8px;gap:6px}
+.tilePicks button{background:#f6f8fc;border-color:var(--bd);font-size:13px;padding:6px 10px;min-height:34px}
+.tilePicks button:is(:hover,[aria-pressed=true]){color:#2540ad;border-color:#879deb;background:var(--ac2)}
+#patternHint{font-size:13px;font-weight:400;color:var(--mut)}
+.designPreview{border:1px solid var(--bd);border-radius:15px;background:#fafbfe;padding:18px;overflow-wrap:anywhere}
+.sampleStage{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;background:linear-gradient(135deg,#edf1fc,#dce6fb);padding:18px;border-radius:10px;min-height:185px;color:#334a94;font-size:13px;font-weight:600}
+#sizeSample{width:104px;height:104px;border:1px solid #8da3d5;background:linear-gradient(135deg,#ffffff2b,transparent) #eff4ff;box-shadow:3px 4px #9badd5,6px 9px 15px #1f388628}
+.designPreview strong{display:block;font-size:19px;margin:15px 0 4px}
+#sampleSpecs{font-size:14px;color:var(--mut)}
+#sampleRate{color:var(--ok);font-weight:600;padding-top:12px;border-top:1px solid var(--bd);margin-top:12px}
+.designActions{border-top:1px solid var(--bd);padding-top:16px;margin-top:20px}
+.designActions button:first-child{margin-right:auto}
+@container (max-width:875px){
+ .designLayout{grid-template-columns:1fr;gap:16px}
+ .designPreview{display:grid;grid-template-columns:90px minmax(0,1fr);column-gap:12px;padding:10px;align-items:center}
+ .sampleStage{grid-row:1/4;min-height:94px;padding:5px;gap:3px;font-size:11px;text-align:center}
+ #sizeSample{zoom:.53}
+ .designPreview strong,#sampleRate{margin:0;padding:0;border:0;font-size:16px}
+}
+@container (max-width:550px){
+ .designFields,#designLookup{grid-template-columns:minmax(0,1fr);gap:14px}
+ .designModes{width:100%}
+ .designModes button{padding:8px 2px;font-size:13px}
+ .designModes svg{display:none}
+ .tilePicks button{min-height:42px}
+ .designActions button{flex:1 1 auto}
+ .designActions #saveTile{flex-basis:100%;order:-1}
+}
+@media(min-width:961px){
+ #nav button{min-height:38px}
+ #m .tw{border-radius:10px}
+ #m th{font-size:13px;padding-block:12px}
+ #m td{padding-block:13px}
+ #m .stockSearch{align-items:center}
+}
+@media(max-width:960px){
+ #quickFind kbd{display:none}
+ #nav:not(.expanded) button.on{box-shadow:inset 0 3px var(--ac)}
+ #nav:not(.expanded) button{border-radius:10px}
+ .stockTotal>div+div{padding-left:3%}
+}
+@media(max-width:640px){
+ #quickFind svg{margin-right:3px;width:17px}
+ .stockTotal>div+div{padding-left:2%}
+ .stockTotal b{overflow-wrap:anywhere}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .groupStock,.quickLinks .action,.totals .tile,button.a,.action{transition:background-color .16s,box-shadow .16s,transform .16s,border-color .16s}
+ .groupStock:hover,.quickLinks .action:hover{transform:translateY(-2px);box-shadow:0 6px 16px #172c5610;border-color:#9bafe9}
+ button.a:active,.action:active{transform:translateY(1px)}
+}
+
+
+#nav .navGroup{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#64718a;font-weight:650;padding:10px 12px 3px}
+#nav .title{margin-bottom:4px}
+.tilePicks i{display:inline-block;width:12px;height:12px;border:1px solid #18244040;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#designCount{color:var(--mut);font-size:13px;font-weight:400}
+#filterLabel{color:var(--ac);font-weight:600;width:fit-content}
+.stockHeading svg{width:17px;height:17px;margin-right:3px}
+.stockTools:has(#filterLabel){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 12px}
+.stockTools .stockSearch,.stockTools details[open]{grid-column:1/-1}
+.stockTools #sync{justify-self:end}
+.stockTools details[open] #tileFilterBox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+#tileFilterBox select{width:100%;min-width:0}
+#tileFilterBox select:has(option:checked:not([value=""])){color:var(--ac);background-color:var(--ac2)}
+#m .listSearch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#m .listSearch input{flex:1 1 160px;min-width:0}
+#m .listSearch small{color:var(--mut);text-transform:none}
+@media(min-width:961px) and (max-height:840px){
+ #nav{gap:2px;padding-block:12px}
+ #nav button{padding-block:6px;min-height:34px}
+ #nav .navGroup{padding-block:6px 1px}
+}
+@media(max-width:960px){#nav .navGroup{display:none}}
+@media(max-width:540px){
+ .stockHeading button.a{font-size:13px;padding-inline:6px}
+ .stockTools:has(#filterLabel){gap:4px}
+ .stockTools .stockSearch select{min-width:0;flex:1}
+ .stockTools #sync{font-size:11px}
+ #m .billNav a{flex-direction:column;gap:4px;font-size:13px;padding:9px 2px}
+}
+@media(max-width:365px){.stockHeading svg{display:none}}
+
+#m .card.login{padding:clamp(20px,4vw,32px);border-radius:22px;margin:clamp(10px,6vh,72px) auto;box-shadow:0 16px 52px #21398114}
+.login .loginArt{margin:0 0 20px;border-radius:14px}
+.login .loginArt svg{height:104px}
+.login .field{margin-top:15px}
+.login #loginError{color:#a51f36;background:#fff0f2;padding:10px;border-radius:10px}
+.login label.row{min-height:40px;margin:10px 0;cursor:pointer}
+.login h2{margin:0}
+@media(max-height:660px){.login .loginArt{display:none}}
+#sync:empty{display:none}
+#m #sync:not(:empty),#m #homeSync{color:var(--bad);font-weight:600;margin:10px 0}
+#m .note summary,.orderSummary>summary{color:var(--ac);cursor:pointer;font-weight:600;padding:10px 0}
+#m .note{font-size:14px;color:var(--mut);margin:6px 0}
+#m .note p{margin:0 0 10px}
+#m .work>.empty{margin:18px 0;padding:28px 16px;border:1px solid var(--bd)}
+#m .work>.empty strong{display:block;color:var(--tx);margin-bottom:6px}
+#m .queueGroup[hidden]{display:none}
+#m .queueCount{font:600 13px/1.6 system-ui;padding:0 8px;border-radius:8px;background:var(--ac2);color:var(--ac)}
+#m .queueGroup .sectionTitle{display:flex;align-items:center;gap:9px;margin-block:22px 12px}
+#m .work>.empty .cue{margin-bottom:12px}
+#m .work .queueGroup .a{font-size:15px;min-height:44px}
+/* Ceramic showroom theme */
+:root{--bg:#f4f6fb;--tx:#162341;--mut:#53617a;--ac:#294fc5;--ac2:#eaf0ff;--bd:#dce3ef;--sh:0 2px 4px #162c6306,0 6px 20px #162c6305;--info:#314d90;--ok:#087452}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+#nav .mark,header .mark{background:conic-gradient(#3456c7 25%,#9ec6ff 0 50%,#1d347d 0 75%,#ffa969 0)}
+header .hb button.a,#m .a,#m .action,#m input,#m select{border-radius:10px}
+#quickFind{background:#f5f7fc;border-color:var(--bd)}
+header .hb button.a:hover,#m button.a.s:hover,dialog button.a.s:hover{background:var(--ac2);color:var(--ac)}
+#m button.a.s,dialog button.a.s,#m .action.light:not(.desk .action){color:var(--ac);border-color:#c8d4ec}
+#m button.a:not(.s,.r,:disabled),dialog button.a:not(.s,.r,:disabled){background:var(--ac);color:white}
+#m button.a:not(.s,.r,:disabled):hover{background:#1e3da5}
+#m label.field,dialog label.field{color:#364561}
+#m :is(input,select,textarea):not([type=checkbox],[type=radio]),dialog :is(input,select,textarea){border-color:#bcc9df}
+#m :is(input,select,textarea):focus,dialog :is(input,select,textarea):focus{outline:3px solid #385be333;border-color:var(--ac)}
+#m :is(input,select,textarea):user-invalid{border-color:var(--bad)}
+#m :is(button,a,summary):focus-visible,#nav button:focus-visible,header button:focus-visible{outline-color:#4169e8}
+#m .card{border-radius:15px}
+#m .pill{font-size:12px;padding:4px 10px;line-height:1.35;background:#ecf0f8;color:#415373}
+#m .pill.ok{background:#e2f6eb;color:#116340}
+#m .pill.warn{background:#fff0d9;color:#894507}
+#m .pill.bad{background:#ffe7e8;color:#a72235}
+#m .cue:is(.cue-dashboard,.cue-stock,.cue-orders,.cue-checks,.cue-billing,.cue-inquiries){background:var(--ac2);color:var(--ac)}
+#m .find{margin-bottom:12px}
+#m .find:only-child{margin-bottom:0}
+#m .billNav,.designModes{background:#e6ebf7}
+#m .billNav a:not([aria-current]):hover{background:#f6f8ff;color:var(--ac)}
+#m .billNav a[aria-current]{color:var(--ac)}
+#m .figures div{background:#f5f7fc}
+#m .invoiceRecord:has(.ok) .figures div:last-child{background:#e6f6ed;color:#116340}
+#m .invoiceRecord:has(.pill.warn) .figures div:last-child{background:#fff3df;color:#864809}
+#m .invoiceRecord:has(.pill.bad) .figures div:last-child{background:#f3f4f5;color:var(--mut)}
+#m .recordActions summary,#m .note summary,.orderSummary>summary,#m .pageTools a{color:var(--ac)}
+#m .billNav+details:not([open]){background:transparent;border:none;box-shadow:none;padding:0;margin:12px 0 18px}
+#m .billNav+details:not([open]) summary{background:var(--ac);color:white}
+#m .billNav+details:not([open]) summary:hover{background:#1e3da5}
+#m .billNav+details+.spread h2{margin-block:10px}
+#m .recordActions{flex-wrap:wrap}
+#m .orderSummary{margin-top:10px;border-top:1px solid var(--bd)}
+#m .orderSummary>summary{min-height:44px;display:flex;align-items:center;gap:10px;padding:8px 0}
+.orderSummary>summary:after{content:'View tiles ›';margin-left:auto;font-size:14px}
+.orderSummary[open]>summary:after{content:'Hide tiles'}
+#m .orderRecord>.recordHead+.orderSummary:not([open]):last-child{margin-bottom:-8px}
+#m .stockTotal,.welcome,.loginArt{background:radial-gradient(ellipse at 96% 0%,#3654bc,transparent 58%),linear-gradient(112deg,#152a65,#2849ac)}
+#m .stockTotal span,.welcome small{color:#e3eaff}
+#m .stockTotal div:first-child b{color:#ffffff}
+#m .stockTotal .cue{background:#ffffff1a;color:white}
+.groupStock .shape,.designModes button[aria-pressed=true],.tilePicks button[aria-pressed=true]{background:#edf2ff;color:var(--ac)}
+.groupStock .sampleTile{background:linear-gradient(135deg,#fff,#c5d4ff);border-color:#556fc2;box-shadow:2px 2px #93a9e7}
+#m .groupStock:hover,.desk .quickLinks .action:hover,#m .result:is(a,button):hover,#m .tile:hover{background:#f5f8ff;border-color:#98afef}
+#m .welcome{border-radius:18px}
+.welcome h3{font-size:clamp(26px,2.45vw,36px);letter-spacing:-1px;margin:5px 0 18px}
+.welcome .launch .action{color:#134944;min-height:45px}
+.welcome .launch .action:first-child{background:#ffca90;border-color:#ffca90;color:#38240f}
+#m .quickLinks .action{color:var(--tx);border-color:var(--bd)}
+#m .quickLinks svg{color:var(--ac)}
+.syncLine button{color:var(--ac)}
+#m .homeLists .workload .tile b{background:#edf1fe;color:#23419b;padding:3px 10px;border-radius:8px;font-size:14px}
+#m .homeLists .workload .tile{gap:10px}
+#m .totals .tile{gap:4px}
+#m .totals .tile b{letter-spacing:-.6px}
+#m .totals .tile>span{color:var(--mut)}
+#m .homeLists .sectionTitle{font-size:18px}
+@media(min-width:961px){
+ body.signed{padding-left:224px}
+ #nav{width:224px;background:#132343;color:white;border:0;scrollbar-color:#405375 transparent;padding:10px 12px 16px;gap:2px}
+ #nav button{scroll-margin-top:60px}
+ #nav .title{position:sticky;top:-10px;z-index:2;background:#132343;color:white;margin:0;padding:10px 12px 16px;gap:14px}
+ #nav .mark{background:conic-gradient(white 25%,#8ab9ff 0 50%,white 0 75%,#ffae70 0)}
+ #nav .navGroup{color:#acbcda;font-size:11px;padding:10px 12px 4px;letter-spacing:.12em}
+ #nav button{color:#e2eaff;border-radius:9px;min-height:clamp(34px,4.1vh,45px);padding:6px 12px;flex-shrink:0}
+ #nav button svg{color:#aec3eb}
+ #nav button:hover{background:#213760}
+ #nav button.on,#nav button.on svg{color:#ffffff;box-shadow:none}
+ #nav button.on{background:#304fae}
+ #nav button.on{box-shadow:inset 3px 0 #ffbc79}
+ header{height:64px;padding-inline:3%}
+ main{padding:22px 3% 70px}
+ #m .welcome{padding:22px 26px}
+ #m .welcome .ceramic{right:3%}
+ #m .invoiceRecord{display:grid;grid-template-columns:minmax(220px,1fr) minmax(310px,1.3fr);align-items:center;gap:15px 26px}
+ #m .invoiceRecord .figures{margin:0}
+ #m .invoiceRecord .recordActions{grid-column:1/-1;margin:0;border-top:1px solid var(--bd);padding-top:12px}
+}
+@media(max-width:960px){
+ #nav:not(.expanded) button.on,#nav.expanded button.on{background:var(--ac2);color:var(--ac);box-shadow:none}
+ #nav:not(.expanded) button{font-weight:600;font-size:11px;color:#475875;gap:5px}
+ #nav button.extra{display:none}
+ #nav button.saleShortcut{background:#294fc5;color:white}
+ header .hb .taskButton{display:none}
+ #nav button{order:var(--position)}
+ #nav button.more{display:flex;order:5}
+ #nav button[aria-current=page].saleShortcut{box-shadow:inset 0 3px #f6b777}
+ #m .billNav a{min-height:48px}
+ #m .recordActions{gap:8px}
+ #m .recordActions summary{min-height:44px}
+ #m .recordHead small{line-height:1.5}
+ #m .welcome h3{font-size:24px}
+ #m .stockTotal span{font-size:12px}
+ #m .work input,#m input[type=search]{font-size:16px}
+}
+@media(max-width:480px){
+ #m .invoiceRecord .recordHead .cue,#m .orderRecord .recordHead .cue{display:none}
+ #m .recordHead .pill{max-width:36%;font-size:11px;padding-inline:7px}
+ #m .figures dd{overflow-wrap:anywhere}
+ #m .welcome .launch .action{font-size:14px;padding:10px 4px}
+ #m .welcome .ceramic{width:39%}
+ #m .homeLists .result{gap:8px}
+ #m .homeLists .result .pill{max-width:38%;white-space:normal;text-align:center}
+}
+
+/* Task-led home and sale navigation */
+#m .desk .welcome{padding:22px 26px}
+#m .welcome h3{margin:5px 0 0;max-width:70%;line-height:1.15;color:white}
+#m .welcome .ceramic{height:100%;width:27%;right:2%;top:0}
+.deskTasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.deskTasks:has(>:last-child:nth-child(4)),.deskTasks:has(>:last-child:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+#m .deskTask{display:flex;align-items:center;gap:15px;color:var(--tx);border:1px solid var(--bd);background:white;border-radius:16px;padding:19px;text-decoration:none;box-shadow:0 3px 8px #193f4206;min-width:0}
+#m .deskTask .cue{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:14px;background:#ddf5ee;color:#076859}
+#m .deskTask .cue svg{width:25px;height:25px}
+#m .deskTask:is([data-task=stock],[data-task=billing],[data-task=slips]) .cue{background:#e7eeff;color:#30569c}
+#m .deskTask:is([data-task=carts],[data-task=orders]) .cue{background:#f1eafb;color:#714099}
+#m .deskTask:first-child{background:var(--ac);border-color:var(--ac);color:white;box-shadow:0 5px 14px #2248ab21}
+#m .deskTask:first-child .cue{background:#ffffff26;color:white}
+#m .deskTask:first-child small{color:#edf2ff}
+#m .deskTask:first-child:hover{background:#1e3da5}
+#m .deskTask:hover{border-color:var(--ac);box-shadow:0 4px 14px #223c9017}
+.deskTask b{font-size:18px;line-height:1.2}
+#m .deskTask small{display:block;color:#526079;font-size:14px;line-height:1.35;margin-top:4px;text-transform:none;letter-spacing:0}
+.deskOptions{display:flex;justify-content:space-between;margin:4px 0}
+.deskOptions button{display:flex;align-items:center;gap:8px;background:none;border:none;color:var(--ac);font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.deskOptions svg{width:22px;height:22px}
+.dailyWork>.card:only-child{grid-column:1/-1}
+.moreReports{margin-top:16px}
+.moreReports>summary,.newBuyer>summary{padding:14px 16px;background:white;color:var(--ac);border:1px solid var(--bd);border-radius:12px;cursor:pointer;font-size:16px;font-weight:650}
+.moreReports[open]>summary,.newBuyer[open]>summary{margin-bottom:14px}
+#m .newBuyer{padding:0;border:0}
+#m .newBuyer .row{padding:0 16px 16px}
+#m .pageTools{flex-wrap:wrap;gap:12px}
+#m .pageTools span{flex:1 1 190px;font-size:15px;color:#4d607f;line-height:1.4}
+.salePath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#e8edfa;border-radius:14px;gap:4px;padding:5px;margin-bottom:20px}
+#m .salePath>*{display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border-radius:10px;font-weight:600;color:#4c607e;text-decoration:none;text-align:center}
+#m .salePath a{background:white;color:var(--ac)}
+#m .salePath [aria-current]{background:var(--ac);color:white}
+.salePath b{display:grid;place-items:center;border:1px solid currentColor;width:25px;height:25px;border-radius:50%;font-size:14px}
+#m :is(button.a,a.action,.taskLinks a),#findDialog .taskLinks a{min-height:44px}
+#m .quoteSheet #cartConfirm{min-height:50px;font-size:17px}
+#m .quoteSheet button[onclick="closeCart()"]{color:#9f3427;background:white;border-color:#e6c4bf;margin-left:auto}
+:is(a,button,input,select,summary):focus-visible{outline:3px solid #2182be;outline-offset:3px}
+@media(max-width:1100px){
+ .deskTasks{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #m .deskTask{padding:15px;gap:10px}
+}
+@media(max-width:600px){
+ #m .desk .welcome{padding:16px}
+ #m .welcome h3{font-size:23px;min-height:0}
+ #m .deskTask{flex-direction:column;align-items:flex-start;gap:9px;padding:13px;border-radius:14px}
+ #m .deskTask .cue{width:38px;height:38px;border-radius:11px}
+ #m .deskTask .cue svg{width:22px;height:22px}
+ .deskTask b{font-size:16px}
+ #m .deskTask small{font-size:13px}
+ .deskTasks{margin-top:10px}
+ #m .salePath>*{font-size:13px;flex-direction:column;gap:4px;padding:7px 1px}
+ #m .quoteSheet #cartConfirm{flex-basis:100%}
+ #m .quoteSheet button[onclick="closeCart()"]{margin:auto}
+ #m .newBuyer .row>*{width:100%;min-width:0}
+}
+
+/* Compact disclosure rows. The whole summary is a touch target. */
+#m .stockActions{margin:10px 0 16px;background:white;border:1px solid var(--bd);border-radius:16px}
+#m details.card.fold{margin:8px 0;padding:0;border-radius:14px;box-shadow:none;min-width:0;scroll-margin-top:80px}
+#m .stockActions>details.card.fold{border:none;border-radius:0;background:transparent;margin:0}
+#m .stockActions>details.fold+details.fold{border-top:1px solid var(--bd)}
+#m details.card.fold>summary:not(.action){
+ display:flex;align-items:center;flex-wrap:nowrap;gap:12px;list-style:none;cursor:pointer;
+ padding:9px 16px;min-height:54px;margin:0;border:none;border-radius:12px;
+ background:transparent;color:var(--tx);font-size:16px;font-weight:600;line-height:1.3
+}
+#m details.card.fold>summary:not(.action):before,#m .fold>summary::-webkit-details-marker{display:none}
+#m .fold>summary .cue{width:34px;height:34px;flex:none;background:#e1f4ef;color:#066b5b;border-radius:10px}
+#m .fold>summary .cue svg{width:19px;height:19px}
+#m .fold>summary .cue:is(.cue-orders,.cue-tag){background:#eaf0ff;color:#294fc5}
+#m .fold>summary .cue:is(.cue-audit,.cue-checks){background:#f0eaff;color:#6941ad}
+#m .fold>summary .cue:is(.cue-transfer,.cue-archive){background:#fff0db;color:#94541c}
+#m .foldLabel{flex:1;min-width:0;overflow-wrap:anywhere}
+#m .foldLabel b{font-weight:inherit}
+#m .fold>summary small{font-size:14px;font-weight:400;color:#53627c;letter-spacing:0;text-transform:none;text-align:right}
+#m .fold>summary:after{content:'';flex:none;width:8px;height:8px;margin:0 5px 4px 8px;border:solid #667797;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#m .fold[open]>summary:after{transform:rotate(225deg);margin:4px 5px 0 8px}
+#m details.card.fold[open]{padding:0 16px 16px}
+#m details.card.fold[open]>summary:not(.action){margin:0 -16px 14px;border-radius:12px 12px 0 0}
+#m details.card.fold[open]>summary:not(.action),#m details.card.fold>summary:not(.action):hover{background:#edf2ff;color:#1e429f}
+#m .designAccess .note>summary{color:#993929;min-height:44px}
+#m .stockActions .field{min-width:0;max-width:100%}
+#m .stockActions select,#m .designAccess select{max-width:100%}
+@media(max-width:680px){
+ #m details.card.fold>summary:not(.action){padding:9px 12px;gap:10px}
+ #m details.card.fold>summary[data-symbol]{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:2px 10px}
+ #m .fold>summary[data-symbol] .cue{grid-area:1/1/3/2}
+ #m .fold>summary[data-symbol]:after{grid-area:1/3/3/4;margin-inline:3px}
+ #m .fold>summary[data-symbol] small{grid-column:2;text-align:left;font-size:13px}
+ #m :is(.stockActions,.designAccess) .row>.field{flex:1 1 100%;width:100%;min-width:0}
+}
+
+/* Shared interaction states and stock browsing */
+body{font-variant-numeric:tabular-nums}
+body.signed header{border-bottom:1px solid var(--bd);box-shadow:0 2px 9px #14275305}
+#m :is(.card,.groupStock,.deskTask){border-radius:16px}
+#m button.a,dialog button.a,#m .action{font-weight:600;letter-spacing:0;filter:none}
+#m button.a:not(.s,.r,:disabled),#m .action:not(.light),dialog button.a:not(.s,.r,:disabled){box-shadow:0 2px 5px #1435881a}
+#m button.a.r,dialog button.a.r{background:#fff6f5;color:#ab263b;border-color:#f1bbc1}
+#m button.a.r:hover,dialog button.a.r:hover{background:#ffebec}
+#m button.a:disabled,dialog button.a:disabled{background:#eef1f7;color:#606c82;border-color:#dce3ef;opacity:1;cursor:not-allowed}
+#m :is(input,select,textarea):not([type=radio],[type=checkbox]):focus,dialog :is(input,select,textarea):focus{outline:3px solid #345ee332;border-color:var(--ac)}
+input::placeholder,textarea::placeholder{color:#63708a;opacity:1}
+input[type=checkbox],input[type=radio]{accent-color:var(--ac)}
+#m .billNav a[aria-current],#m .designModes button[aria-pressed=true]{background:white;color:var(--ac);box-shadow:0 1px 5px #19316c18,inset 0 -3px var(--ac)}
+#m table th{background:#f0f4fc;color:#465777;letter-spacing:.03em}
+#m table td{border-color:#e6ebf4}
+#m table tbody tr:hover td{background:#f2f6ff}
+#m .deskTask:not(:first-child) .cue-wallet{background:#dcf6e9;color:#06684b}
+#m .deskTask:not(:first-child) .cue-customers{background:#fff0dd;color:#9d4a0a}
+#m .deskTask:not(:first-child) .cue-orders{background:#e1f4f8;color:#106073}
+#m .stockTotal{border-radius:17px;box-shadow:0 5px 16px #203e8914}
+#m .stockTotal>div b{font-weight:700;letter-spacing:-.03em}
+#m .stockTotal>div:first-child .cue{color:#b1f8dc}
+#m .stockTotal>div:nth-child(2) .cue{color:#ffe0a3}
+#m .stockTotal>div:last-child .cue{color:white}
+#m .groupStock{min-width:0;align-content:start;border:1px solid var(--bd);box-shadow:var(--sh);gap:9px}
+#m .groupStock .shape{width:48px;height:48px;background:#edf2ff;place-items:center}
+#m .groupStock .shape svg{width:24px;height:24px}
+#m .groupStock .openGroup{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:var(--ac);background:#f1f5ff;font-size:19px}
+#m .groupStock:hover .openGroup,#m .groupStock:focus-visible .openGroup{background:var(--ac);color:white}
+#m .groupStock strong{overflow-wrap:anywhere}
+#m .groupStock :is(.inStock,.noStock){display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:4px 9px;border-radius:8px;font-size:14px;line-height:1.3;background:#e3f7ed;color:#086343}
+#m .groupStock .noStock{background:#ffedef;color:#a82539}
+#m .groupStock :is(.inStock,.noStock):before{content:'';flex:none;width:7px;height:7px;background:currentColor;border-radius:50%}
+#m .groupStock>span:last-child{font-size:13px;color:var(--mut);line-height:1.45}
+#m .stockActions{box-shadow:var(--sh)}
+.toolHeading{padding:14px 16px;background:#edf2fd;color:#213963;font-size:17px;font-weight:650;letter-spacing:-.2px;border-radius:16px 16px 0 0;border-bottom:1px solid var(--bd)}
+#m .stockActions>details.fold[open]>summary:not(.action){box-shadow:inset 3px 0 var(--ac);border-radius:0}
+#m .stockActions>details.fold[open]>summary .cue{background:var(--ac);color:white}
+#m .designAccess.fold>summary:not(.action){background:#fffbf5;color:#794214}
+#m .designAccess.fold>summary small{color:#815229}
+@media(max-width:640px){
+ #m .groupStock{padding:12px 10px;gap:7px}
+ #m .groupStock :is(.inStock,.noStock){padding:4px 7px;font-size:13px}
+ #m .groupStock .shape{width:42px;height:42px}
+ #m .groupStock .openGroup{width:26px;height:26px}
+ #m .stockTotal>div b{font-size:clamp(18px,5.5vw,24px)}
+}
+@media(max-width:960px){
+ #nav:not(.expanded) button.saleShortcut:not(.on){color:white;background:var(--ac)}
+ #nav:not(.expanded) button.on{box-shadow:inset 0 3px var(--ac)}
+}
+
+#roleEditor{width:min(440px,94vw);padding:22px;border:none;border-radius:18px;color:var(--tx);background:white;overflow-wrap:anywhere}
+#roleEditor::backdrop{background:#11203f80}
+#roleEditor h2{margin-top:0}
+#roleEditor p{line-height:1.5;font-size:15px}
+#roleEditor .accessList{background:var(--ac2);color:#203f87;padding:12px;border-radius:10px}
+#roleEditor [role=alert]{color:var(--bad)}
+#roleEditor .row{justify-content:flex-end;margin:18px 0 0}
+#roleEditor select{width:100%;min-height:46px}
+
+#findForm .findControls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin:16px 0}
+#findDialog #findForm .field{margin:0;min-width:0;gap:7px}
+#findForm .findControls :is(select,button){margin:0;height:46px;min-width:0}
+#findForm .findControls button{padding-inline:16px}
+#findForm #findType{width:100%}
+#findDialog #findFields input{margin:0;min-width:0}
+@media(max-width:480px){
+ #findDialog:has(#findForm){padding:16px;margin-top:4dvh;max-height:92dvh}
+ #findDialog:has(#findForm) h2{font-size:18px}
+ #findForm #findFields{grid-template-columns:minmax(0,1fr);gap:14px}
+}
+.login > .installApp{padding-top:14px}
+
+#m .quoteSheet > .spread h2{margin:0}
+#m .quoteSheet .cartAdd{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;color:var(--ac);background:#eff4ff;border:1px solid #ccdafa;border-radius:12px;font-weight:600;text-decoration:none}
+#m .quoteSheet > .note{margin:10px 0 16px}
+#quoteRows{display:grid;gap:16px;margin-bottom:16px}
+#m .quoteLine{min-width:0;border:1px solid #dce3ef;border-radius:15px;background:#f8faff;padding:clamp(12px,2vw,20px)}
+#m .quoteLine .spread{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+#m .quoteLine small{margin-top:4px;line-height:1.45}
+#m .quoteLine small:empty,#m .quoteNumbers b:empty{display:none}
+#m .quoteLine .spread button{min-height:44px;padding:8px 12px;color:#a23232;background:white;border-color:#ecd1d1;font-size:14px}
+#m .quoteSheet .quoteNumbers{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+#m .quoteNumbers label{display:flex;flex-direction:column;gap:7px;font-size:14px;font-weight:600;color:#394961;min-width:0}
+#m .quoteNumbers input{width:100%;min-width:0;max-width:none;margin:0;min-height:46px;background:white;font-size:16px}
+#m .quoteNumbers b{grid-column:1/-1;text-align:right;color:var(--ac);padding:0}
+#m .quoteNumbers b::before{content:"Line total  ";font-weight:500;color:var(--mut)}
+#m .quoteSheet > .row{gap:12px}
+@media(max-width:390px){
+ #m .quoteSheet .quoteNumbers{grid-template-columns:1fr}
+ #m .quoteSheet .cartAdd{padding-inline:10px}
+}
+
+.stockChoices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}
+#stockPane .stockChoices button{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 12px;min-height:46px;background:#fff;color:#304760;border:1px solid #cedae4;border-radius:12px;font-size:13px;font-weight:600}
+#stockPane .stockChoices button[aria-pressed=true]{background:#154766;color:white;border-color:#154766}
+.stockChoices b{background:#eaf1f8;color:#20486a;border-radius:8px;padding:3px 6px;font-variant-numeric:tabular-nums}
+.stockChoices [value=low] b{background:#fff0cf;color:#854700}
+.stockChoices [value=no] b{background:#ffe4df;color:#972d20}
+@media(max-width:820px){.stockChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+#stockPane .stockChoices button{padding:8px;font-size:12px;flex-wrap:wrap}}
+#pageLoader:not([hidden]){
+  position:fixed;inset:0;z-index:100000;display:grid;place-content:center;
+  justify-items:center;gap:16px;background:#f6f8ff;color:#1d347d;
+  font:500 15px/1.4 system-ui;text-align:center
+}
+#pageLoader .mark{
+  width:34px;height:34px;margin:10px;
+  background:conic-gradient(#3456c7 25%,#9ec6ff 0 50%,#1d347d 0 75%,#ffa969 0)
+}
+#pageLoader strong{font-size:23px;letter-spacing:-.6px}
+#pageLoader progress{width:160px;height:7px;accent-color:#3456c7}
+@media(prefers-reduced-motion:reduce){#pageLoader progress{display:none}}
+@media print{#pageLoader{display:none!important}}
 </style></head><body>
-<header><button id="jumpTop" type="button" aria-label="Back to top" hidden onclick="window.scrollTo(0,0);document.querySelector('.taskButton')?.focus()">↑</button><div class="brand"><span class="logo" aria-hidden="true"><i class="mark"></i></span><div><h1>Showroom ERP</h1><small id="who"></small></div></div><div class="hb"><button class="a s taskButton" onclick="taskMenu()">All tasks</button><button id="quickFind" hidden class="a s" onclick="openFind()"><span>Search showroom</span><b>Find</b></button><button class="a s" popovertarget="accountMenu">Account</button><div popover id="accountMenu"><button class="a s" id="pwb" onclick="document.getElementById('accountMenu').hidePopover();pwDialog()" style="display:none">Change password</button><button class="a s" id="out" onclick="document.getElementById('accountMenu').hidePopover();if(!(quoteDraft?.dirty||lines.l?.length)||confirm('Discard unsaved changes and log out?'))logout()" style="display:none">Log out</button><div id="appInstall"></div></div></div></header>
+<div id="pageLoader" role="status">
+  <i class="mark" aria-hidden="true"></i>
+  <strong>Showroom ERP</strong>
+  <progress aria-hidden="true"></progress>
+  <span>Loading…</span>
+</div>
+<header><button id="jumpTop" type="button" aria-label="Back to top" hidden onclick="window.scrollTo(0,0);document.querySelector('.taskButton')?.focus()">↑</button><div class="brand"><span class="logo" aria-hidden="true"><i class="mark"></i></span><div><h1>Showroom ERP</h1><small id="who"></small></div></div><div class="hb"><button class="a s taskButton" onclick="taskMenu()">All tasks</button><button id="quickFind" hidden class="a s" onclick="openFind()"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><span>Search showroom</span><b>Find</b><kbd aria-hidden="true">/</kbd></button><button class="a s" popovertarget="accountMenu">Account</button><div popover id="accountMenu"><button class="a s" id="pwb" onclick="document.getElementById('accountMenu').hidePopover();pwDialog()" style="display:none">Change password</button><button class="a s" id="out" onclick="document.getElementById('accountMenu').hidePopover();if(!(quoteDraft?.dirty||lines.l?.length)||confirm('Discard unsaved changes and log out?'))logout()" style="display:none">Log out</button><div id="appInstall"></div></div></div></header>
 <dialog id="findDialog" aria-label="Search showroom"></dialog><nav id="nav"></nav><main id="m"></main><dialog id="dlg"></dialog><div id="pr"></div><div id="t" role="status"></div>
 <script>
 const $ = s => document.querySelector(s), V = i => $('#' + i).value;
@@ -843,7 +1313,7 @@ function paint() {
   document.querySelectorAll('.pill').forEach(p => {
     if (p.classList.contains('bad')) return;
     const t = p.textContent.trim();
-    p.className = 'pill ' + (/^(Cancelled|Closed|Void)$/.test(t) ? 'bad' : /Backordered|Pending|Draft|Unpaid|Partially Paid|Follow-Up|Loading/.test(t) ? 'warn' : /^(Fully Dispatched|Completed|Paid|Converted)$/.test(t) ? 'ok' : '')
+    p.className = 'pill ' + (/^(Cancelled|Closed|Void)$/.test(t) ? 'bad' : /Backordered|Pending|Draft|Unpaid|Payment due|Partially Paid|Follow-Up|Loading/.test(t) ? 'warn' : /^(Fully Dispatched|Completed|Paid|Converted)$/.test(t) ? 'ok' : '')
   })
 }
 let saving = false;
@@ -870,9 +1340,14 @@ const A = f => async(...a) => {
 ;
 const tbl = (h, r) => `<div class="tw${h[0] === 'Order' && h[1] === 'Item' && h[2] === 'Design' ? ' orderLines' : ''}"><table><tr>${h.map(x => `<th>${x}</th>`).join('')}</tr>${r.map(x => `<tr>${x.map((c, j) => `<td data-label="${esc(h[j])}">${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
 let tileLabels = new Map()
-const tileName = x => x.name || tileLabels.get(x.no)?.name || x.no
+const tileName = x => {
+  const saved = tileLabels.get(x.no)
+  const size = x.size || saved?.size
+  const name = x.name || saved?.name || x.no
+  return size ? size.trim().replace(/\s*mm$/i, '').replace(/\s*[xX\u00d7]\s*/, ' X ') + ' mm \u00b7 ' + name : name
+}
 const patternLabel = x => x.endless === 'yes' ? 'Endless' : x.endless === 'no' ? 'Not endless' : 'Pattern not specified'
-const descTile = x => [x.colour, x.surface, patternLabel(x), x.brand, x.size && x.size + ' mm', x.tileType].filter(Boolean).join(' · ')
+const descTile = (x, compact = false) => [x.colour, x.surface, compact === true && !["yes","no"].includes(x.endless) ? null : patternLabel(x), x.brand, x.tileType].filter(Boolean).join(' · ')
 const tileText = x => [tileName(x), descTile(x)].filter(Boolean).join(' · ')
 const tileLabel = no => tileLabels.has(no) ? tileText(tileLabels.get(no)) : no
 
@@ -891,32 +1366,149 @@ function matchesTile(d, q) {
 const tileCell = x => `<b>${esc(tileName(x))}</b>${descTile(x) ? `<div class="spec">${esc(descTile(x))}</div>` : ''}`
 
 function tileEditor(d) {
-  const suggestions = (key, values = []) => `<datalist id="choices-${key}">${[...new Set([...values, ...d.map(x => x[key]).filter(Boolean)])].map(v => `<option value="${esc(v)}"></option>`).join('')}</datalist>`
-  const field = (key, title, example, values) => `<label class="field">${title}<input id="tile-${key}" maxlength="80" placeholder="${example}" list="choices-${key}"></label>${suggestions(key, values)}`
-  return `<details id="tileEditor" class="card" ${d.length ? '' : 'open'}><summary>Add or edit a tile design</summary>
- <div class="row"><label class="field">Design to edit<select id="tileChoose" onchange="fillTile(this.value)"><option value="">+ New design</option>${opt(d, 'no', 'no')}</select></label></div>
- <div class="tileForm">
- 
- <label class="field">Design name *<input id="dm" required maxlength="80" placeholder="e.g. Carrara"></label>
- ${field('brand', 'Brand *', 'Enter brand')}
- ${field('size', 'Size in mm *', '600 x 600', ['300 × 300', '300 × 450', '300 × 600', '600 × 600', '600 × 1200', '800 × 800', '800 × 1600', '1200 × 1800'])}
- ${field('surface', 'Surface finish *', 'Glossy', ['Glossy', 'High Gloss', 'Matt', 'Satin', 'Polished', 'Carving', 'Textured', 'Anti-skid', 'Rustic'])}
- ${field('colour', 'Colour / shade *', 'Ivory')}
- <label class="field">Maximum price per tile (₹)<input id="tile-maxPrice" type="number" min="0.01" step="0.01" placeholder="Optional"></label>
- <label class="field">Pattern *<select id="tile-endless"><option value="">Not specified</option><option value="yes">Endless</option><option value="no">Not endless</option></select></label>
- ${field('tileType', 'Tile type', 'Vitrified', ['Ceramic', 'Porcelain', 'Vitrified', 'GVT', 'PGVT', 'Double charge', 'Full body'])}
- </div><p class="mut">* Required. Endless means the pattern continues across adjoining tiles. Add each size separately. Edit only to correct the same tile.</p>
- <button id="saveTile" class="a" onclick="newD()">Add design</button></details>`
+  const choices = (key, defaults) => [...new Set([...defaults, ...d.map(x => x[key]).filter(Boolean)])]
+  function field(key, label, hint, defaults = [], quick = []) {
+    const options = choices(key, defaults).map(v => `<option value="${esc(v)}"></option>`).join('')
+    return `<div><label class="field">${label}<input id="tile-${key}" ${key === 'tileType' ? '' : 'required'} maxlength="80" placeholder="${hint}" list="choices-${key}"></label>
+      <datalist id="choices-${key}">${options}</datalist>
+      ${quick.length ? `<div class="tilePicks">${quick.map(v => `<button type="button" data-field="${key}" value="${esc(v)}" aria-pressed="false" onclick="pickSpec(this)">${key === 'colour' ? `<i aria-hidden="true" style="background:${shadeSamples[v.toLowerCase()]}"></i>` : ''}${esc(v)}</button>`).join('')}</div>` : ''}</div>`
+  }
+  const sizes = ['600 × 600','600 × 1200','300 × 600','800 × 1600','300 × 300','300 × 450','800 × 800','1200 × 1800']
+  const finishes = ['Glossy','Matt','Satin','Carving','High Gloss','Polished','Textured','Anti-skid','Rustic']
+  return `<details id="tileEditor" class="card" ${d.length ? '' : 'open'}><summary data-symbol="tag">Tile designs<small>Add or edit a design</small></summary>
+  <div class="designModes">
+    <button type="button" aria-pressed="true" onclick="designMode(false)">${icon('plus')} Add design</button>
+    <button type="button" aria-pressed="false" onclick="designMode(true)" ${d.length ? '' : 'disabled'}>${icon('search')} Edit design</button>
+  </div>
+  <div id="designLookup" hidden>
+    <label class="field">Search designs<input type="search" placeholder="Name, brand, size or colour" oninput="filterDesigns(this.value)"><span id="designCount" role="status"></span></label>
+    <label class="field">Select a design<select id="tileChoose" onchange="fillTile(this.value)"><option value="">Choose a design…</option>${opt(d,'no','no')}</select></label>
+  </div>
+  <form id="designForm" oninput="previewSpec()" onsubmit="event.preventDefault();saveDesign(event.submitter)">
+    <div class="designLayout">
+      <div class="designFields">
+        <div class="designGroup">Design details</div>
+        ${field('size','Size (mm)','Width × length',sizes,sizes.slice(0,3))}
+        <label class="field">Design name<input id="dm" required maxlength="80" placeholder="e.g. Carrara"></label>
+        ${field('brand','Brand','Choose or enter a brand')}
+        <div class="designGroup">Specifications</div>
+        ${field('surface','Surface finish','Choose or enter a finish',finishes,finishes.slice(0,4))}
+        ${field('colour','Colour or shade','e.g. Ivory',['White','Ivory','Beige','Grey','Black'], ['White','Ivory','Beige','Grey','Black'])}
+        ${field('tileType','Tile type (optional)','Choose or enter a type',['Ceramic','Porcelain','Vitrified','GVT','PGVT','Double charge','Full body'])}
+        <label class="field">Pattern<select id="tile-endless" required aria-describedby="patternHint"><option value="">Choose a pattern…</option><option value="yes">Endless</option><option value="no">Not endless</option></select>
+        <span id="patternHint">Endless patterns continue across adjacent tiles.</span></label>
+        <label class="field">Max. price per tile (₹, optional)<input id="tile-maxPrice" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+      </div>
+      <aside class="designPreview" aria-label="Tile summary">
+        <div class="sampleStage"><div id="sizeSample"></div><span id="sampleLabel">Size preview</span></div>
+        <strong id="sampleName">New design</strong><div id="sampleSpecs">Enter details to preview your tile.</div>
+        <div id="sampleRate" aria-live="polite" hidden></div>
+      </aside>
+    </div>
+    <div class="designActions"><button class="a s" type="button" onclick="closeDesign()">Cancel</button>
+    <button id="saveTile" class="a" type="submit">Add design</button>
+    <button class="a s" id="anotherTile" title="Keep brand, size, finish and tile type" type="submit">Save &amp; add another</button></div>
+  </form></details>`
 }
+
+function filterDesigns(term) {
+  const select = $('#tileChoose')
+  const matches = stockData.filter(d => matchesTile(d, normalizeTile(term)))
+  select.innerHTML = '<option value="">' + (matches.length ? 'Choose a design…' : 'No matching designs') + '</option>' + opt(matches,'no','no')
+  $('#designForm').hidden = true
+  $('#designCount').textContent = matches.length + (matches.length === 1 ? ' match' : ' matches')
+}
+
+function designMode(edit) {
+  const lookup = $('#designLookup')
+  if (lookup.hidden === !edit) return
+  // Keep an unfinished addition while looking up an existing design.
+  const fields = [...$('#designForm').querySelectorAll('input,select')]
+  if (edit) lookup.draft = fields.map(field => field.value)
+  lookup.hidden = !edit
+
+  $('#designForm').hidden = edit
+  $('#anotherTile').hidden = edit
+  $('#tileEditor .designModes button').setAttribute('aria-pressed', !edit)
+  $('#tileEditor .designModes button:last-child').setAttribute('aria-pressed', edit)
+  lookup.querySelector('input').value = ''
+  filterDesigns('')
+  if (edit) lookup.querySelector('input').focus()
+  else {
+    fillTile('')
+    fields.forEach((field,i) => field.value = lookup.draft?.[i] || '')
+    previewSpec()
+  }
+}
+
+function closeDesign() {
+  designMode(false)
+  $('#designLookup').draft = null
+  fillTile('')
+  $('#tileEditor').open = false
+  $('.stockHeading button').focus()
+}
+
+function pickSpec(btn) {
+  $('#tile-' + btn.dataset.field).value = btn.value
+  previewSpec()
+}
+
+const shadeSamples = {white:'#fff',ivory:'#fff8df',beige:'#e3cdb4',grey:'#a6adb6',black:'#343946'}
+function previewSpec() {
+  const shade = V('tile-colour').trim().toLowerCase()
+  $('#sizeSample').style.backgroundColor = Object.hasOwn(shadeSamples,shade) ? shadeSamples[shade] : '#eff4ff'
+  const size = V('tile-size').trim().match(/^(\d{1,5})\s*[x×]\s*(\d{1,5})\s*(?:mm)?$/i)
+  const valid = size && +size[1] && +size[2]
+  $('#tile-size').setCustomValidity(valid || !V('tile-size') ? '' : 'Enter two dimensions in mm, e.g. 600 × 1200.')
+  const ratio = valid ? size[1] / size[2] : 1
+  $('#sizeSample').style.width = Math.min(1, ratio) * 104 + 'px'
+  $('#sizeSample').style.height = Math.min(1, 1 / ratio) * 104 + 'px'
+  $('#sampleLabel').textContent = valid ? size[1] + ' × ' + size[2] + ' mm' : 'Size preview'
+  $('#sampleName').textContent = V('dm').trim() || 'New design'
+  const details = ['brand','colour','surface','tileType'].map(k => V('tile-' + k).trim())
+  if (V('tile-endless')) details.push(patternLabel({endless:V('tile-endless')}))
+  $('#sampleSpecs').textContent = details.filter(Boolean).join(' · ') || 'Enter details to preview your tile.'
+  const price = +V('tile-maxPrice'), rate = $('#sampleRate')
+  rate.hidden = !(valid && price > 0)
+  if (!rate.hidden) rate.textContent = '≈ ₹' + (price * 92903.04 / (size[1] * size[2])).toFixed(2) + ' per sq ft'
+  for (const b of document.querySelectorAll('.tilePicks button')) b.setAttribute('aria-pressed',normalizeTile(b.value) === normalizeTile(V('tile-' + b.dataset.field)))
+}
+
+async function saveDesign(button) {
+  if (saving || $('#saveTile').disabled || (!$('#designLookup').hidden && !V('tileChoose'))) return
+  const form = $('#designForm')
+  const repeat = button === $('#anotherTile') && !V('tileChoose')
+  const shared = ['brand','size','surface','tileType'].map(k => [k, V('tile-' + k)])
+  const editor = $('#tileEditor')
+  editor.inert = true
+  try {
+    await newD()
+    if (form.isConnected || !$('#tileEditor') || T !== 'stock') return
+    if (repeat) {
+      $('#tileEditor').open = true
+      for (const [key,value] of shared) $('#tile-' + key).value = value
+      previewSpec()
+      $('#dm').focus()
+      $('#tileEditor').scrollIntoView({block:'start'})
+    } else window.scrollTo(0,0)
+  } finally { editor.inert = false }
+}
+
 
 async function fillTile(no) {
   const select = $('#tileChoose'), btn = $('#saveTile')
   btn.disabled = true
+  $('#designForm').hidden = true
+  if (!no && !$('#designLookup').hidden) return
   try {
     const x = no ? await api('GET', '/stock/' + encodeURIComponent(no)) : {}
     if (!select.isConnected || select.value !== no) return
     $('#dm').value = x.name || ''
     for (const k of ['brand', 'size', 'surface', 'colour', 'tileType', 'endless', 'maxPrice']) $('#tile-' + k).value = x[k] || ''
+    $('#designForm').hidden = false
+    $('#tile-endless').required = !no || no.startsWith('tile_')
+    previewSpec()
     btn.textContent = no ? 'Save changes' : 'Add design';
     btn.disabled = false
   } catch (e) {
@@ -968,12 +1560,23 @@ function startSession() {
 }
 
 const login = async() => {
+  const button = $('#signIn')
+  if (button.disabled) return
+  button.disabled = true
+  button.textContent = 'Signing in…'
+  $('#loginError').hidden = true
   try {
     const r = await api('POST', '/login', {name: V('u').trim(), password: V('p')});
     rememberSession(r)
     if (location.hash === '#' + TABS[role][0]) show(); else location.hash = TABS[role][0]
   } catch (e) {
-    toast(e.message)
+    if (!button.isConnected) return
+    $('#loginError').hidden = false
+    $('#loginError').textContent = e.message
+    $('#p').focus()
+  } finally {
+    button.disabled = false
+    button.textContent = 'Sign in'
   }
 };
 
@@ -997,6 +1600,7 @@ function logout(notify = true) {
   tok = role = null;
   found = null;
   lastQ = '';
+  window.history.replaceState({}, '')
   lastRoute = null;
   staffMember = 'all';
   staffPage = 1;
@@ -1027,6 +1631,8 @@ const names = {
   returns: 'Returns'
 }
 const paths = {
+  transfer:'M3 7H21L16 2M21 17H3L8 22',
+  archive:'M3 4H21V9H3ZM5 9V20H19V9M10 13H14',
   bank:'M2 9L12 3L22 9ZM5 12V18M12 12V18M19 12V18M2 21H22',
   wallet:'M4 6L17 2V6M3 6H21V20H3ZM21 11H15V15H21',
   phone:'M6 2H18V22H6ZM11 18H13',
@@ -1077,9 +1683,16 @@ async function installShowroom(button) {
 }
 
 function menu() {
-  const tabs = TABS[role].filter(t => t !== 'inquiries')
-  if (role === 'admin' || role === 'sales') tabs.splice(0, tabs.length, 'dashboard', 'stock', 'customers', 'orders', ...tabs.filter(t => !['dashboard', 'stock', 'customers', 'orders'].includes(t)))
-  return `<div class="title"><i class="mark"></i> Showroom</div>` + tabs.map((t, i) => `${i === 4 || i === 8 || i === 12 ? '<hr>' : ''}<button class="${t === T ? 'on ' : ''}${i >= 4 ? 'extra' : ''}" ${t === T ? 'aria-current="page"' : ''} onclick="go('${t}')">${icon(t)}${names[t]}</button>`).join('') + (tabs.length > 4 ? `<button class="more ${tabs.indexOf(T) >= 4 ? 'on' : ''}" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.parentElement.classList.toggle('expanded'));this.lastChild.textContent=this.parentElement.classList.contains('expanded')?'Close':'More'">${icon('more')}More</button>` : '')
+  const tabs = [...TABS[role]]
+  const workOrder = ['dashboard','stock','customers','orders','inquiries','pending','slips','godown','billing','daybook','returns','reports','checks','users','staff','audit']
+  const groups = role === 'admin' ? {0:'Workspace',4:'Sales & dispatch',8:'Accounts',12:'Management'} : {}
+  if (role === 'admin' || role === 'sales') tabs.sort((a,b) => workOrder.indexOf(a) - workOrder.indexOf(b))
+  const shortcuts = {
+    admin: ['dashboard','stock','inquiries','billing'],
+    sales: ['dashboard','stock','inquiries','orders'],
+    reception: ['dashboard','slips','inquiries','customers']
+  }[role] || tabs.slice(0,4)
+  return `<div class="title"><i class="mark"></i> Showroom</div>` + tabs.map((t, i) => `${groups[i] ? '<span class="navGroup">' + groups[i] + '</span>' : ''}<button class="${t === T ? 'on ' : ''}${shortcuts.includes(t) ? (t === 'inquiries' ? 'saleShortcut' : '') : 'extra'}" style="--position:${shortcuts.indexOf(t)}" ${t === T ? 'aria-current="page"' : ''} onclick="go('${t === 'inquiries' ? 'cart' : t}')">${icon(t)}${names[t]}</button>`).join('') + `<button class="more ${shortcuts.includes(T) ? '' : 'on'}" aria-haspopup="dialog" onclick="taskMenu()">${icon('more')}More</button>`
 }
 
 function go(t) {
@@ -1107,7 +1720,7 @@ function openFind() {
     key === 'all' || tabs.includes(key) || (key === 'slips' && tabs.includes('godown')))
   dlg.setAttribute('aria-label', 'Search showroom')
   dlg.innerHTML = '<div class="spread"><h2>Find in showroom</h2><button class="a s" onclick="document.getElementById(&quot;findDialog&quot;).close()">Close</button></div>' +
-    '<form id="findForm"><div class="row"><label class="field">Search in<select id="findType">' +
+    '<form id="findForm"><div class="findControls"><label class="field">Search in<select id="findType">' +
     options.map(([key, [label]]) => '<option value="' + key + '">' + label + '</option>').join('') +
     '</select></label><button class="a s" type="reset">Clear</button></div><div id="findFields" class="tileForm"></div></form><div aria-live="polite" id="findRows"></div>'
   const form = $('#findForm')
@@ -1188,7 +1801,7 @@ function focusRecord(query) {
   if (T === 'billing' && p.has('age')) $('#ageResults')?.scrollIntoView({block: 'center'})
   if (T === 'billing' && p.get('view') === 'due') $('#m [aria-label="Find customer to pay"]')?.focus({preventScroll: true})
   if (T === 'orders' && p.get('view') === 'manage') {
-    const card = document.querySelector('[data-orders] details')
+    const card = document.querySelector('[data-orders] details:not(.orderSummary)')
     if (card) {
       card.open = true;
       card.closest('[data-orders]').scrollIntoView({block: 'start'})
@@ -1211,6 +1824,7 @@ function focusRecord(query) {
     if (!id || !/^\d+$/.test(id)) continue
     const el = document.querySelector('[data-' + attr + '\x7e="' + id + '"]')
     if (!el) continue
+    el.querySelector('.orderSummary')?.setAttribute('open','')
     if (el.tagName === 'DETAILS') el.open = true
     el.classList.add('chosenRecord')
     el.scrollIntoView({block: 'start'})
@@ -1240,6 +1854,8 @@ function lookup(now) {
       found = data;
       target.innerHTML = results(target.dataset.pg, data)
       if (!data.length && target.dataset.pg === 'inquiries') {
+        const form = document.querySelector('.newBuyer')
+        if (form) form.open = true
         const field = $(/^\d+$/.test(q) ? '#visitMobile' : '#visitName')
         if (field && (!field.value || field.value === field.dataset.suggestion)) {
           field.value = q
@@ -1260,12 +1876,31 @@ function invoiceAges(invoices, time = Date.now()) {
     return {...v, days, band: days === null ? 4 : days <= 30 ? 0 : days <= 60 ? 1 : days <= 90 ? 2 : 3}
   }).sort((a, b) => (b.days ?? -1)-(a.days ?? -1) || a.id - b.id)
 }
-const deskNames = {
-  admin: 'Showroom overview',
-  sales: 'Sales desk',
-  accounts: 'Accounts desk',
-  godown: 'Dispatch queue',
-  reception: 'Reception desk'
+// The first task is the most frequent action for each desk.
+const deskNames = {admin:'Showroom overview', sales:'Sales desk', accounts:'Accounts desk', reception:'Reception desk', godown:'Dispatch queue'}
+const deskTasks = {
+  admin: ['sell','stock','carts','money','slips','orders'],
+  sales: ['sell','stock','carts','orders','customers','returns'],
+  accounts: ['money','billing','daybook','customers'],
+  reception: ['slips','sell','carts','customers','orders'],
+  godown: ['godown','stock']
+}
+const taskInfo = {
+  sell: ['cart','plus','Start a sale','Choose a customer'],
+  stock: ['stock','stock','Check stock','Find available tiles'],
+  carts: ['cart?view=open','pending','Open carts','Continue a sale'],
+  money: ['billing?view=due&receive=1','wallet','Take payment','Record money received'],
+  slips: ['slips','slips','Print a slip','Prepare a delivery'],
+  orders: ['orders','orders','Find an order','See what’s pending'],
+  billing: ['billing','billing','Invoices','Create or find a bill'],
+  daybook: ['daybook','daybook','Day book','See today’s totals'],
+  customers: ['customers','customers','Customers','Find or add someone'],
+  returns: ['returns','returns','Return tiles','Record a return'],
+  godown: ['godown','godown','Send tiles','Enter a slip number']
+}
+function allowedTask(route) {
+  const key = route.split('?')[0]
+  return TABS[role].includes(key === 'cart' ? 'inquiries' : key)
 }
 
 function billingTrend(bills) {
@@ -1277,7 +1912,7 @@ function billingTrend(bills) {
     if (index !== -1) totals[index] += v.total
   }
   const max = Math.max(...totals, 1)
-  return `<div class="card"><h2>Billing / Last 7 days</h2>${dates.map((date, i) => `<div class="trend"><span>${i === 6 ? 'Today' : new Date(date).toLocaleDateString('en-IN', {month: 'short', day: 'numeric', timeZone: 'Asia/Kolkata'})}</span><div><i style="width:${totals[i] * 100 / max}%"></i></div><b>${cash(totals[i])}</b></div>`).join('')}</div>`
+  return `<details class="card"><summary>Billing · Last 7 days</summary>${dates.map((date, i) => `<div class="trend"><span>${i === 6 ? 'Today' : new Date(date).toLocaleDateString('en-IN', {month: 'short', day: 'numeric', timeZone: 'Asia/Kolkata'})}</span><div><i style="width:${totals[i] * 100 / max}%"></i></div><b>${cash(totals[i])}</b></div>`).join('')}</details>`
 }
 
 // A small stack of patterned ceramic samples, drawn in the same perspective.
@@ -1286,27 +1921,30 @@ function ceramicArt() {
     <defs>
       <pattern id="petal" width="40" height="40" patternUnits="userSpaceOnUse">
         <rect width="40" height="40" fill="#fff6dc"/>
-        <path fill="#4862cc" d="M0 0Q20 0 20 20Q0 20 0 0M40 40Q20 40 20 20Q40 20 40 40"/>
+        <path fill="#2b4db3" d="M0 0Q20 0 20 20Q0 20 0 0M40 40Q20 40 20 20Q40 20 40 40"/>
         <path fill="#ff9862" d="M40 0Q40 20 20 20Q20 0 40 0M0 40Q0 20 20 20Q20 40 0 40"/>
-        <circle cx="20" cy="20" r="3.6" fill="#172968"/>
+        <circle cx="20" cy="20" r="3.6" fill="#152653"/>
       </pattern>
     </defs>
-    <ellipse cx="164" cy="158" rx="135" ry="29" fill="#101d67" opacity=".32"/>
-    ${['#9cacf6','#f4ae79','url(#petal)'].map((color,i)=>`<g transform="translate(${[157,176,150][i]} ${[66,43,13][i]})">
-      <path fill="#c6cdee" d="M-113 60L0 120L113 60V70L0 130L-113 70Z"/>
-      <path fill="#8395d4" d="M0 120L113 60V70L0 130Z"/>
+    <ellipse cx="164" cy="158" rx="135" ry="29" fill="#081737" opacity=".32"/>
+    ${['#8eb5ff','#f4ae79','url(#petal)'].map((color,i)=>`<g transform="translate(${[157,176,150][i]} ${[66,43,13][i]})">
+      <path fill="#e0e6fc" d="M-113 60L0 120L113 60V70L0 130L-113 70Z"/>
+      <path fill="#899cca" d="M0 120L113 60V70L0 130Z"/>
       <rect width="160" height="160" transform="matrix(.707 .375 -.707 .375 0 0)" fill="${color}" stroke="#fff9ed" stroke-width="2"/>
     </g>`).join('')}
     <path fill="#ffdd9d" d="M42 12Q43 30 60 31Q43 32 42 50Q41 32 24 31Q41 30 42 12M272 132Q273 145 286 146Q273 147 272 160Q271 147 258 146Q271 145 272 132"/>
   </svg>`
 }
 
-function deskHeader(actions, primary = '') {
+function deskHeader() {
   const date = new Date().toLocaleDateString('en-IN', {timeZone:'Asia/Kolkata', weekday:'long', day:'numeric', month:'long'})
-  return `<div class="desk"><div class="welcome">${ceramicArt()}<small>${date}</small><h3>${deskNames[role]}</h3>
-    <div class="launch">${primary || actions}</div></div>
-    ${primary && actions ? '<div class="quickLinks">' + actions + '</div>' : ''}
-    <div class="syncLine"><small id="homeSync">Auto-refresh every ${refreshSeconds()}s</small><button onclick="show()">Refresh</button></div></div>`
+  const tasks = deskTasks[role].map(key => {
+    const [route, symbol, title, hint] = taskInfo[key]
+    return allowedTask(route) ? `<a class="deskTask" href="#${route}" data-task="${key}">${badge(symbol)}<span><b>${title}</b><small>${hint}</small></span></a>` : ''
+  }).join('')
+  return `<div class="desk" role="region" aria-label="${deskNames[role]}"><div class="welcome">${ceramicArt()}<small>${date}</small><h3>What would you like to do?</h3></div>
+    <div class="deskTasks">${tasks}</div>
+    <div class="deskOptions"><button onclick="taskMenu()">${icon('more')} All tasks</button><button onclick="show()">Refresh</button></div></div>`
 }
 
 async function workDesk(read) {
@@ -1316,10 +1954,10 @@ async function workDesk(read) {
     slips: (await read('/dispatches')).filter(d => ['Draft', 'Loading'].includes(d.status))
   }
   const link = (url, title, sub, label, extra = "") => `<a data-record="${esc([title, sub, label, extra].join(' '))}" class="result" href="#${url}"><span><b>${esc(title)}</b><small>${esc(sub)}</small></span><strong>${esc(label)} &rarr;</strong></a>`
-  const heading = deskHeader(reception ? '<a class="action" href="#cart">Start sale</a><a class="action light" href="#slips">Print slips</a><a class="action light" href="#orders">Orders</a><a class="action light" href="#customers">Register customer</a>' : '<a class="action" href="#godown">Enter slip number</a><a class="action light" href="#stock">Check stock</a>')
+  const heading = deskHeader()
   const waiting = orders.map(o => link('slips?customer=' + o.cid, o.customer, o.items.reduce((n, i) => n + i.free, 0) + ' tiles available to send', 'Prepare slip', o.mobile + ' #' + o.id)).join('')
   const queue = slips.sort((a, b) => a.id - b.id).map(d => link(reception ? 'slips?slip=' + d.id : 'godown/' + d.id, 'Slip #' + d.id + ' / ' + d.lines[0]?.customer, d.lines.reduce((n, l) => n + l.qty, 0) + ' tiles' + (d.vehicle ? ' / ' + d.vehicle : ''), d.status === 'Loading' ? 'Loading' : 'Awaiting pickup')).join('')
-  return heading + (reception ? openCartsLink + picker('customers') : '') + finder(reception ? 'Filter queue by customer, mobile or number' : 'Filter by slip, customer, vehicle or status') + (reception ? `<div class="card queueGroup"><h2>Waiting for a slip (<span>${orders.length}</span>)</h2>${waiting || 'No orders waiting.'}</div>` : '') + `<div class="card queueGroup"><h2>Open slips (<span>${slips.length}</span>)</h2>${queue || 'All slips cleared.'}</div>`
+  return heading + (reception ? picker('customers') : '') + (!waiting && !queue ? '<div class="empty">No slips pending.</div>' : finder(reception ? 'Filter queue by customer, mobile or number' : 'Filter by slip, customer, vehicle or status') + (waiting ? `<div class="card queueGroup"><h2>Waiting for a slip (<span>${orders.length}</span>)</h2>${waiting || 'No orders waiting.'}</div>` : '') + (queue ? `<div class="card queueGroup"><h2>Open slips (<span>${slips.length}</span>)</h2>${queue || 'All slips cleared.'}</div>` : ''))
 }
 
 async function home(read = path => api('GET', path)) {
@@ -1328,11 +1966,10 @@ async function home(read = path => api('GET', path)) {
   const [orders, ops, designs] = await Promise.all([can('orders') ? read('/orders') : [], role === 'admin' ? read('/operations') : null, can('stock') ? read('/designs') : []])
   const active = groupOpen(orders).filter(o => !['Cancelled', 'Fully Dispatched', 'Draft'].includes(o.status))
   const low = designs.filter(x => x.available <= lowLimit)
-  const warn = ops && (ops.backup.failed || ops.backup.stale || ops.backup.copy === 'failed' || ops.bills.length || ops.slips.length || ops.stockIssues.length)
+  const warn = ops && (backupWarning(ops.backup) || ops.bills.length || ops.slips.length || ops.stockIssues.length)
   const short = active.filter(o => o.items.some(i => i.bo))
   const tile = (t, n, l, filter = '') => can(t) ? `<a class="tile" href="#${t}${filter ? '?view=' + filter : ''}"><div class="spread">${icon(t)}<span>↗</span></div><b>${n}</b><span>${l}</span></a>` : ''
-  const action = (t, l, main = false, query = '') => can(t) ? `<a class="action ${main ? '' : 'light'}" href="#${t}${query}">${icon(t)}${l}</a>` : ''
-  const card = (title, rows, empty) => `<div class="card"><h2>${title}</h2>${rows.join('') || `<p class="mut">${empty}</p>`}</div>`
+  const card = (title, rows, empty) => !rows.length && title !== "Staff activity today" ? '' : `<div class="card"><h2>${title}</h2>${rows.join('') || `<p class="mut">${empty}</p>`}</div>`
   const row = (href, label, sub, status) => `<a class="result" href="#${href}"><span><b>${esc(label)}</b><small>${esc(sub)}</small></span><span class="pill">${esc(status)}</span></a>`
   const list = os => os.slice(0, 6).map(o => row(can('customers') ? 'customers/' + o.cid : 'godown', 'Order #' + o.id + ' · ' + o.customer, o.items.reduce((s, i) => s + i.pending, 0) + ' pending', o.status))
   const summary = can('orders') ? tile('orders', active.length, 'Open orders', 'ongoing') + tile('orders', short.length, 'Backorders', 'backordered') + tile('orders', d.drafts, 'Draft orders', 'draft') : ''
@@ -1347,14 +1984,14 @@ async function home(read = path => api('GET', path)) {
     const group = balances.filter(v => v.band === i)
     return group.length ? row('billing?age=' + i, label, group.length + ' invoice' + (group.length === 1 ? '' : 's'), cash(group.reduce((s, v) => s + v.total - v.paid, 0))) : ''
   }).filter(Boolean)
-  const primary = (can('inquiries') ? '<a class="action" href="#cart">' + icon('plus') + 'Start sale</a>' : '')+action('billing', 'Receive payment', role === 'accounts', '?view=due&receive=1')
-  const actions = action('stock', 'Check stock') + action('slips', 'Print slips') + action('daybook', 'Day book') + action('staff', 'Staff report')
-  return `${deskHeader(actions, primary)}
- <div class="tiles totals">${overview}${tile('billing', cash(d.outstanding), 'Customer dues', 'due')}</div>
- <div class="grid2 homeLists"><div class="card"><h2>To review</h2>
+  const reports = (can('billing') ? card('Oldest unpaid invoices', due, 'No customer dues.') + (ageing.length ? card('Balance by invoice age', ageing, '') : '') : '') + (day ? billingTrend(bills) : '') + (role === 'admin' ? card('Staff activity today', activity, 'No actions today.') : '')
+  return `${deskHeader()}
+ <div class="tiles totals">${overview}${tile('billing', cash(d.outstanding), 'Still owed', 'due')}</div>
+ <div class="grid2 homeLists dailyWork"><div class="card"><h2>Work to check</h2>
  ${warn ? '<a class="result checkAlert" href="#checks"><strong>Daily checks</strong><span>Needs attention →</span></a>' : ''}<div class="tiles workload">${can('inquiries') ? `<a class="tile" href="#cart?view=open"><div class="spread">${icon('pending')}</div><b>${d.openInquiries}</b><span>Unconfirmed carts</span></a>` : ''}${summary}${can('stock') ? tile('stock', low.length, 'Low stock', 'low') : ''}${can('pending') ? tile('pending', shortages.filter(x => x.short > 0).length, 'To purchase') : ''}${tile('billing', cash(d.pendingFreight), 'Freight pending', 'freight')}</div>
  </div>
- ${can('orders') ? card('Open orders <a href="#orders?view=ongoing">View all →</a>', list(active), 'No open orders.') : ''}${can('billing') ? card('Oldest unpaid invoices', due, 'No customer dues.') + (ageing.length ? card('Balance by invoice age', ageing, '') : '') : ''}${day ? billingTrend(bills) : ''}${role === 'admin' ? card('Staff activity today', activity, 'No actions today.') : ''}</div>`
+ ${can('orders') ? card('Open orders <a href="#orders?view=ongoing">View all →</a>', list(active), 'No open orders.') : ''}</div>
+ ${reports ? '<details class="moreReports"><summary>More reports</summary><div class="grid2 homeLists">' + reports + '</div></details>' : ''}`
 }
 
 function basket() {
@@ -1429,7 +2066,7 @@ function chooseFromList(select) {
 const workGroups = [
   ['Sales', [['cart','Start sale'],['cart?view=open','Unconfirmed carts'],['customers','Customers'],['orders','Orders'],['orders?view=draft','Draft orders'],['returns','Record return']]],
   ['Inventory & delivery', [['stock','Stock'],['stock?view=low','Low stock'],['pending','To purchase'],['slips','Print slips'],['godown','Send tiles']]],
-  ['Accounts', [['billing','Invoices'],['billing?view=due','Collect payment'],['billing?view=freight','Freight'],['daybook','Day book']]],
+  ['Accounts', [['billing','Invoices'],['billing?view=due&receive=1','Take payment'],['billing?view=due','Payments'],['billing?view=freight','Freight'],['daybook','Day book']]],
   ['Management', [['reports','Reports'],['checks','Daily checks'],['staff','Staff report'],['users','Team'],['audit','Activity']]]
 ]
 function taskMenu() {
@@ -1442,9 +2079,9 @@ function taskMenu() {
     const words = input.value.toLowerCase().trim().split(/\s+/)
     list.innerHTML = [['Overview',[['dashboard','Home']]], ...workGroups].map(([title, items]) => {
       const links = items.filter(([route,label]) => {
-        const key = route.split('?')[0]
-        return TABS[role].includes(key === 'cart' ? 'inquiries' : key) &&
-          words.every(w => (title + ' ' + label + ' ' + route).toLowerCase().includes(w))
+        const hints = Object.values(taskInfo).filter(([url]) => url === route).flat().join(' ')
+        return allowedTask(route) &&
+          words.every(w => (title + ' ' + label + ' ' + route + ' ' + hints).toLowerCase().includes(w))
       })
       return links.length ? `<section><h2>${title}</h2><div class="taskLinks">${links.map(([url,label]) => `<a href="#${url}">${badge(url.split("?")[0] === "cart" ? "plus" : url.split("?")[0])}${label}</a>`).join('')}</div></section>` : ''
     }).join('')
@@ -1457,73 +2094,57 @@ function taskMenu() {
   list.onclick = e => { if (e.target.closest('a')) dialog.close() }
   draw()
   dialog.showModal()
-  input.focus()
+  if (window.matchMedia('(pointer:fine)').matches) input.focus() // Keep the phone keyboard closed until search is tapped.
+  else dialog.querySelector('button').focus()
 }
 
 function pageTools(m) {
+  if (T === 'dashboard' || m.querySelector('.salePath')) return
   const bar = document.createElement('div')
   bar.className = 'pageTools'
-
-  if (ARG) {
-    const back = document.createElement('a')
-    back.href = '#' + (T === 'inquiries' ? 'cart' : T)
-    back.textContent = '← ' + names[T]
-    bar.append(back)
-  }
-  // Jump to existing content without rerendering or losing form entries.
-  const targets = [...m.querySelectorAll('h2,h3')].filter(h => !h.closest('details, [hidden], table, .queueGroup, #stockPane'))
-  if ((ARG || ['reports','daybook','audit','slips','stock','checks'].includes(T)) && targets.length > 1 && targets.length <= 12) {
-    for (const h of targets) {
-      const label = h.firstChild?.nodeType === 3 ? h.firstChild.textContent.trim() : ''
-      if (!label || label.length > 40 || label === names[T] || label === 'Live stock' || /^(#|INV |Order #)/.test(label)) continue
-      const button = document.createElement('button')
-      button.type = 'button'
-      button.textContent = label
-      button.onclick = () => {
-        h.tabIndex = -1
-        h.focus({preventScroll:true})
-        h.scrollIntoView({block:'start'})
-      }
-      bar.append(button)
+  const back = document.createElement('a')
+  const parent = ARG || (T === 'inquiries' && lastQuery) ? (T === 'inquiries' ? 'cart' : T) : 'dashboard'
+  const previous = window.history.state?.showroomBack
+  back.href = previous || '#' + parent
+  back.textContent = '\u2190 Back'
+  back.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    if (T === 'stock' && stockPath.length && $('#stockPane')) {
+      event.preventDefault()
+      upStock(stockPath.length - 1)
+    } else if (previous) {
+      event.preventDefault()
+      window.history.back()
     }
   }
-  const shortcuts = {orders:['slips','pending'],customers:['cart','orders'],stock:['pending','returns'],pending:['stock'],slips:['godown'],godown:['slips'],billing:['daybook'],daybook:['billing?view=due'],reports:['daybook','staff'],returns:['stock'],audit:['checks'],checks:['audit'],staff:['users'],users:['staff'],inquiries:['orders']}
-  if (!ARG && T !== 'dashboard' && bar.childElementCount < 3) {
-    for (const url of shortcuts[T] || []) {
-      const key = url.split('?')[0]
-      if (!TABS[role].includes(key === 'cart' ? 'inquiries' : key)) continue
-      const link = document.createElement('a')
-      link.href = '#' + url
-      link.textContent = workGroups.flatMap(g => g[1]).find(x => x[0] === url)[1]
-      if (![...m.querySelectorAll('a')].some(a => a.hash === link.hash)) bar.append(link)
-    }
+  bar.append(back)
+  const tips = {
+    stock:'Choose a size to browse tiles, or search for a design.',
+    orders:'Choose an order to see which tiles are still waiting to go out.',
+    billing:'Use Invoices to make a bill, Payments to record money, or Freight for delivery charges.',
+    customers:"Search by name or mobile number to open a customer's details.",
+    slips:'Choose a customer to prepare a slip, or open an existing slip to print it.',
+    godown:'Match the slip number and tiles before sending the order.',
+    pending:'Check how many tiles are missing before you buy more.',
+    returns:'Find the customer and check the tiles being returned.',
+    inquiries:'Choose a cart to continue the sale.'
   }
-  const jumps = [...bar.querySelectorAll('button')]
-  if (jumps.length >= 2) {
-    const select = document.createElement('select')
-    select.className = 'sectionJump'
-    select.setAttribute('aria-label','Jump to section')
-    select.add(new Option('Jump to section…',''))
-    jumps.forEach((button,i) => select.add(new Option(button.textContent,String(i))))
-    select.onchange = () => {
-      const target = jumps[select.value]
-      select.value = ''
-      target?.click()
-    }
-    bar.prepend(select)
+  if (!ARG && tips[T]) {
+    const hint = document.createElement('span')
+    hint.textContent = tips[T]
+    bar.append(hint)
   }
-  if (bar.childElementCount) {
-    if (ARG || (T !== 'stock' && bar.querySelector('button'))) m.prepend(bar)
-    else m.append(bar)
-  }
+  m.prepend(bar)
 }
 
 // Only filter read-only lists. Editable quantities must stay visible during entry.
 function listSearch(container, rows, label) {
   const controls = document.createElement('div')
   controls.className = 'listSearch'
-  controls.innerHTML = '<input type="search"><small role="status"></small>'
+  controls.innerHTML = '<input type="search"><button type="button" class="a s" hidden>Clear</button><small role="status"></small>'
   const input = controls.firstChild
+  const clear = controls.querySelector('button')
+  clear.onclick = () => { input.value = ''; input.oninput(); input.focus() }
   input.placeholder = label.length > 26 ? 'Search this list' : label
   input.setAttribute('aria-label',label)
   const indexed = rows.map(row => [row, (row.cells ? Array.from(row.cells,c => c.textContent).join(' ') : row.textContent).toLowerCase().replace(/,/g,'')])
@@ -1534,7 +2155,8 @@ function listSearch(container, rows, label) {
       row.hidden = !words.every(w => text.includes(w))
       if (!row.hidden) count++
     }
-    controls.lastChild.textContent = count ? count + ' of ' + rows.length : 'No matches'
+    clear.hidden = !input.value
+    controls.lastChild.textContent = count ? count + ' of ' + rows.length : 'No matches. Try fewer words.'
   }
   container.before(controls)
   input.oninput()
@@ -1556,6 +2178,21 @@ function styleSections(main) {
     [/slip|print/i,'slips'], [/dispatch|delivery|vehicle/i,'godown'], [/activity|history|backup/i,'audit'],
     [/staff|team|account/i,'users'], [/sale|register/i,'plus']
   ]
+  // Keep record rows and payment controls in their own layouts.
+  for (const panel of main.querySelectorAll(':scope > details.card, .stockActions > details.card, .homeLists > details.card')) {
+    const summary = panel.querySelector(':scope > summary')
+    if (!summary || summary.matches('.action') || panel.matches('.slipRecord,.shortageDetail,.fold') || summary.querySelector('button,a,input,.recordHead')) continue
+    const key = summary.dataset.symbol || cues.find(([pattern]) => pattern.test(summary.textContent))?.[1] || T
+    panel.classList.add('fold')
+    const label = document.createElement('span')
+    label.className = 'foldLabel'
+    const note = summary.querySelector(':scope > small')
+    note?.remove()
+    label.append(...summary.childNodes)
+    summary.append(label)
+    if (note) summary.append(note)
+    summary.insertAdjacentHTML('afterbegin', badge(key))
+  }
   for (const heading of main.querySelectorAll('h2,h3')) {
     if (heading.closest('.welcome, .bookGroup, #stockPane, .stockHeading, .work .card, table') || heading.querySelector('.cue')) continue
     const key = cues.find(([pattern]) => pattern.test(heading.textContent))?.[1] || T
@@ -1566,8 +2203,8 @@ function styleSections(main) {
 
 function decorate(m) {
   m.dataset.view = T
-  if (tok && T !== 'daybook') pageTools(m)
   if (tok) styleSections(m)
+  if (tok && T !== 'daybook') pageTools(m)
   const pending = [...m.querySelectorAll('.shortageDetail')]
   if (pending.length > 1) listSearch(pending[0],pending,'Find design, order or customer')
   const people = [...m.querySelectorAll('.customerDirectory a')]
@@ -1577,7 +2214,7 @@ function decorate(m) {
   }
 
   for (const select of m.querySelectorAll('select')) {
-    if (select.classList.contains('sectionJump') || select.id === 'quoteStaff' || select.id === 'quoteOwner' || select.options.length < 10 || select.id === 'od' || select.id.startsWith('by-')) continue
+    if (select.id === 'tileChoose' || select.id === 'quoteStaff' || select.id === 'quoteOwner' || select.options.length < 10 || select.id === 'od' || select.id.startsWith('by-')) continue
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'a s'
@@ -1677,7 +2314,7 @@ async function staffView() {
  <button class="a" onclick="rangeStaff()">Apply dates</button></div>
  <div class="row"><button class="a s" onclick="rangeStaff('today')">Today</button><button class="a s" onclick="rangeStaff('week')">Last 7 days</button><button class="a s" onclick="rangeStaff('month')">This month</button>
  <label class="field">Account<select onchange="openStaff(this.value)"><option value="all">All accounts</option>${team.map(x => `<option value="${x.id}" ${selected?.id === x.id ? 'selected' : ''}>${esc(x.name)} · ${x.role}</option>`).join('')}</select></label></div></div>
- <p class="mut">${from} to ${to} · Actions are attributed to the person who recorded them. Receipts are customer payments recorded, not sales or freight paid out.</p>`
+ <details class="note"><summary>About this report</summary><p class="mut">${from} to ${to} · Actions are attributed to the person who recorded them. Receipts are customer payments recorded, not sales or freight paid out.</p></details>`
   const metrics = x => [['Sign-ins', x.logins], ['New customers', x.customers], ['Quotes saved', x.inquiries], ['Orders confirmed', x.orders], ['Dispatches', x.dispatches], ['Invoices issued', x.invoices], ['Receipts (gross)', cash(x.receipts)], ['Freight paid', cash(x.freight)]]
   const card = x => `<div class="card personCard"><div class="recordHead">${badge('users')}<span><b>${esc(x.name)}</b> · ${x.role} ${x.active ? '' : '· Inactive'}<br><small>${x.events} events · ${istTime(x.latest)}</small></span>
  ${selected ? '<button class="a s" onclick="openStaff(\'all\')">All accounts</button>' : `<button class="a" onclick="openStaff(${x.id})">View details</button>`}</div>
@@ -1736,15 +2373,20 @@ function slipTotal(control) {
 
 async function receptionSlips(read = path => api('GET', path)) {
   const {orders, slips} = await read('/slips')
-  return `<div class="work"><h3>Print a dispatch slip</h3>
- <p>Choose a customer. Enter the tiles to send and give the printout to Godown.</p>
- <input class="find" type="search" aria-label="Find customer" placeholder="Customer name, mobile or order number" oninput="refine(this)">
- <p id="none" hidden>No match. Check the name or number.</p>
- <h2>Choose customer</h2>${orders.map(o => `<details class="card slipRecord" data-customer="${o.cid}" data-record="${esc(o.customer + ' ' + o.mobile + ' #' + o.id)}"><summary><span class="recordHead">${badge('slips')}<span><b>${esc(o.customer)}</b><small>Order #${o.id} · ${esc(o.mobile)}</small></span><strong>${o.items.reduce((n,i)=>n+i.free,0)} tiles</strong></span></summary>
+  if (!orders.length && !slips.length) {
+    return '<div class="work" role="region" aria-label="Print a dispatch slip"><div class="empty">' + badge('checks') + '<strong>No pending slips</strong>Confirmed orders with reserved stock will appear here.</div></div>'
+  }
+  return `<div class="work" role="region" aria-label="Print a dispatch slip">
+    ${finder('Customer, mobile, order or slip number')}
+    ${orders.length ? '<section class="queueGroup"><h2>Choose customer <span class="queueCount">' + orders.length + '</span></h2>' : ''}
+
+
+
+ ${orders.map(o => `<details class="card slipRecord" data-customer="${o.cid}" data-record="${esc(o.customer + ' ' + o.mobile + ' #' + o.id)}"><summary><span class="recordHead">${badge('slips')}<span><b>${esc(o.customer)}</b><small>Order #${o.id} · ${esc(o.mobile)}</small></span><strong>${o.items.reduce((n,i)=>n+i.free,0)} tiles</strong></span></summary>
  ${o.items.map(i => `<div class="spread result"><div>${tileCell(i)}<small>Up to ${i.free} tiles</small></div><label class="field">Send now<input id="l${i.id}" type="number" oninput="slipTotal(this)" min="0" step="1" max="${i.free}" inputmode="numeric" placeholder="0"></label></div>`).join('')}
- <div class="row"><button class="a s" onclick="this.closest('details').querySelectorAll('input').forEach(i=>i.value=i.max);slipTotal(this)">Fill all quantities</button><output aria-live="polite">0 tiles selected</output><button class="a" onclick="issueSlip(${o.cid},[${o.items.map(i => i.id)}])">Save &amp; print slip</button></div></details>`).join('') || '<div class="empty">No tiles waiting for a slip. Check that the order is confirmed and has reserved stock.</div>'}
- <h2>Slips waiting for dispatch</h2><button class="a s" onclick="show()">Refresh list</button>
- ${slips.map(d => `<div class="card" data-slip="${d.id}" data-record="${esc(d.lines[0]?.customer)} ${esc(d.mobile)} #${d.id}"><b>Slip #${d.id} · ${esc(d.lines[0]?.customer)}</b> · ${esc(d.mobile)}${d.status === 'Loading' ? ' · With Godown' : `<div class="row"><button class="a s" onclick="reprint(${d.id})">Print again</button><button class="a r" onclick="dact(${d.id},'abandon')">Cancel slip</button></div>`}</div>`).join('') || '<p>No open slips.</p>'}</div>`
+ <div class="row"><button class="a s" onclick="this.closest('details').querySelectorAll('input').forEach(i=>i.value=i.max);slipTotal(this)">Fill all quantities</button><output aria-live="polite">0 tiles selected</output><button class="a" onclick="issueSlip(${o.cid},[${o.items.map(i => i.id)}])">Save &amp; print slip</button></div></details>`).join('')}${orders.length ? '</section>' : ''}
+ ${slips.length ? '<section class="queueGroup"><h2>Awaiting dispatch <span class="queueCount">' + slips.length + '</span></h2>' : ''}
+ ${slips.map(d => `<div class="card" data-slip="${d.id}" data-record="${esc(d.lines[0]?.customer)} ${esc(d.mobile)} #${d.id}"><b>Slip #${d.id} · ${esc(d.lines[0]?.customer)}</b> · ${esc(d.mobile)}${d.status === 'Loading' ? ' · With Godown' : `<div class="row"><button class="a s" onclick="reprint(${d.id})">Print again</button><button class="a r" onclick="dact(${d.id},'abandon')">Cancel slip</button></div>`}</div>`).join('')}${slips.length ? '</section>' : ''}</div>`
 }
 
 function lookupSlip() {
@@ -1766,14 +2408,14 @@ const recordFreight = A(async id => {
 
 async function dispatchHistory(read = path => api('GET', path)) {
   const sent = (await read('/dispatches')).filter(d => ['Confirmed', 'Completed'].includes(d.status))
-  return '<div class="spread"><h2>Dispatch history (' + sent.length + ')</h2><button class="a s" onclick="show()">Refresh</button></div>' + (sent.length ? finder('Customer, slip number, vehicle or driver') + sent.map(d => {
+  return '<div class="spread"><h2>Dispatch history (' + sent.length + ')</h2></div>' + (sent.length ? finder('Customer, slip number, vehicle or driver') + sent.map(d => {
     const name = d.lines[0]?.customer || ''
     return '<article class="card" data-record="' + esc([name, '#' + d.id, d.vehicle, d.driver].join(' ')) + '"><b>Slip #' + d.id + ' · ' + esc(name) + '</b><p>' + istTime(d.confirmed) + ' · ' + esc(d.vehicle) + ' · ' + esc(d.driver) + '</p><details><summary>View tiles (' + d.lines.reduce((n, l) => n + l.qty, 0) + ')</summary>' + slipTable(d) + '</details>' + freightOption(d) + '</article>'
   }).join('') : '<p>No dispatches yet.</p>')
 }
 
 async function releaseView(read = path => api('GET', path)) {
-  const start = `<div class="work"><div class="spread"><h3>Send tiles</h3>${role === 'godown' ? '<a class="action light" href="#dashboard">All open slips</a>' : ''}</div><p>Use the number on the paper from Reception.</p><div class="card row"><label class="field">Slip number<input type="number" inputmode="numeric" id="slipNo" placeholder="e.g. 25" oninput="if(!ARG)return;if(this.closest('.card').nextElementSibling)this.closest('.card').nextElementSibling.hidden=true" onkeydown="if(event.key==='Enter')lookupSlip()"></label><button class="a" onclick="lookupSlip()">Open slip</button></div>`
+  const start = `<div class="work"><div class="spread"><h3>Send tiles</h3>${role === 'godown' ? '<a class="action light" href="#dashboard">All open slips</a>' : ''}</div><div class="card row"><label class="field">Slip number<input type="number" inputmode="numeric" id="slipNo" placeholder="e.g. 25" oninput="if(!ARG)return;if(this.closest('.card').nextElementSibling)this.closest('.card').nextElementSibling.hidden=true" onkeydown="if(event.key==='Enter')lookupSlip()"></label><button class="a" onclick="lookupSlip()">Open slip</button></div>`
   if (!ARG) return start + await dispatchHistory(read) + '</div>'
   let d
   try {
@@ -1894,7 +2536,7 @@ async function dayView() {
     <input aria-label="Day book date in India" type="date" value="${day}" onchange="selectedDay=this.value;show()">
     <button aria-label="Next day" onclick="shiftBookDay(1)">›</button>
     <button onclick="selectedDay='';show()">Today</button></div></div>
- ${bookContent(d)}<p class="mut">Corrections appear on the day they were entered. Invoice values reflect later freight changes and voids.</p>`
+ ${bookContent(d)}`
 }
 
 async function printDay(day) {
@@ -1905,10 +2547,46 @@ async function printDay(day) {
   }
 }
 
+function backupWarning(backup) {
+  return backup.local === false ? (!backup.connected || backup.failed || backup.stale) : (backup.failed || backup.stale || backup.copy === 'failed')
+}
+
+function drivePanel(b) {
+  if (!b.connected) return '<div class="card"><h2>Backup & recovery</h2><p class="pill bad">Google Drive is not connected</p><p>Run Connect-Drive.cmd on the admin computer to enable hourly backups.</p></div>'
+  const history = b.history || []
+  const next = new Date()
+  next.setUTCMinutes(30, 0, 0)
+  if (+next <= Date.now()) next.setUTCHours(next.getUTCHours()+1)
+  return `<div class="card"><h2>Backup & recovery</h2>
+    ${b.failed || b.stale ? '<p class="pill bad">Backup needs attention. Check Drive access and storage, then retry.</p>' : '<p class="pill ok">Google Drive connected</p>'}
+    <p>Last backup &middot; ${history.length ? istTime(history[0].time) : 'None yet'}</p>
+    <p class="mut">Last check &middot; ${b.checked ? istTime(b.checked) : 'Pending'}<br>Next hourly check &middot; ${istTime(next)} IST<br>Active backups &middot; ${((b.bytes || 0)/1048576).toFixed(2)} MB</p>
+    <div class="row"><button class="a" onclick="driveNow()">Back up now</button>
+    <button class="a" onclick="downloadCopy()">Download encrypted copy</button></div>
+    <details><summary>Recent backups</summary>${history.map(h=>'<p>'+istTime(h.time)+' &middot; '+(h.full?'Full':'Changes')+'</p>').join('')}</details>
+    <p class="mut">Keep your recovery key separately. Restore to a new database with the desktop recovery tool.</p></div>`
+}
+const driveNow = A(async () => {
+  await api('POST','/operations/drive',{})
+  return 'Drive backup completed'
+})
+async function downloadCopy(){
+  try {
+    const {name,content}=await api('POST','/operations/download',{})
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([Uint8Array.from(atob(content),c=>c.charCodeAt(0))]))
+    a.download=name
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  } catch(e){toast(e.message)}
+}
+
 async function checks() {
   const d = await api('GET', '/operations')
   const issues = [...d.bills.map(x => 'Invoice #' + x.id + ' · check payment total'), ...d.slips.map(x => 'Line #' + x.id + ' · check reserved and dispatched quantities'), ...d.stockIssues.map(x => 'Design ' + tileLabel(x.no) + ' · check stock count')]
-  return `<h3>Daily checks</h3><div class="card"><h2>Database backup</h2>
+  const backupPanel = d.backup.local === false
+    ? drivePanel(d.backup)
+    : `<div class="card"><h2>Database backup</h2>
  ${d.backup.failed ? '<p class="pill bad">Backup failed. Check storage and folder access.</p>' : ''}
   ${d.backup.stale && !d.backup.failed ? '<p class="pill bad">No verified backup in the last 25 hours. Back up now.</p>' : ''}
  <p>${d.backup.time ? 'Last verified automatically or here · ' + istTime(d.backup.time) : 'No verified backup this session'}</p>
@@ -1917,7 +2595,8 @@ async function checks() {
     verified: 'Second copy verified.',
     failed: 'Second copy failed. Check the destination and retry.'
   })[d.backup.copy] || 'Automatic second copy is off.'}</p>
- <button class="a" onclick="backupNow()">Back up now</button><p class="mut">Copy the latest file from the backups folder to a separate, protected device.</p></div>
+ <button class="a" onclick="backupNow()">Back up now</button><p class="mut">Copy the latest file from the backups folder to a separate, protected device.</p></div>`
+  return `${backupPanel}
  <div class="card"><h2>Stock, dispatch and payment checks</h2>${issues.length ? issues.map(s => `<p class="pill bad">${esc(s)}</p>`).join('') : 'No mismatches found in these checks.'}</div>
  <a class="action" href="#daybook">Review daily receipts</a>`
 }
@@ -2035,7 +2714,8 @@ function unsettled(inv, daily, customers) {
 function unbilledList(rows, stage) {
   if (stage) stage.rows = rows
   else billingSnapshot = rows
-  return `<div class="spread"><h2>Dispatched but not billed</h2>${rows.length ? '<button class="a s" onclick="printUnbilled()">Print all</button>' : ''}</div><div class="card">${rows.map(c => `<div class="result" style="flex-wrap:wrap"><span><b>${esc(c.name)} · ${cash(c.amount)}</b><small>${esc(c.mobile)} · ${c.qty ? c.qty + " tiles" : "Freight only"}${c.qty && c.freight ? " · Includes " + cash(c.freight) + " freight" : ""}</small></span><button class="a s" onclick="printUnbilled(${c.id})">Print</button><button class="a" onclick="billCustomer(${c.id},${c.qty},${c.amount})">Create invoice</button></div>`).join('') || 'All dispatched tiles have been billed.'}</div>`
+  if (!rows.length) return ''
+  return `<div class="spread"><h2>Dispatched but not billed</h2>${rows.length ? '<button class="a s" onclick="printUnbilled()">Print all</button>' : ''}</div><div class="card">${rows.map(c => `<div class="result" style="flex-wrap:wrap"><span><b>${esc(c.name)} · ${cash(c.amount)}</b><small>${esc(c.mobile)} · ${c.qty ? c.qty + " tiles" : "Freight only"}${c.qty && c.freight ? " · Includes " + cash(c.freight) + " freight" : ""}</small></span><button class="a s" onclick="printUnbilled(${c.id})">Print</button><button class="a" onclick="billCustomer(${c.id},${c.qty},${c.amount})">Create invoice</button></div>`).join('')}</div>`
 }
 const billCustomer = A(async(cid, qty, amount) => {
   const customer = billingSnapshot.find(c => c.id === cid)
@@ -2073,14 +2753,36 @@ function designPrice(x) {
   return x.maxPrice ? 'Design maximum ' + cash(x.maxPrice) + ' per tile' : ''
 }
 
+function cartRateText(r) {
+  if (!r) return ''
+  return r.max === r.last ? 'Last quote (highest) ' + cash(r.last)
+    : 'Last quote ' + cash(r.last) + '  \u00b7  Highest ' + cash(r.max)
+}
+
 function quoteRateText(r) {
   return r ? 'Highest quoted rate ' + cash(r.max) + ' · Last quoted rate ' + cash(r.last) : ''
 }
 
 function rateSummary(records, title = 'Rate history') {
-  const rows = Array.from(quotedRates(records), ([no, r]) => [esc(tileLabel(no)), cash(r.max), cash(r.last)])
+  const headers = ['Design', 'Highest quoted rate', 'Last quoted rate']
+  const groups = new Map()
+  if (role === 'admin') {
+    headers.push('Actions')
+    for (const r of records) {
+      if (r.type !== 'Quoted') continue
+      if (!groups.has(r.no)) groups.set(r.no, [])
+      groups.get(r.no).push(r)
+    }
+  }
+  const rows = Array.from(quotedRates(records), ([no, r]) => {
+    const row = [esc(tileLabel(no)), cash(r.max), cash(r.last)]
+    if (groups.has(no)) row.push('<details><summary>Manage quotes</summary>' +
+      groups.get(no).map(q => `<div class="spread"><span>${cash(q.rate)} <small>${istTime(q.ts)} IST</small></span>
+        <button class="a r" data-ts="${esc(q.ts)}" onclick="deleteQuote(${q.cid},${q.id},${q.rate},this.dataset.ts)">Delete</button></div>`).join('') + '</details>')
+    return row
+  })
   return '<h2>' + title + '</h2><div class="card" id="history">' + (rows.length ?
-  '<input type="search" aria-label="Filter rates by design" placeholder="Filter rates by design" class="find" oninput="filterRates(this)">' + tbl(['Design', 'Highest quoted rate', 'Last quoted rate'], rows) :
+  '<input type="search" aria-label="Filter rates by design" placeholder="Filter rates by design" class="find" oninput="filterRates(this)">' + tbl(headers, rows) :
   '<p class="mut">No quotes yet.</p>') + '</div>'
 }
 
@@ -2102,7 +2804,7 @@ function changeQuoteLine(i, key, input) {
 
 function renderQuoteRows() {
   $('#quoteRows').innerHTML = quoteDraft.rows.map((x, i) => `<div class="quoteLine">
- <div class="spread"><div><b>${esc(tileName(x))}</b><small>${esc(descTile(x))}</small><small class="quoteRates">${quoteRateText(quoteDraft.rates.get(x.no))}</small></div><button class="a s" aria-label="Remove line ${i + 1}" onclick="dropQuoteTile(${i})">Remove</button></div>
+ <div class="spread"><div><b>${esc(tileName(x))}</b><small>${esc(descTile(x, true))}</small><small class="quoteRates">${cartRateText(quoteDraft.rates.get(x.no))}</small></div><button class="a s" aria-label="Remove line ${i + 1}" onclick="dropQuoteTile(${i})">Remove</button></div>
  <div class="quoteNumbers"><label>Quantity (optional)<input id="qq${i}" type="number" inputmode="numeric" min="1" step="1" value="${esc(x.qty)}" oninput="changeQuoteLine(${i},'qty',this)" onkeydown="if(event.key==='Enter'){$('#qr${i}').focus();$('#qr${i}').select()}"></label>
  <label>Rate per tile (₹)<input id="qr${i}" required placeholder="Quoted rate" type="number" inputmode="decimal" min="0.01" step="0.01" value="${esc(x.rate)}" oninput="changeQuoteLine(${i},'rate',this)" onkeydown="if(event.key==='Enter'){$('#qq${i + 1}')?.focus()}"></label><b id="ql${i}"></b></div></div>`).join('') || '<p class="mut">Choose a design to start. Add as many tiles as needed.</p>'
   quotePreview()
@@ -2152,24 +2854,22 @@ async function saleDesk(cid, p) {
     refPhone: prior?.refPhone || ''
   }
   const id = prior?.id
-  const head = `<div class="spread"><div><h3>${esc(customer.name)}</h3><span class="mut">${esc(customer.mobile)} · ${id ? 'Cart #' + id : 'New cart'}</span></div><a class="action light" href="#cart">Change customer</a></div>
- <div class="row saleSteps"><a class="action ${review ? 'light' : ''}" href="${saleRoute(cid, id)}">1. Add tiles</a>
- ${id ? `<a class="action ${review ? '' : 'light'}" href="${saleRoute(cid, id, true)}">2. View cart (${rows.length})</a>` : '<span class="mut">2. View cart (0)</span>'}
- ${open.length ? `<details><summary>Other carts / new cart</summary><div class="card">${open.map(q => `<a class="result" href="${saleRoute(cid, q.id, true)}">#${q.id} · ${dateLabel(q.created)} · ${esc(q.lines.map(tileText).join(', '))}</a>`).join('')}<a class="action light" href="${saleRoute(cid, null)}">+ Separate cart</a></div></details>` : ''}</div>`
+  const head = saleProgress(review ? 2 : 1, cid, id, rows.length) + `<div class="spread"><div><h3>${esc(customer.name)}</h3><span class="mut">${esc(customer.mobile)} · ${id ? 'Cart #' + id : 'New cart'}</span></div>
+ ${open.length ? `<details><summary>Other carts or start another</summary><div class="card">${open.map(q => `<a class="result" href="${saleRoute(cid, q.id, true)}">#${q.id} · ${dateLabel(q.created)} · ${esc(q.lines.map(tileText).join(', '))}</a>`).join('')}<a class="action light" href="${saleRoute(cid, null)}">+ Separate cart</a></div></details>` : ''}</div>`
   if (!review) return head + `<section class="card cartShop">
  <h2>Find a tile</h2><input class="find" id="cartSearch" aria-label="Find a tile" type="search" placeholder="Search tiles by name, finish or brand" oninput="shopMatches()" onkeydown="if(event.key==='Enter'&&!event.isComposing){if(quoteDraft.matches.length===1)$('#cartMatches button')?.click();else $('#cartMatches button')?.focus()}">
  <div id="cartEntry" hidden></div><div id="cartFeedback" role="status"></div><p class="mut" id="cartCount" role="status"></p><div id="cartMatches"></div><button class="a s" id="moreTiles" onclick="shopMatches(quoteDraft.matches.length+35)" hidden>Show more tiles</button></section>`
-  return head + `<section class="card quoteSheet"><div class="spread"><h2>Review cart</h2><a href="${saleRoute(cid, id)}">+ Add tiles</a></div>
- <p class="mut">Changes save automatically. Quantities are optional until you confirm an order.</p>
- ${refForm()}
+  return head + `<section class="card quoteSheet"><div class="spread"><h2>Review cart</h2><a class="action cartAdd" href="${saleRoute(cid, id)}">+ Add tiles</a></div>
+ <p class="mut">Changes save automatically. Check rates and quantities before confirming.</p>
+ <details class="note" ${refDraft.refType ? "open" : ""}><summary>Add architect or mistri referral</summary>${refForm()}</details>
+ <div id="quoteRows"></div><div class="quoteSum" aria-live="polite" id="quoteSum"></div>
  <div class="card"><label class="field">Advance received (₹, optional)<input type="number" step="0.01" min="0" inputmode="decimal" id="advance" placeholder="0" oninput="advancePreview()"></label>
  <div class="row" id="advanceDetails" hidden><label class="field">Payment method<select id="advanceMode" onchange="advancePreview()"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option></select></label>
  <label class="field">Reference<input id="advanceRef" maxlength="80" oninput="advancePreview()"></label></div>
  <small id="advanceHint">Recorded only when you confirm the order.</small></div>
- <div id="quoteRows"></div><div class="quoteSum" aria-live="polite" id="quoteSum"></div>
  <div class="row"><button class="a s" id="saveQuote" onclick="saveCartChanges()">Save now</button>
  <button class="a s" onclick="shareSavedCart(${id})">Print / WhatsApp</button>
- <button class="a" id="cartConfirm" onclick="placeCartOrder()">Confirm order</button><button class="a s" onclick="closeCart()">Close cart</button></div>
+ <button class="a" id="cartConfirm" onclick="placeCartOrder()">Confirm order</button><button class="a s" onclick="closeCart()">Close cart without ordering</button></div>
  <div class="mut" id="cartStatus" role="status"></div></section>`
 }
 
@@ -2239,7 +2939,7 @@ async function addCartItem(only = false) {
     const q = await api('POST', '/customers/' + cid + '/cart/add', {id: d.prior?.id, revision: d.prior?.revision, line: {no: x.no, rate}})
     if (d !== quoteDraft) return
     d.dirty = false
-    window.history.replaceState(null, '', saleRoute(cid, q.id))
+    window.history.replaceState(window.history.state, '', saleRoute(cid, q.id))
     await show()
     if ($('#cartFeedback')) $('#cartFeedback').innerHTML = `<div class="spread"><span>${esc(tileName(x))} added at ${cash(rate)}</span><a class="action" href="${saleRoute(cid, q.id, true)}">View cart (${q.lines.length})</a></div>`
   } catch (e) {
@@ -2317,7 +3017,7 @@ async function saveCartChanges(d = quoteDraft) {
         const prev = d.rates.get(line.no)
         if (!prev || prev.last !== line.rate) d.rates.set(line.no, {max: Math.max(prev?.max || 0, line.rate), last: line.rate})
       }
-      document.querySelectorAll('#quoteRows .quoteRates').forEach((el, i) => el.textContent = quoteRateText(d.rates.get(d.rows[i].no)))
+      document.querySelectorAll('#quoteRows .quoteRates').forEach((el, i) => el.textContent = cartRateText(d.rates.get(d.rows[i].no)))
       if (version === d.version) {
         d.dirty = false
         $('#saveQuote').disabled = true
@@ -2387,11 +3087,27 @@ async function openCarts() {
 }
 
 
+function saleProgress(step, cid, id, count = 0) {
+  const links = ['#cart', cid && saleRoute(cid,id), id && saleRoute(cid,id,true)]
+  return '<div class="salePath" role="navigation" aria-label="Sale steps">' +
+    ['Customer','Add tiles','Review' + (count ? ' (' + count + ')' : '')].map((label,i) => {
+      const body = `<b>${i+1}</b>${label}`
+      return i === step ? `<span aria-current="step">${body}</span>` :
+        links[i] ? `<a href="${links[i]}">${body}</a>` : `<span>${body}</span>`
+    }).join('') + '</div>'
+}
+
 async function inquiryDesk() {
   const p = new URLSearchParams(lastQuery), view = p.get('view')
   if (ARG) return saleDesk(ARG, p)
   if (view === 'open') return openCarts()
-  return `<div class="spread"><h3>Start a sale</h3>${openCartsLink}</div>${picker('inquiries', 'Customer name or mobile number')}<div class="card"><h2>New customer</h2><div class="row"><input id="visitName" placeholder="Customer name"><input type="tel" id="visitMobile" placeholder="Mobile number"><button class="a" onclick="startVisit()">Register and add tiles</button></div></div>`
+  return `${saleProgress(0)}<div class="spread"><h3>Choose a customer</h3>${openCartsLink}</div>
+    ${picker('inquiries', 'Search by name or mobile number')}
+    <details class="card newBuyer"><summary>Add a new customer</summary>
+      <div class="row"><label class="field">Customer name<input id="visitName" autocomplete="off"></label>
+      <label class="field">Mobile number<input type="tel" id="visitMobile" autocomplete="off"></label>
+      <button class="a" onclick="startVisit()">Save and choose tiles</button></div>
+    </details>`
 }
 const startVisit = A(async() => {
   const customer = await api('POST', '/customers', {name: V('visitName').trim(), mobile: V('visitMobile').trim()})
@@ -2472,22 +3188,45 @@ const views = {
     stockOffline = false;
     stockPath = [];
     flatStock = false
-    let h = `<div class="stockHeading"><h3>Live stock</h3>${role === 'admin' ? `<button class="a s" onclick="$('#tileEditor').open=true;$('#tileEditor').scrollIntoView()">Manage designs</button><button class="a" onclick="$('#receivePanel').open=true;$('#purchaseSearch').scrollIntoView({block:'center'});$('#purchaseSearch').focus()">Receive stock</button>` : ''}<button class="a s" onclick="csv()">Export CSV</button></div>
- <div class="card stockTools"><div class="row stockSearch"><input type="search" aria-label="Search designs" id="ds" placeholder="Name, colour, finish, pattern or brand" oninput="drawStock()"><select aria-label="Availability" id="availableOnly" onchange="drawStock()"><option value="all">All stock</option><option value="yes">Available only</option><option value="low">Low stock (0-10 tiles)</option><option value="no">Out of stock</option></select><button class="a s" onclick="resetStock()">Reset</button></div>
- <details><summary>More filters</summary><div class="row" id="tileFilterBox">${tileFilters(d)}</div></details>
- <div id="sync" class="mut">Updated ${new Date().toLocaleTimeString()}</div></div><div id="stockPane">${stockView(d)}</div>
- <p class="mut">Available excludes customer reservations. Booked includes reservations and backorders.</p>${role === 'admin' ? tileEditor(d) : ''}`;
+    let h = `<div class="stockHeading"><h3>Live stock</h3>${role === 'admin' ? `<button class="a s" onclick="$('#tileEditor').open=true;$('#tileEditor').scrollIntoView({block:'start'})">${icon('tag')} Designs</button><button class="a" onclick="$('#receivePanel').open=true;$('#purchaseSearch').scrollIntoView({block:'center'});$('#purchaseSearch').focus()">${icon('plus')} Receive stock</button>` : ''}<button class="a s" onclick="csv()">Export CSV</button></div>
+ <div class="card stockTools"><div class="row stockSearch"><input type="search" aria-label="Search designs" id="ds" placeholder="Name, colour, finish, pattern or brand" oninput="drawStock()"><input type="hidden" id="availableOnly" value="all"><button class="a s" onclick="resetStock()">Reset</button></div>
+ <details><summary id="filterLabel">More filters</summary><div class="row" id="tileFilterBox">${tileFilters(d)}</div></details>
+ <div id="sync" role="status"></div></div>
+<div id="stockPane">${stockView(d)}</div>
+ ${role === 'admin' ? '<section class="stockActions" aria-label="Manage stock"><div class="toolHeading">Manage stock</div>' + tileEditor(d) : ''}`;
     if (role === 'admin') {
-      const o = opt(d, 'no', 'no'), sh = await api('GET', '/shortages'), ina = await api('GET', '/designs/inactive');
-      if (sh.length) h += `<h2>To order from supplier</h2><div class="card">${tbl(['Design', 'Draft + backorder demand', 'Available', 'Short by'], sh.map(r => [esc(tileLabel(r.no)), r.demand, r.available, '<b>' + r.short + '</b>']))}</div>`;
-      h += `<details class="card" id="receivePanel"><summary><b>Receive stock</b></summary><div class="row"><div class="purchase-picker">
+      const o = '<option value="" disabled selected>Choose a design</option>' + opt(d, 'no', 'no'), sh = await api('GET', '/shortages'), ina = await api('GET', '/designs/inactive');
+      if (sh.length) h += `<details class="card"><summary data-symbol="pending">Order from suppliers<small>${sh.length} ${sh.length === 1 ? "design" : "designs"} short</small></summary>${tbl(['Design', 'Draft + backorder demand', 'Available', 'Short by'], sh.map(r => [esc(tileLabel(r.no)), r.demand, r.available, '<b>' + r.short + '</b>']))}</details>`;
+      h += `<details class="card" id="receivePanel"><summary data-symbol="stock">Receive stock<small>Add a delivery from a supplier</small></summary><div class="row"><div class="purchase-picker">
  <label for="purchaseSearch"><b>Tile design</b></label>
  <input type="search" id="purchaseSearch" role="combobox" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="purchaseOptions" aria-describedby="purchaseHint" placeholder="Name, colour, finish, pattern or brand"
  onfocus="if(V('pn'))this.select();findPurchase(this)" oninput="findPurchase(this,true)" onkeydown="purchaseKey(event)" onblur="closePurchase()">
  <input type="hidden" id="pn">
  <div id="purchaseOptions" role="listbox" aria-label="Matching tiles" hidden onmousedown="event.preventDefault()" onclick="pickPurchase(event.target.closest('[role=option]'))"></div>
  <div id="purchaseHint" class="mut" role="status">Search and select a design before adding stock.</div>
-</div><label class="field">Total tiles received<input id="pq" type="number" min="1" step="1" oninput="receivedPreview()"></label><label class="field">Damaged (included in total)<input id="pd" type="number" value="0" min="0" step="1" oninput="receivedPreview()"></label><b id="receivedNet" aria-live="polite">Saleable tiles: 0</b><input id="ps" class="w" placeholder="Supplier"><button class="a" onclick="buy()">Add stock</button></div></details>${purchaseLog(await api('GET', '/purchases'))}<details class="card"><summary>Adjust physical count</summary><div class="card row"><select id="an">${o}</select><input id="aq" type="number" placeholder="+/- qty"><input id="ar" class="w" placeholder="Reason"><button class="a" onclick="adj()">Adjust</button></div></details><details class="card"><summary>Deactivate or delete a design</summary><div class="card"><div class="row"><select id="xn">${o}</select><button class="a s" onclick="desActive()">Deactivate</button><button class="a r" onclick="delDes()">Delete</button></div><div class="mut">Delete works only for a design that was never used. Otherwise deactivate it to hide it.</div>${ina.length ? `<div class="row">Inactive: ${ina.map(x => `<span>${esc(tileLabel(x.no))} <button class="a s" data-no="${esc(x.no)}" onclick="desReact(this.dataset.no)">Reactivate</button></span>`).join(' ')}</div>` : ''}</div></details><details class="card"><summary>Move damaged or quarantined stock</summary><div class="card row"><select id="mn">${o}</select><select id="mf"><option>saleable</option><option>damaged</option><option>quarantined</option></select><span class="mut">to</span><select id="mt"><option>damaged</option><option>quarantined</option><option>saleable</option></select><input id="mq" type="number" placeholder="Qty"><input id="mr" class="w" placeholder="Reason"><button class="a" onclick="mv()">Move</button></div></details>`
+</div><label class="field">Total tiles received<input id="pq" type="number" min="1" step="1" oninput="receivedPreview()"></label><label class="field">Damaged (included in total)<input id="pd" type="number" value="0" min="0" step="1" oninput="receivedPreview()"></label><b id="receivedNet" aria-live="polite">Saleable tiles: 0</b><input id="ps" class="w" placeholder="Supplier"><button class="a" onclick="buy()">Add stock</button></div></details>
+ <details class="card"><summary data-symbol="checks">Correct the tile count<small>Fix a counting mistake</small></summary>
+ <div class="row"><label class="field">Tile design<select id="an">${o}</select></label>
+ <label class="field">Tiles to add or subtract<input id="aq" type="number" step="1" placeholder="5 or -5" aria-describedby="countHint"></label>
+ <label class="field">Reason<input id="ar" class="w" placeholder="Why did the count change?"></label>
+ <button class="a" onclick="adj()">Update count</button></div>
+ <p class="mut" id="countHint">Enter 5 for five extra tiles or -5 for five missing tiles. Don’t enter the new total.</p></details>
+ <details class="card"><summary data-symbol="transfer">Change tile condition<small>Move damaged tiles or set tiles aside</small></summary>
+ <p class="mut">Set tiles aside if they need checking. Only tiles marked “Ready to sell” are available for orders.</p>
+ <div class="row"><label class="field">Tile design<select id="mn">${o}</select></label>
+ <label class="field">From<select id="mf"><option value="saleable">Ready to sell</option><option value="damaged">Damaged</option><option value="quarantined">Set aside</option></select></label>
+ <label class="field">To<select id="mt"><option value="damaged">Damaged</option><option value="quarantined">Set aside</option><option value="saleable">Ready to sell</option></select></label>
+ <label class="field">Number of tiles<input id="mq" type="number" min="1" step="1"></label>
+ <label class="field">Reason<input id="mr" class="w"></label><button class="a" onclick="mv()">Move tiles</button></div></details>
+ </section>
+ <details class="card designAccess"><summary data-symbol="archive">Hide or restore designs<small>Delete unused designs</small></summary>
+ <p>Hide a design to remove it from new orders. You can restore it later.</p>
+ <div class="row"><label class="field">Tile design<select id="xn">${o}</select></label>
+ <button class="a s" onclick="desActive()">Hide design</button></div>
+ ${ina.length ? `<h3>Hidden designs</h3>${ina.map(x => `<div class="spread"><span>${esc(tileLabel(x.no))}</span><button class="a s" data-no="${esc(x.no)}" onclick="desReact(this.dataset.no)">Restore</button></div>`).join('')}` : ''}
+ <details class="note"><summary>Delete a design permanently</summary><p>Only unused designs can be deleted. This cannot be undone.</p>
+ <button class="a r" onclick="delDes()">Delete selected design</button></details></details>`
+      h += purchaseLog(await api("GET", "/purchases"))
     }
     return h
   },
@@ -2500,14 +3239,16 @@ const views = {
       api('GET', base + '/orders'), api('GET', base + '/invoices'), api('GET', base + '/rates'),
       adm ? api('GET', base + '/deliveries') : []
       ])
-      return `<h2>${esc(c.name)} <span class="mut">${esc(c.mobile)}</span> <button class="a s" onclick="location.hash='customers'">Change customer</button> ${c.active ? '' : '<span class="pill">Inactive</span> '}${role === 'admin' ? `<button class="a s" onclick="custActive(${c.id},${c.active ? 0 : 1})">${c.active ? 'Deactivate' : 'Reactivate'}</button> <button class="a r" onclick="delCust(${c.id})">Delete</button>` : ''}</h2><div class="card profileFigures">${figures([['Ordered',s.ordered],['Dispatched',s.dispatched],['Pending',s.pending],['Reserved',s.reserved],['Backordered',s.backordered],['Invoice due',cash(s.outstanding)]])}${sl ? `<div class="row"><a class="action" href="#cart/${c.id}">Open cart / add tiles</a><button class="a s" onclick="location.hash='orders/${c.id}'">Edit orders</button></div>` : ''}</div>
+      return `<h2>${esc(c.name)} <span class="mut">${esc(c.mobile)}</span>  ${c.active ? '' : '<span class="pill">Inactive</span> '}${role === 'admin' ? `<button class="a s" onclick="$('#customerEdit').hidden=false;$('#editName').focus()">Edit customer details</button> ${c.active ? '' : '<button class="a s" onclick="custActive('+c.id+',1)">Reactivate</button>'} <button class="a r" onclick="delCust(${c.id})">Delete</button>` : ''}</h2>
+${role === 'admin' ? customerEditor(c) : ''}
+<div class="card profileFigures">${figures([['Ordered',s.ordered],['Dispatched',s.dispatched],['Pending',s.pending],['Reserved',s.reserved],['Backordered',s.backordered],['Invoice due',cash(s.outstanding)]])}${sl ? `<div class="row"><a class="action" href="#cart/${c.id}">Open cart / add tiles</a><button class="a s" onclick="location.hash='orders/${c.id}'">Edit orders</button></div>` : ''}</div>
 ${adm ? ledger(ds, inv, payments) : ""}${rateSummary(rt)}${activityHistory([], pendingOrders(o), ds, inv, payments)}<h2>Combined active order</h2>${allocationView(o)}
 <div class="card">${customerStock(o, d)}</div>
-<p class="mut">Pending includes reserved and backordered tiles. Free stock is available for other orders.</p>${adm ? "" : statement(o, inv, payments)}
-<h2>Pending orders</h2>${pendingOrders(o).map(x => `<div class="card"><b>#${x.id} · ${dateLabel(x.created)}</b> <span class="pill">${x.status}</span>${x.refType && !x.items.some(i => i.sourceOrder) ? `<p>${esc(x.refType)} · ${esc(x.refName)} ${esc(x.refPhone)}</p>` : ''}<p>Pending value ${cash(x.items.reduce((sum, i) => sum + i.pending * i.rate, 0))}</p>${tbl(['Added (IST)', 'Referral', 'Design', 'Ordered', 'Cancelled', 'Dispatched', 'Pending', 'Reserved', 'Backorder', 'Rate'], x.items.map(i => [istTime(i.bookedAt), esc(i.sourceType ? i.sourceType + ' · ' + i.sourceName : '—'), tileCell(i), i.qty, i.can, i.disp, i.pending, x.status === 'Draft' ? '–' : i.reserved, i.bo, '₹' + i.rate]))}</div>`).join('') || '<p class="mut">No orders pending dispatch.</p>'}
+<details class="note"><summary>Stock terms</summary><p class="mut">Pending includes reserved and backordered tiles. Free stock is available for other orders.</p></details>${adm ? "" : statement(o, inv, payments)}
+<details class="card"><summary>Pending orders (${pendingOrders(o).length})</summary>${pendingOrders(o).map(x => `<div class="card"><b>#${x.id} · ${dateLabel(x.created)}</b> <span class="pill">${x.status}</span>${x.refType && !x.items.some(i => i.sourceOrder) ? `<p>${esc(x.refType)} · ${esc(x.refName)} ${esc(x.refPhone)}</p>` : ''}<p>Pending value ${cash(x.items.reduce((sum, i) => sum + i.pending * i.rate, 0))}</p>${tbl(['Added (IST)', 'Referral', 'Design', 'Ordered', 'Cancelled', 'Dispatched', 'Pending', 'Reserved', 'Backorder', 'Rate'], x.items.map(i => [istTime(i.bookedAt), esc(i.sourceType ? i.sourceType + ' · ' + i.sourceName : '—'), tileCell(i), i.qty, i.can, i.disp, i.pending, x.status === 'Draft' ? '–' : i.reserved, i.bo, '₹' + i.rate]))}</div>`).join('') || '<p class="mut">No orders pending dispatch.</p>'}</details>
 
-<h2>Invoices</h2>${inv.map(v => `<div class="card"><a class="action light" href="#billing/${v.cid}">Statement</a> <b>INV ${v.id} · ${dateLabel(v.created)}</b>${v.void ? ' <span class="pill">Cancelled</span>' : ''} · Total ₹${v.total}${v.freight ? " (includes " + cash(v.freight) + " freight)" : ""} · Paid ${cash(v.paid - (v.discount || 0))}${v.discount ? " · Discount " + cash(v.discount) : ""} · <b>Outstanding ₹${+(v.total - v.paid).toFixed(2)}</b><div class="mut">${JSON.parse(v.lines).map(l => tileCell(l) + ' x' + l.qty + ' @ ₹' + l.rate).join(', ')}${v.freight ? ' · freight ₹' + v.freight : ''}</div></div>`).join('') || '<p class="mut">No invoices.</p>'}` +
-      (adm ? `<h2>Dispatches</h2>${ds.map(x => `<div class="card">#${x.id} <span class="pill">${x.status}</span> ${esc(x.vehicle)} · ₹${x.freight}</div>`).join('') || '<p class="mut">No dispatches.</p>'}` : '')
+<details class="card"><summary>Invoices (${inv.length})</summary>${inv.map(v => `<div class="card"><a class="action light" href="#billing/${v.cid}">Statement</a> <b>INV ${v.id} · ${dateLabel(v.created)}</b>${v.void ? ' <span class="pill">Cancelled</span>' : ''} · Total ₹${v.total}${v.freight ? " (includes " + cash(v.freight) + " freight)" : ""} · Paid ${cash(v.paid - (v.discount || 0))}${v.discount ? " · Discount " + cash(v.discount) : ""} · <b>Outstanding ₹${+(v.total - v.paid).toFixed(2)}</b><div class="mut">${JSON.parse(v.lines).map(l => tileCell(l) + ' x' + l.qty + ' @ ₹' + l.rate).join(', ')}${v.freight ? ' · freight ₹' + v.freight : ''}</div></div>`).join('') || '<p class="mut">No invoices.</p>'}</details>` +
+      (adm ? `<details class="card"><summary>Dispatches (${ds.length})</summary>${ds.map(x => `<div class="card">#${x.id} <span class="pill">${x.status}</span> ${esc(x.vehicle)} · ₹${x.freight}</div>`).join('') || '<p class="mut">No dispatches.</p>'}</details>` : '')
     }
     let h = picker('customers');
     if (role !== 'reception') {
@@ -2535,7 +3276,7 @@ ${adm ? ledger(ds, inv, payments) : ""}${rateSummary(rt)}${activityHistory([], p
       backordered: s => s === 'Backordered',
       cancelled: s => s === 'Cancelled'
     }, fo = ARG ? groupOpen(pendingOrders(o)) : groupOpen(o).filter(x => (ofilter === 'backordered' ? x.items.some(i => i.bo) : F[ofilter](x.status)));
-    return h + (ARG ? `<div class="spread"><h2>Pending orders</h2>${o.some(x => x.status === 'Draft') ? '<a href="#orders?view=draft">Open drafts</a>' : ''}</div>` : `<h2>Orders</h2>${fo.length ? finder('Order number, customer, mobile or design') : ''}<div class="row"><select id="of" onchange="go(this.value==='all'?'orders':'orders?view='+this.value)">${[['all', 'All'], ['ongoing', 'Ongoing'], ['completed', 'Completed'], ['draft', 'Draft'], ['backordered', 'Backordered'], ['cancelled', 'Cancelled']].map(([v, l]) => `<option value="${v}"${v === ofilter ? ' selected' : ''}>${l}</option>`).join('')}</select><span class="mut">${fo.length} results</span></div>`) + (fo.map(x => `<div class="card orderRecord" data-orders="${(x.ids || [x.id]).join(' ')}" data-record="${esc('#' + (x.ids || [x.id]).join(' #') + ' ' + x.customer + ' ' + (x.mobile || '') + ' ' + x.items.map(tileText).join(' '))}"><div class="recordHead">${badge('orders')}<div><b>${sales ? `<a href="#customers/${x.cid}">${esc(x.customer)}</a>` : esc(x.customer)}</b><small>Order #${(x.ids || [x.id]).join(' #')} · ${esc(x.mobile || '')}</small></div><span class="pill">${x.status}</span></div>${tbl(['Order', 'Item', 'Design', 'Ordered', 'Dispatched', 'Pending', 'Reserved', 'Backorder', 'Cancelled', 'Rate'], x.items.map(i => [i.oid, i.id, tileCell(i), i.qty, i.disp, i.pending, x.status === 'Draft' ? '–' : i.reserved, i.bo, i.can, '₹' + i.rate]))}${sales && !['Cancelled', 'Fully Dispatched'].includes(x.status) ? '<details><summary>Edit order</summary>' : ''}${x.items.map(i => ed({...x, id: i.oid}, i)).join('')}${sales && x.status !== 'Draft' && x.items.some(i => i.pending > 0) ? `<a class="action light" href="#cart/${x.cid}">Add tiles via cart</a>` : ''}${sales && !['Cancelled', 'Fully Dispatched'].includes(x.status) ? '</details>' : ''}${x.status === 'Draft' ? x.items.filter(i => i.can == 0).map(i => {
+    return h + (ARG ? `<div class="spread"><h2>Pending orders</h2>${o.some(x => x.status === 'Draft') ? '<a href="#orders?view=draft">Open drafts</a>' : ''}</div>` : `<h2>Orders</h2>${fo.length ? finder('Order number, customer, mobile or design') : ''}<div class="row"><select id="of" onchange="go(this.value==='all'?'orders':'orders?view='+this.value)">${[['all', 'All'], ['ongoing', 'Ongoing'], ['completed', 'Completed'], ['draft', 'Draft'], ['backordered', 'Backordered'], ['cancelled', 'Cancelled']].map(([v, l]) => `<option value="${v}"${v === ofilter ? ' selected' : ''}>${l}</option>`).join('')}</select><span class="mut">${fo.length} results</span></div>`) + (fo.map(x => `<div class="card orderRecord" data-orders="${(x.ids || [x.id]).join(' ')}" data-record="${esc('#' + (x.ids || [x.id]).join(' #') + ' ' + x.customer + ' ' + (x.mobile || '') + ' ' + x.items.map(tileText).join(' '))}"><div class="recordHead">${badge('orders')}<div><b>${sales ? `<a href="#customers/${x.cid}">${esc(x.customer)}</a>` : esc(x.customer)}</b><small>Order #${(x.ids || [x.id]).join(' #')} · ${esc(x.mobile || '')}</small></div><span class="pill">${x.status}</span></div><details class="orderSummary"><summary>${x.items.length} line${x.items.length === 1 ? '' : 's'} · ${x.items.reduce((n,i)=>n+i.pending,0)} pending</summary>${tbl(['Order', 'Item', 'Design', 'Ordered', 'Dispatched', 'Pending', 'Reserved', 'Backorder', 'Cancelled', 'Rate'], x.items.map(i => [i.oid, i.id, tileCell(i), i.qty, i.disp, i.pending, x.status === 'Draft' ? '–' : i.reserved, i.bo, i.can, '₹' + i.rate]))}</details>${sales && !['Cancelled', 'Fully Dispatched'].includes(x.status) ? '<details><summary>Edit order</summary>' : ''}${x.items.map(i => ed({...x, id: i.oid}, i)).join('')}${sales && x.status !== 'Draft' && x.items.some(i => i.pending > 0) ? `<a class="action light" href="#cart/${x.cid}">Add tiles via cart</a>` : ''}${sales && !['Cancelled', 'Fully Dispatched'].includes(x.status) ? '</details>' : ''}${x.status === 'Draft' ? x.items.filter(i => i.can == 0).map(i => {
       const s = sh.find(r => r.no === i.no);
       return s && i.qty > s.available ? `<div style="color:var(--bad)">Design ${esc(tileLabel(i.no))}: need ${i.qty}, only ${s.available} available - short by ${i.qty - s.available}</div>` : ''
     }).join('') : ''}${x.status === 'Draft' && sales ? `<button class="a" onclick="moveDraft(${x.id})">Move to cart</button> <button class="a r" onclick="delOrder(${x.id})">Delete draft</button>` : ''}</div>`).join('') || (ARG ? '<p class="mut">No orders pending dispatch.</p>' : '<p class="mut">No orders in this view.</p>'))
@@ -2547,10 +3288,10 @@ ${adm ? ledger(ds, inv, payments) : ""}${rateSummary(rt)}${activityHistory([], p
   inquiries: inquiryDesk,
   async reports() {
     const c = await api('GET', '/reports/customers');
-    let h = referralReport(await api('GET', '/reports/referrals')) + `<h2>Customer-wise report</h2><div class="card">${tbl(['Customer', 'Ordered', 'Dispatched', 'Pending', 'Reserved', 'Backordered', 'Outstanding'], c.map(r => [`<a href="#customers/${r.id}" style="color:var(--ac)">${esc(r.name)}</a>`, r.ordered, r.dispatched, r.pending, r.reserved, r.backordered, '₹' + r.outstanding]))}</div>`;
+    let h = referralReport(await api('GET', '/reports/referrals')) + `<details class="card"><summary>Customer-wise report (${c.length})</summary>${tbl(['Customer', 'Ordered', 'Dispatched', 'Pending', 'Reserved', 'Backordered', 'Outstanding'], c.map(r => [`<a href="#customers/${r.id}" style="color:var(--ac)">${esc(r.name)}</a>`, r.ordered, r.dispatched, r.pending, r.reserved, r.backordered, '₹' + r.outstanding]))}</details>`;
     if (role !== 'accounts') {
       const it = await api('GET', '/reports/items');
-      h += `<h2>Item-wise report</h2><div class="card">${tbl(['Design', 'Ordered', 'Dispatched', 'Pending', 'Reserved', 'Backordered', 'Available'], it.map(r => [tileCell(r), r.ordered, r.dispatched, r.pending, r.reserved, r.backordered, '<b>' + r.available + '</b>']))}</div>` + it.filter(r => r.customers.length).map(r => `<div class="card"><b>Design ${esc(tileLabel(r.no))}</b> by customer${tbl(['Customer', 'Ordered', 'Dispatched', 'Pending', 'Reserved'], r.customers.map(x => [`<a href="#customers/${x.cid}">${esc(x.customer)} (#${x.cid})</a>`, x.ordered, x.dispatched, x.pending, x.reserved]))}</div>`).join('')
+      h += `<details class="card"><summary>Item-wise report (${it.length})</summary>${tbl(['Design', 'Ordered', 'Dispatched', 'Pending', 'Reserved', 'Backordered', 'Available'], it.map(r => [tileCell(r), r.ordered, r.dispatched, r.pending, r.reserved, r.backordered, '<b>' + r.available + '</b>']))}</details>` + it.filter(r => r.customers.length).map(r => `<details class="card"><summary>Design ${esc(tileLabel(r.no))} by customer</summary>${tbl(['Customer', 'Ordered', 'Dispatched', 'Pending', 'Reserved'], r.customers.map(x => [`<a href="#customers/${x.cid}">${esc(x.customer)} (#${x.cid})</a>`, x.ordered, x.dispatched, x.pending, x.reserved]))}</details>`).join('')
     }
     return h
   },
@@ -2580,9 +3321,9 @@ ${adm ? ledger(ds, inv, payments) : ""}${rateSummary(rt)}${activityHistory([], p
     if (section === 'payments') {
       return h + picker('billing', 'Customer statement') + unsettled(inv, daily, c)
     }
-    if (section === 'freight') return h + `<h2 id="driverFreight">Freight</h2><p>Pending is owed to transporters. Billing a customer does not settle the transporter.</p><div class="card freightSummary">${figures([['Total',cash(f.total)],['Paid',cash(f.paid)],['Pending',cash(f.pending)]])}<details ${billingView === 'freight' ? 'open' : ''}><summary>Vehicle and dispatch breakdown · Pay transporter</summary>${tbl(['Vehicle', 'Dispatches', 'Total', 'Paid', 'Pending'], f.vehicles.map(v => [esc(v.vehicle), v.dispatches, '₹' + v.total, '₹' + v.paid, '<b>₹' + v.pending + '</b>']))}<h2 style="font-size:14px">Dispatch-wise freight</h2>${f.items.map(d => `<div class="row"><span>#${d.id} ${esc(d.vehicle)} · ${esc(c.find(x => x.id === d.cid)?.name)} · ₹${d.freight} · Pending ₹${d.pending} ${d.spot ? "· Customer paid directly" : ""} · <span class="pill">${d.status}</span>${d.invoice ? ' <span class="pill">INV ' + d.invoice + '</span>' : ''}</span>${d.paid < d.freight ? `<input id="f${d.id}" type="number" placeholder="Pay ₹"><button class="a s" onclick="payF(${d.id},${d.paid})">Pay</button>` : ''}</div>`).join('')}</details></div>`;
+    if (section === 'freight') return h + `<h2 id="driverFreight">Freight</h2><p>Pending is owed to transporters. Billing a customer does not settle the transporter.</p><div class="card freightSummary">${figures([['Total',cash(f.total)],['Paid',cash(f.paid)],['Pending',cash(f.pending)]])}<details open><summary>Vehicle and dispatch breakdown · Pay transporter</summary>${tbl(['Vehicle', 'Dispatches', 'Total', 'Paid', 'Pending'], f.vehicles.map(v => [esc(v.vehicle), v.dispatches, '₹' + v.total, '₹' + v.paid, '<b>₹' + v.pending + '</b>']))}<h2 style="font-size:14px">Dispatch-wise freight</h2>${f.items.map(d => `<div class="row"><span>#${d.id} ${esc(d.vehicle)} · ${esc(c.find(x => x.id === d.cid)?.name)} · ₹${d.freight} · Pending ₹${d.pending} ${d.spot ? "· Customer paid directly" : ""} · <span class="pill">${d.status}</span>${d.invoice ? ' <span class="pill">INV ' + d.invoice + '</span>' : ''}</span>${d.paid < d.freight ? `<input id="f${d.id}" type="number" placeholder="Pay ₹"><button class="a s" onclick="payF(${d.id},${d.paid})">Pay</button>` : ''}</div>`).join('')}</details></div>`;
     h += unbilledList(daily.unbilled, stage) + "<h2>Invoices</h2>"
-    h += `${inv.length ? finder('Customer name, mobile or invoice number') : '<p class="mut">No invoices yet.</p>'}`;
+    h += `${inv.length ? finder('Customer name, mobile or invoice number') : ''}`;
     const age = new URLSearchParams(lastQuery).get('age'), filtered = age !== null && /^[0-4]$/.test(age)
     const shown = filtered ? invoiceAges(inv).filter(v => v.band === Number(age)) : inv
     return h + (filtered ? `<p id="ageResults">${shown.length} unpaid invoices / ${['0-30 days', '31-60 days', '61-90 days', '91+ days', 'Unknown date'][age]} <a href="#billing">Show all</a></p>` : '') + shown.map(v => {
@@ -2610,11 +3351,18 @@ ${adm ? ledger(ds, inv, payments) : ""}${rateSummary(rt)}${activityHistory([], p
   },
   async users() {
     const u = await api('GET', '/users');
-    return `<h2>Team members <a class="action light" href="#staff">Staff report</a></h2><details class="card"><summary><b>Add team member</b></summary><div class="row"><input id="un" placeholder="Username"><input id="up" type="password" placeholder="Password (6+)"><select id="ur"><option>reception</option><option>sales</option><option>godown</option><option>accounts</option><option>admin</option></select><button class="a" onclick="newU()">Create account</button></div></details><div class="card">${tbl(['ID', 'Name', 'Role', 'Active', ''], u.map(x => [x.id, esc(x.name), x.role, x.active ? 'Yes' : 'No', `<button class="a s" onclick="actU(${x.id},${x.active ? 0 : 1})">${x.active ? 'Deactivate' : 'Activate'}</button> <button class="a s" onclick="pwDialog(${x.id})">Reset password</button>`]))}</div>`
+    return `<h2>Team members <a class="action light" href="#staff">Staff report</a></h2><details class="card"><summary><b>Add team member</b></summary><div class="row"><input id="un" placeholder="Username"><input id="up" type="password" placeholder="Password (6+)"><select id="ur">${roleOptions()}</select><button class="a" onclick="newU()">Create account</button></div></details>
+    <div class="card">${tbl(['ID','Name','Role','Active','Account'], u.map(x => {
+      const self = x.name === sessionStorage.getItem('staffLogin')
+      const change = self ? '' : `<button class="a s" data-name="${esc(x.name)}" data-role="${esc(x.role)}" onclick="editRole(this,${x.id})">Change role</button>`
+      const active = self ? '' : `<button class="a s" onclick="actU(${x.id},${x.active ? 0 : 1})">${x.active ? 'Deactivate' : 'Activate'}</button>`
+      return [x.id,esc(x.name)+(self?' (you)':''),`<div class="row"><b>${esc(roleTitle(x.role))}</b>${change}</div>`,x.active?'Yes':'No',
+        active + ` <button class="a s" onclick="pwDialog(${x.id})">Reset password</button>`]
+    }))}</div><dialog id="roleEditor" aria-labelledby="roleHeading"></dialog>`
   },
   async audit() {
     const a = await api('GET', '/audit'), l = await api('GET', '/ledger'), tm = x => istTime(x.ts);
-    return `<h2>Stock ledger</h2><p class="mut">All times shown in India local time.</p><div class="card">${tbl(['Time', 'Type', 'Design', 'Qty', 'Ref', 'By', 'Note'], l.map(x => [tm(x), x.type, esc(tileLabel(x.no)), x.qty, esc(x.ref), esc(x.by_name), esc(x.note)]))}</div><h2>Audit trail</h2><div class="card">${tbl(['Time', 'User', 'Action', 'Ref', 'Detail'], a.map(x => [tm(x), esc(x.by_name), esc(x.action), esc(x.ref), esc(x.detail)]))}</div>`
+    return `<details class="card"><summary>Stock ledger · IST (${l.length})</summary>${tbl(['Time', 'Type', 'Design', 'Qty', 'Ref', 'By', 'Note'], l.map(x => [tm(x), x.type, esc(tileLabel(x.no)), x.qty, esc(x.ref), esc(x.by_name), esc(x.note)]))}</details><details class="card"><summary>Audit trail · IST (${a.length})</summary>${tbl(['Time', 'User', 'Action', 'Ref', 'Detail'], a.map(x => [tm(x), esc(x.by_name), esc(x.action), esc(x.ref), esc(x.detail)]))}</details>`
   }
 };
 const buy = A(async() => {
@@ -2625,7 +3373,7 @@ const buy = A(async() => {
   if (!$('#pd').validity.valid || damaged > qty) throw Error('Damaged tiles must be between zero and the total received')
   await api('POST', '/purchases', {no, qty, damaged, supplier: V('ps').trim()})
   return 'Received ' + qty + ' · ' + (qty - damaged) + ' saleable · ' + damaged + ' damaged'
-}), adj = A(() => api('POST', '/adjustments', {no: V('an'), diff: +V('aq'), reason: V('ar')})), newD = A(() => api('POST', V('tileChoose') ? '/designs/specifications' : '/designs', {
+}), adj = A(() => api('POST', '/adjustments', {no: selectedDesign('an'), diff: +V('aq'), reason: V('ar')})), newD = A(() => api('POST', V('tileChoose') ? '/designs/specifications' : '/designs', {
   no: V('tileChoose'),
   endless: V('tile-endless'),
   maxPrice: V('tile-maxPrice'),
@@ -2709,7 +3457,7 @@ const ret = A(() => {
 const newU = A(() => api('POST', '/users', {name: V('un'), password: V('up'), role: V('ur')})), actU = A((id, a) => {
   if (!a) OK('Deactivate this user? They will be logged out.');
   return api('POST', `/users/${id}/active`, {active: !!a})
-}), mv = A(() => api('POST', '/stock/move', {no: V('mn'), from: V('mf'), to: V('mt'), qty: +V('mq'), reason: V('mr')}));
+}), mv = A(() => api('POST', '/stock/move', {no: selectedDesign('mn'), from: V('mf'), to: V('mt'), qty: +V('mq'), reason: V('mr')}));
 const rmItem = A(id => {
   OK('Remove this line from the draft order?');
   return api('DELETE', '/items/' + id)
@@ -2717,6 +3465,30 @@ const rmItem = A(id => {
   OK('Delete this draft order? This cannot be undone.');
   return api('DELETE', '/orders/' + id)
 });
+function customerEditor(c) {
+  return `<form hidden id="customerEdit" class="card" onsubmit="event.preventDefault();saveCustomer(${c.id})">
+    <div class="row">
+      <label class="field">Customer name<input required class="w" id="editName" value="${esc(c.name)}"></label>
+      <label class="field">Mobile number<input required class="w" type="tel" id="editMobile" value="${esc(c.mobile)}"></label>
+      <button class="a" type="submit">Save changes</button>
+      <button class="a s" type="button" onclick="this.form.reset();this.form.hidden=true">Cancel</button>
+    </div></form>`
+}
+
+const saveCustomer = A(async id => {
+  await api('POST', '/customers/' + id + '/details', {
+    name: V('editName'), mobile: V('editMobile'),
+    oldName: $('#editName').defaultValue, oldMobile: $('#editMobile').defaultValue
+  })
+  return 'Customer details saved'
+})
+
+const deleteQuote = A(async (cid, id, rate, ts) => {
+  OK('Delete the quote of ' + cash(rate) + ' from ' + istTime(ts) + ' IST? This cannot be undone.')
+  await api('DELETE', '/customers/' + cid + '/rates/' + id, {ts})
+  return 'Quote deleted'
+})
+
 const delCust = A(async id => {
   OK('Delete this customer? Only possible when they have no history.');
   await api('DELETE', '/customers/' + id);
@@ -2730,13 +3502,75 @@ const voidInv = A(async id => {
   if (!r) throw Error('');
   await api('POST', `/invoices/${id}/void`, {reason: r})
 });
+function selectedDesign(id) {
+  const no = V(id)
+  if (!no) {
+    $('#' + id).focus()
+    throw Error('Choose a tile design first.')
+  }
+  return no
+}
+
 const desActive = A(() => {
-  OK('Deactivate this design? It will be hidden from lists and new orders.');
+  OK('Hide ' + tileLabel(selectedDesign('xn')) + ' from lists and new orders?');
   return api('POST', `/designs/${encodeURIComponent(V('xn'))}/active`, {active: false})
 }), delDes = A(() => {
-  OK('Delete this design permanently? Only possible if it was never used.');
+  OK('Permanently delete ' + tileLabel(selectedDesign('xn')) + '? This cannot be undone.');
   return api('DELETE', '/designs/' + encodeURIComponent(V('xn')))
 }), desReact = A(no => api('POST', `/designs/${encodeURIComponent(no)}/active`, {active: true}));
+
+const roleTitle = key => key[0].toUpperCase() + key.slice(1)
+function roleOptions(current = 'reception') {
+  return Object.keys(TABS).map(key => `<option value="${key}" ${key === current ? 'selected' : ''}>${roleTitle(key)}</option>`).join('')
+}
+
+function editRole(button, id) {
+  const {name, role: previousRole} = button.dataset
+  const dialog = $('#roleEditor')
+  dialog.innerHTML = `<form>
+    <h2 id="roleHeading">Change role for ${esc(name)}</h2>
+    <p>Current role: <b>${esc(roleTitle(previousRole))}</b></p>
+    <label class="field">New role<select>${roleOptions(previousRole)}</select></label>
+    <p class="accessList" aria-live="polite"></p>
+    <p>Saving signs this person out on all devices. Active members can sign back in with the same password.</p>
+    <p role="alert" hidden></p>
+    <div class="row"><button class="a s" type="button">Cancel</button><button class="a" disabled>Save role</button></div>
+  </form>`
+  const form = dialog.querySelector('form'), select = form.querySelector('select')
+  const [cancel, save] = form.querySelectorAll('button')
+  const error = form.querySelector('[role=alert]')
+  cancel.onclick = () => dialog.close()
+  dialog.oncancel = e => { if (select.disabled) e.preventDefault() }
+  select.onchange = () => {
+    const next = select.value
+    form.querySelector('.accessList').textContent = next === 'admin'
+      ? 'Full access, including team accounts, billing and stock controls.'
+      : 'Can open ' + TABS[next].filter(t => t !== 'dashboard').map(t => names[t]).join(', ') + '.'
+    save.disabled = previousRole === next
+    save.textContent = next === 'admin' && !save.disabled ? 'Grant admin access' : 'Save role'
+  }
+  form.onsubmit = async event => {
+    event.preventDefault()
+    if (save.disabled) return
+    const next = select.value
+    select.disabled = cancel.disabled = save.disabled = true
+    error.hidden = true
+    try {
+      await api('POST', '/users/' + id + '/role', {role: next, previousRole})
+    } catch (e) {
+      error.textContent = e.message
+      error.hidden = false
+      select.disabled = cancel.disabled = save.disabled = false
+      return
+    }
+    dialog.close()
+    await show()
+    toast(name + ' now has the ' + roleTitle(next) + ' role.', true)
+  }
+  select.onchange()
+  dialog.showModal()
+  select.focus()
+}
 
 function pwDialog(uid) {
   const d = $('#dlg');
@@ -2811,11 +3645,26 @@ function groupTitle(k, v) {
 const lowLimit = 10
 
 function stockView(data, path = [], query = '', availability = 'all', list = false, extra = {}) {
+
   const q = normalizeTile(query)
-  const rows = data.filter(d => path.every((v, i) => groupKey(d[stockLevels[i]], stockLevels[i]) === v)
+  const matches = data.filter(d => path.every((v, i) => groupKey(d[stockLevels[i]], stockLevels[i]) === v)
   && Object.entries(extra).every(([k, v]) => !v || groupKey(d[k], k) === groupKey(v, k))
-  && (availability === 'all' || (availability === 'low' ? d.available <= lowLimit : availability === 'yes' ? d.available > 0 : d.available <= 0))
   && (!q || matchesTile(d, q)))
+  // Count designs within the current search and group before filtering availability.
+  const options = [
+    ['all', 'All designs', () => true],
+    ['yes', 'In stock', d => d.available > 0],
+    ['low', 'Low (0–' + lowLimit + ')', d => d.available <= lowLimit],
+    ['no', 'Out of stock', d => d.available <= 0]
+  ]
+  const active = options.find(([id]) => id === availability) || options[0]
+  const rows = active === options[0] ? matches : matches.filter(active[2])
+  const choices = '<div class="stockChoices" role="group" aria-label="Availability by design">' +
+    options.map(([id, label, test]) => {
+      const count = id === 'all' ? matches.length : matches.reduce((n, d) => n + Number(test(d)), 0)
+      return '<button type="button" value="' + id + '" aria-pressed="' + (id === active[0]) +
+        '" onclick="chooseAvailability(this.value)">' + label + ' <b>' + stockNumber(count) + '</b></button>'
+    }).join('') + '</div>'
   const key = stockLevels[path.length]
   const groups = new Map()
   let total = 0, held = 0
@@ -2838,7 +3687,7 @@ function stockView(data, path = [], query = '', availability = 'all', list = fal
   }
   const items = [...groups.values()].sort((a, b) => Number(!a.value) - Number(!b.value) || a.value.localeCompare(b.value, 'en', {numeric: true}))
   const showRows = list || !!q || !key || Object.values(extra).some(Boolean)
-  const nav = `<div class="stockTrail"><button onclick="upStock(0)">All sizes</button>${path.map((v, i) => `<span>›</span><button onclick="upStock(${i + 1})">${esc(groupTitle(stockLevels[i], i === 0 ? v : (data.find(x => groupKey(x[stockLevels[i]], stockLevels[i]) === v)?.[stockLevels[i]] || v)))}</button>`).join('')}</div>`
+  const nav = `<div class="stockTrail" ${path.length ? '' : 'hidden'}><button onclick="upStock(0)">All sizes</button>${path.map((v, i) => `<span>›</span><button onclick="upStock(${i + 1})">${esc(groupTitle(stockLevels[i], i === 0 ? v : (data.find(x => groupKey(x[stockLevels[i]], stockLevels[i]) === v)?.[stockLevels[i]] || v)))}</button>`).join('')}</div>`
   const summary = `<div class="stockTotal"><div>${badge('stock')}<span>Available tiles</span><b>${stockNumber(total)}</b></div><div>${badge('orders')}<span>Reserved</span><b>${stockNumber(held)}</b></div><div>${badge('pending')}<span>Designs</span><b>${stockNumber(rows.length)}</b></div></div>`
   const controls = `<div class="spread"><h2>${showRows ? 'Tile designs' : stockTitles[path.length]}</h2><div class="row">${path.length || showRows ? `<button class="a s" onclick="upStock(${Math.max(0, path.length - (showRows && key ? 0 : 1))})">← Back</button>` : ''}${!showRows ? '<button class="a s" onclick="flatStock=true;drawStock()">View designs</button>' : ''}</div></div>`
   let body = ''
@@ -2848,15 +3697,24 @@ function stockView(data, path = [], query = '', availability = 'all', list = fal
     const dims = key === 'size' ? g.value.split('x').map(Number) : []
     const scale = Math.max(...dims)
     const symbol = dims.length === 2 && scale > 0 ? `<i class="sampleTile" style="width:${Math.max(6, Math.round(34 * dims[0] / scale))}px;height:${Math.max(6, Math.round(34 * dims[1] / scale))}px"></i>` : icon('stock')
-    return `<button class="groupStock" data-value="${esc(g.value)}" onclick="chooseStock(this.dataset.value)"><span class="spread"><span class="shape">${symbol}</span><span>→</span></span><strong>${esc(g.title)}</strong><span class="${g.available > 0 ? 'inStock' : 'noStock'}">${stockNumber(g.available)} available</span><span>${stockNumber(g.reserved)} reserved · ${g.count} design${g.count === 1 ? '' : 's'}</span></button>`
+    return `<button class="groupStock" data-value="${esc(g.value)}" onclick="chooseStock(this.dataset.value)"><span class="spread"><span class="shape">${symbol}</span><span class="openGroup" aria-hidden="true">→</span></span><strong>${esc(g.title)}</strong><span class="${g.available > 0 ? 'inStock' : 'noStock'}">${stockNumber(g.available)} available</span><span>${stockNumber(g.reserved)} reserved · ${g.count} design${g.count === 1 ? '' : 's'}</span></button>`
   }).join('')}</div>`
-  return nav + summary + controls + body
+  return nav + choices + summary + controls + body
+}
+
+function chooseAvailability(value) {
+  $('#availableOnly').value = value
+  drawStock()
+  document.querySelector('.stockChoices button[aria-pressed="true"]')?.focus({preventScroll:true})
 }
 
 function drawStock() {
   const target = $('#stockPane')
   if (!target || stockOffline) return
   const extra = Object.fromEntries(stockFilters.map(k => [k, V('by-' + k)]))
+  const filters = Object.values(extra).filter(Boolean).length
+  const filterLabel = $('#filterLabel')
+  if (filterLabel) filterLabel.textContent = filters ? 'Filters (' + filters + ')' : 'More filters'
   const next = stockView(stockData, stockPath, V('ds'), V('availableOnly'), flatStock, extra)
   if (target._last === next) return
   const scroll = $('#stk .tw')?.scrollLeft || 0
@@ -2873,6 +3731,7 @@ function chooseStock(value) {
 }
 
 function upStock(n) {
+
   stockPath = stockPath.slice(0, n);
   flatStock = false;
   $('#ds').value = ''
@@ -2945,7 +3804,22 @@ async function hint() {
 
 // Navigation can finish out of order. Only the newest view may update the page.
 async function show() {
-  const seq = ++viewSeq;
+  const loader = $('#pageLoader')
+  const seq = ++viewSeq
+  // Skip flashes on fast navigation. Only the newest view can dismiss the loader.
+  const delay = loader.hidden ? setTimeout(() => {
+    if (seq === viewSeq) loader.hidden = false
+  }, 350) : null
+  try {
+    await renderView(seq)
+  } finally {
+    clearTimeout(delay)
+    if (seq === viewSeq) loader.hidden = true
+  }
+}
+
+async function renderView(seq) {
+  if (window.history.state == null) window.history.replaceState({}, '')
   clearTimeout(refreshTimer)
   $('#quickFind').hidden = !tok;
   $('#appInstall').innerHTML = tok ? installControl() : ''
@@ -2958,7 +3832,15 @@ async function show() {
   if (!tok) {
     $('#pr').innerHTML = '';
     n.innerHTML = '';
-    m.innerHTML = `<div class="card login"><div class="loginArt">${ceramicArt()}</div><h2 style="margin-top:0">Showroom ERP</h2><p class="mut">Sign in to continue</p><div class="row"><label for="u">Username</label><input id="u" onkeydown="if(event.key==='Enter')$('#p').focus()" autocomplete="username" class="w" placeholder="Username"></div><div class="row"><label for="p">Password</label><input id="p" autocomplete="current-password" class="w" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')login()"></div><label class="row"><input type="checkbox" style="width:auto" onchange="document.getElementById('p').type=this.checked?'text':'password'">Show password</label><button class="a" onclick="login()">Log in</button></div>`;
+    m.innerHTML = `<div class="card login"><div class="loginArt">${ceramicArt()}</div>
+      <h2>Showroom ERP</h2>
+      <form onsubmit="event.preventDefault();login()">
+        <label class="field">Username<input id="u" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Enter username"></label>
+        <label class="field">Password<input id="p" type="password" required autocomplete="current-password" placeholder="Enter password"></label>
+        <label class="row"><input type="checkbox" onchange="document.getElementById('p').type=this.checked?'text':'password'">Show password</label>
+        <p id="loginError" role="alert" hidden></p>
+        <button class="a" id="signIn" type="submit">Sign in</button>
+      </form></div>`;
     m.querySelector('.login').insertAdjacentHTML('beforeend', installControl())
     decorate(m);
     return
@@ -2970,7 +3852,7 @@ async function show() {
     if (leaving.dirty && leaving.version) await saveCartChanges(leaving)
     if (seq !== viewSeq || leaving !== quoteDraft) return
     if ((quoteDraft.dirty || quoteDraft.advancePending) && !confirm('Leave and discard unsaved edits or an unrecorded advance? Saved tiles will stay in the cart.')) {
-      window.history.replaceState(null, '', '#' + lastRoute + (lastQuery ? '?' + lastQuery : ''))
+      window.history.replaceState({}, '', '#' + lastRoute + (lastQuery ? '?' + lastQuery : ''))
       return
     }
     quoteDraft = null
@@ -2978,7 +3860,7 @@ async function show() {
   if (lastRoute === 'staff' && route !== 'staff') m.innerHTML = '';
   if (route !== lastRoute || query !== lastQuery) {
     if (lastRoute?.startsWith('orders/') && lines.l?.length && lastRoute !== route && !confirm('Leave this order and discard the unsaved lines?')) {
-      window.history.replaceState(null, '', '#' + lastRoute + (lastQuery ? '?' + lastQuery : ''));
+      window.history.replaceState({}, '', '#' + lastRoute + (lastQuery ? '?' + lastQuery : ''));
       return
     }
     if (route === 'staff') {
@@ -3006,6 +3888,7 @@ async function show() {
   ARG = T === h[0] ? h[1] || '' : ''
   n.classList.remove('expanded');
   n.innerHTML = menu()
+  if (n.scrollHeight > n.clientHeight) n.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
   $('h1').textContent = T === 'inquiries' && !ARG && new URLSearchParams(query).get('view') === 'open' ? 'Carts' : names[T]
 
   try {
@@ -3019,10 +3902,10 @@ async function show() {
     decorate(m);
     if (refreshSeconds()) scheduleRefresh(seq)
     focusRecord(query)
-    if (T === 'inquiries' && $('#visitName')) $('#sq')?.focus({preventScroll: true})
+    if (T === 'inquiries' && $('#visitName') && matchMedia('(pointer:fine)').matches) $('#sq')?.focus({preventScroll: true})
     if (T === 'inquiries' && $('#cartSearch')) {
       shopMatches();
-      $('#cartSearch').focus({preventScroll: true})
+      if (matchMedia('(pointer:fine)').matches) $('#cartSearch').focus({preventScroll: true})
     }
     if (T === 'inquiries' && $('#cartStatus')) renderQuoteRows()
     if (T === 'stock') {
@@ -3057,17 +3940,21 @@ function scheduleRefresh(seq) {
       return el.type === 'search' ? !!el.value : el.value !== el.defaultValue
     })
   const read = path => api('GET', path, undefined, true)
-  const label = 'Auto-refresh every ' + seconds + 's'
-  function status(message) {
-    if (!$('#homeSync')) m.insertAdjacentHTML('afterbegin', '<small id="homeSync" class="mut"></small>')
+  function status(message = '') {
+    if (!message) return $('#homeSync')?.remove?.()
+    if (!$('#homeSync')) m.insertAdjacentHTML('afterbegin', '<div id="homeSync" role="alert"></div>')
     $('#homeSync').textContent = message
   }
-  status(label)
+
+
+
+
+
   let previous
   async function tick() {
     try {
       if (!idle()) {
-        if (active() && !document.hidden) status('Auto-refresh paused while in use')
+
         return
       }
       const {revision} = await read('/dashboard-version')
@@ -3084,7 +3971,7 @@ function scheduleRefresh(seq) {
         paint()
         previous = version
       }
-      status(label + ' · Checked ' + new Date().toLocaleTimeString())
+      status()
     } catch {
       if (active()) status('Refresh failed. Retrying in ' + seconds + 's.')
     } finally {
@@ -3098,17 +3985,31 @@ function dateLabel(ts) {
   return ts ? new Date(ts).toLocaleDateString('en-IN', {timeZone: 'Asia/Kolkata'}) : '—'
 }
 
+function purchaseLog(receipts) {
+  if (!receipts.length) return ''
+  const count = receipts.length
+  return '<details class="card"><summary>Stock received<small>' + count +
+    (count === 1 ? ' receipt' : ' receipts') + '</small></summary>' +
+    tbl(['Date (IST)', 'Design', 'Supplier', 'Received', 'Damaged', 'Staff'],
+      receipts.map(r => [istTime(r.ts), esc(r.no), esc(r.supplier || ''), r.received, r.damaged, esc(r.staff || '')])) +
+    '</details>'
+}
+
 function stockRows(d) {
   return tbl(['Design', 'Available', 'Reserved', 'Booked', 'Backorder', 'Saleable', 'Damaged', 'Quarantined'],
   d.map(s => [`<div class="tileMeta" data-brand="${esc(s.brand)}" data-size="${esc(s.size)}" data-surface="${esc(s.surface)}">${tileCell(s)}<small>${designPrice(s)}</small></div>`, `<b>${s.available}</b>`, s.reserved, s.booked, s.backordered, s.saleable, s.damaged, s.quarantined]))
 }
 
 async function watchStock() {
-  watch = new AbortController();
-  const signal = watch.signal;
+  watch = new AbortController()
+  const signal = watch.signal
+  let previous
   while (!signal.aborted) {
     try {
-      const event = fetch('/stock/watch', {signal, headers: {Authorization: 'Bearer ' + tok}}).catch (() => null);
+      if (document.hidden) continue
+      const {revision} = await api('GET', '/dashboard-version', null, true)
+      if (signal.aborted) return
+      if (revision && revision === previous) continue
       const d = await api('GET', '/designs');
       if (signal.aborted) return;
       stockData = d;
@@ -3123,14 +4024,15 @@ async function watchStock() {
         }
       }
       drawStock()
-      $('#sync').textContent = 'Updated ' + new Date().toLocaleTimeString();
-      const r = await event;
-      if (!r?.ok) throw Error();
+      $('#sync').textContent = '';
+      previous = revision
     } catch {
-      if (signal.aborted) return;
-      missingStock();
-      $('#sync').textContent = 'Connection interrupted · check again before booking';
-      await new Promise(resolve => setTimeout(resolve, 2000))
+      if (signal.aborted) return
+      previous = undefined
+      missingStock()
+      $('#sync').textContent = 'Connection interrupted. Check again before booking.'
+    } finally {
+      if (!signal.aborted) await new Promise(resolve => setTimeout(resolve, 5000))
     }
   }
 }
@@ -3221,9 +4123,6 @@ function receivedPreview() {
   $('#receivedNet').textContent = Number.isSafeInteger(q) && Number.isSafeInteger(d) && d >= 0 && q >= d ? 'Saleable tiles: ' + (q - d) : 'Check total and damaged quantities'
 }
 
-function purchaseLog(rows) {
-  return `<details class="card"><summary>Purchase history · ${rows.length} receipts</summary>${rows.length ? tbl(['Received on', 'Design', 'Supplier', 'Total', 'Damaged', 'Saleable', 'Staff'], rows.map(r => [istTime(r.ts), esc(tileLabel(r.no)), esc(r.supplier), r.received, r.damaged, r.received - r.damaged, esc(r.staff)])) : 'New purchases will appear here.'}</details>`
-}
 let refDraft = {}
 
 function captureReferral() {
@@ -3242,7 +4141,7 @@ function refForm() {
 }
 
 function referralReport(groups) {
-  return `<h2>Architect &amp; Mistri referrals</h2><p class="mut">Confirmed orders after cancellations, excluding freight. Order value is separate from payments collected.</p>` +
+  return `<h2>Architect &amp; Mistri referrals</h2><details class="note"><summary>Referral totals explained</summary><p class="mut">Confirmed orders after cancellations, excluding freight. Order value is separate from payments collected.</p></details>` +
   ['Architect', 'Mistri'].map(t => {
     const rows = groups.filter(g => g.type === t)
     return `<details class="card"><summary>${t} · ${rows.length} people · ${cash(rows.reduce((a, g) => a + g.amount, 0))}</summary>${rows.map(g => `<details><summary>${esc(g.name)} ${esc(g.phone)} · ${g.orders.length} orders · ${g.qty} tiles · ${cash(g.amount)}</summary>${tbl(['Date', 'Customer', 'Order', 'Tiles', 'Sent', 'Pending', 'Order value'], g.orders.map(o => [istTime(o.created), `<a href="#customers/${o.cid}">${esc(o.customer)}</a>`, '#' + o.id, o.qty, o.sent, o.qty - o.sent, cash(o.amount)]))}</details>`).join('') || 'No confirmed referrals yet.'}</details>`
@@ -3359,7 +4258,7 @@ function ledger(ds, vs, ps) {
   const credit = ps.reduce((n, p) => n + (p.customerId && !p.reversed ? cents(p.credit) : 0), 0)
   const due = vs.reduce((n, v) => v.void ? n : n + cents(v.total) - cents(v.paid), 0)
   return `<h2>Customer statement</h2><div class="card profileFigures">${figures([['Received',money(ps.reduce((sum,p) => sum + (p.reversed ? 0 : cents(p.amount)), 0))],['Discounts',money(discounts)],['Invoice due',money(due)],['Unbilled',money(unbilled)],['Customer credit',money(credit)],['Balance',money(balance)]])}
- <p class="mut">Dispatches increase the balance. Payments reduce it. Select a dispatch to see its tiles and rates.</p>
+ <details class="note"><summary>How the balance works</summary><p class="mut">Dispatches increase the balance. Payments reduce it. Select a dispatch to see its tiles and rates.</p></details>
  ${body.length ? tbl(['Date & time (IST)', 'Transaction', 'Debit', 'Credit incl. discounts', 'Balance'], [...body, ['', 'Totals', money(charged), money(received), money(balance)]]) : 'No dispatches or payments yet.'}</div>`
 }
 
@@ -3429,7 +4328,7 @@ async function receptionProfile() {
  ${pendingOrders(orders).length ? `<a class="action" href="#orders/${c.id}?view=manage">View / edit orders</a>` : ''}
  ${orders.some(o => o.items.some(i => i.reserved > i.onSlip)) ? `<a class="action light" href="#slips?customer=${c.id}">Prepare slip</a>` : ''}</div></div>
  ${allocationView(orders)}
- <p class="mut">Reserved includes tiles on open slips. Backorders are waiting for stock. Drafts are excluded.</p>
+ <details class="note"><summary>Stock terms</summary><p class="mut">Reserved includes tiles on open slips. Backorders are waiting for stock. Drafts are excluded.</p></details>
 <a class="action" href="#cart/${c.id}">Open cart / add tiles</a>
 ${rateSummary(rt, 'Previous quotes')}`
 }
@@ -3448,7 +4347,13 @@ if (typeof window !== 'undefined') window.addEventListener('keydown', e => {
 if (typeof window !== 'undefined') window.addEventListener('scroll', () => {
   $('#jumpTop').hidden = window.scrollY < 450
 }, {passive:true})
-window.addEventListener('hashchange', show);
+// Mark only entries reached from another signed-in showroom page.
+window.addEventListener('hashchange', event => {
+  if (tok && lastRoute != null && event.newURL === location.href && window.history.state == null) {
+    window.history.replaceState({showroomBack: new URL(event.oldURL).hash || '#dashboard'}, '')
+  }
+  show()
+});
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault()
   installPrompt = event
