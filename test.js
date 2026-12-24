@@ -442,6 +442,19 @@ server.listen(0, async() => {
   })
   const clientCode = require('fs').readFileSync('index.html', 'utf8').split('<script>')[1].split("window.addEventListener('hashchange'")[0]
   const client = (role, token, expr) => new Function('sessionStorage', 'fetch', clientCode + ';return (async()=>{' + expr + '})()')({getItem: k => k === 'tok' ? token : role}, (url, options) => fetch(base + url, options))
+  await T('Order editor separates tile names, fields and per-line actions', () => {
+    const source = clientCode.slice(clientCode.indexOf('const ed = (x, i)'), clientCode.indexOf('const F = {', clientCode.indexOf('const ed = (x, i)')))
+    const render = new Function('sales', 'esc', 'tileLabel', source + ';return ed')
+    const item = {id: 19, no: 'Long design '.repeat(12), qty: 6, rate: 8.5, disp: 2, can: 1, pending: 3}
+    const line = render(true, s => s, s => s)
+    const html = line({id: 7, status: 'Confirmed'}, item)
+    for (const text of [item.no, 'Quantity<input id="eq19"', 'Rate<input id="er19"', 'step="0.01"', 'id="eb19"', 'Allow backorder', 'editI(19,6,8.5,2,1)', 'cancel(7,19)']) assert(html.includes(text))
+    assert(line({status: 'Draft'}, item).includes('rmItem(19)'))
+    assert(!line({status: 'Confirmed'}, {...item, pending: 0}).includes('Cancel rest'))
+    assert.equal(line({status: 'Fully Dispatched'}, item), '')
+    assert.equal(render(false)({status: 'Confirmed'}, item), '')
+  })
+
   await T('Refresh intervals follow staff roles and leave detailed records and forms alone', async() => {
     const timing = new Function('T', 'role', 'ARG', clientCode.slice(clientCode.indexOf('function refreshSeconds'), clientCode.indexOf('function scheduleRefresh')) + ';return refreshSeconds()')
     for (const role of ['sales', 'reception', 'godown']) assert.equal(timing('dashboard', role), 5)

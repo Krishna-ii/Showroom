@@ -1251,6 +1251,24 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ac)}
 #pageLoader progress{width:160px;height:7px;accent-color:#3456c7}
 @media(prefers-reduced-motion:reduce){#pageLoader progress{display:none}}
 @media print{#pageLoader{display:none!important}}
+
+#m .orderLineEdit{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;padding:12px;margin:10px 0;border:1px solid var(--bd);border-radius:12px;background:var(--bg);max-width:100%;box-sizing:border-box}
+#m .orderLineTitle{display:grid;gap:3px;overflow-wrap:anywhere;white-space:normal;line-height:1.35;margin-bottom:4px}
+#m .orderLineTitle .mut{font-size:13px}
+#m .orderLineFields,#m .orderLineActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#m .orderLineFields label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut);min-width:0;margin:0}
+#m .orderLineFields input,#m .orderLineActions button.a{width:100%;min-width:0;max-width:none;box-sizing:border-box;margin:0;min-height:44px;padding:8px;background-clip:padding-box}
+#m .orderLineFields input{font-size:16px;background:var(--card)}
+#m .orderLineBackorder{display:flex;align-items:center;gap:9px;margin:0;min-height:44px;cursor:pointer;font-size:14px;color:var(--tx)}
+#m .orderLineBackorder input{flex:none;width:20px;height:20px;min-height:0;margin:0;padding:0}
+#m .orderLineActions button.a{white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#m .orderLineActions button:only-child{grid-column:1/-1}
+@media(min-width:800px){
+ #m .orderLineEdit{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;align-items:end}
+ #m .orderLineTitle{grid-column:1/-1;margin:0}
+ #m .orderLineFields{grid-row:2/4;align-self:center}
+}
+
 </style></head><body>
 <div id="pageLoader" role="status">
   <i class="mark" aria-hidden="true"></i>
@@ -3267,7 +3285,15 @@ ${adm ? ledger(ds, inv, payments) : ""}${rateSummary(rt)}${activityHistory([], p
     else if (c.active) h += `<a class="action" href="#cart/${c.id}">Open cart / add tiles</a>`
 
     if (!ARG && new URLSearchParams(lastQuery).get('view') === 'new') return h + '<a class="action light" href="#orders">Browse all orders</a>'
-    const ed = (x, i) => sales && !['Cancelled', 'Fully Dispatched'].includes(x.status) && i.qty - i.can > 0 ? `<div class="ed"><span class="mut">Edit item ${i.id} (${esc(tileLabel(i.no))})</span><input id="eq${i.id}" type="number" value="${i.qty}" style="width:70px"><input id="er${i.id}" type="number" min="0" step="0.01" value="${i.rate}" style="width:70px"><label class="mut"><input type="checkbox" id="eb${i.id}" style="width:auto"> backorder</label><button class="a s" onclick="editI(${i.id},${i.qty},${i.rate},${i.disp},${i.can})">Save</button>${x.status === 'Draft' ? `<button class="a r" onclick="rmItem(${i.id})">Remove line</button>` : i.pending > 0 ? `<button class="a r" onclick="cancel(${x.id},${i.id})">Cancel rest</button>` : ''}</div>` : '';
+    const ed = (x, i) => sales && !['Cancelled', 'Fully Dispatched'].includes(x.status) && i.qty - i.can > 0 ? `<div class="orderLineEdit">
+      <div class="orderLineTitle"><span class="mut">Edit item ${i.id}</span><strong>${esc(tileLabel(i.no))}</strong></div>
+      <div class="orderLineFields">
+        <label>Quantity<input id="eq${i.id}" type="number" value="${i.qty}"></label>
+        <label>Rate<input id="er${i.id}" type="number" min="0" step="0.01" value="${i.rate}"></label>
+      </div>
+      <label class="orderLineBackorder"><input type="checkbox" id="eb${i.id}">Allow backorder</label>
+      <div class="orderLineActions"><button class="a" onclick="editI(${i.id},${i.qty},${i.rate},${i.disp},${i.can})">Save</button>${x.status === 'Draft' ? `<button class="a r" onclick="rmItem(${i.id})">Remove line</button>` : i.pending > 0 ? `<button class="a r" onclick="cancel(${x.id},${i.id})">Cancel rest</button>` : ''}</div>
+    </div>` : '';
     const F = {
       all: () => true,
       ongoing: s => ['Combined active order', 'Confirmed', 'Backordered', 'Partially Dispatched', 'Partially Cancelled'].includes(s),
